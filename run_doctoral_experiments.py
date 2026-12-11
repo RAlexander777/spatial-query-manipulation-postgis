@@ -360,7 +360,7 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     scales = list(scales)
     concurrency_levels = conc_vuln["clients"]
     # Plot Figure 2: 2-panel (a) Throughput & Latency vs Concurrency with SD bands, (b) Dataset Scale N=487..25,000
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 6.0), dpi=FIGURE_DPI)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 6.0), dpi=FIGURE_DPI)
 
     c_arr = np.array(concurrency_levels)
     v_p50 = np.array(conc_vuln["p50_mean"])
@@ -390,11 +390,11 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     ax1.fill_between(c_arr, np.maximum(0, m_p99 - m_p99_sd), m_p99 + m_p99_sd, color='#27AE60', alpha=0.15)
 
     ax1.set_title(f'(a) Latency Percentiles vs. Concurrency (R = {R_CONC} Runs)', fontsize=13.5, fontweight='bold', pad=10)
-    ax1.set_xlabel('Concurrent Clients (Threads)', fontsize=14)
-    ax1.set_ylabel('Response Latency (ms)', fontsize=14)
-    ax1.tick_params(axis='both', labelsize=13)
+    ax1.set_xlabel('Concurrent Clients (Threads)', fontsize=15)
+    ax1.set_ylabel('Response Latency (ms)', fontsize=15)
+    ax1.tick_params(axis='both', labelsize=14)
     ax1.grid(True)
-    ax1.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=12, ncol=2)
+    ax1.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=12, ncol=2, loc='upper left')
 
     # Panel B: Dataset Scalability (N = 1,000, 5,000, 25,000 parcels, R = 30 runs)
     x_pos = np.arange(len(scales))
@@ -415,11 +415,11 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
 
     ax2.set_title(f'(b) Latency Across Dataset Scales (R = {R_TRIALS}, c = 10)', fontsize=13.5, fontweight='bold', pad=10)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels([f'N = {s:,}\n{SEED_DATASET.capitalize()}' for s in scales], fontsize=13)
-    ax2.set_ylabel('Mean Response Latency (ms)', fontsize=14)
-    ax2.tick_params(axis='both', labelsize=13)
+    ax2.set_xticklabels([f'N = {s:,}\n{SEED_DATASET.capitalize()}' for s in scales], fontsize=14)
+    ax2.set_ylabel('Mean Response Latency (ms)', fontsize=15)
+    ax2.tick_params(axis='both', labelsize=14)
     ax2.grid(True, axis='y')
-    ax2.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=10.5, ncol=1, loc='upper left')
+    ax2.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=12, ncol=1, loc='upper left')
 
     plt.tight_layout()
     save_fig_all(fig, "fig2_concurrency_latency.png")

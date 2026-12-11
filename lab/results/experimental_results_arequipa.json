@@ -918,76 +918,76 @@
     }
   },
   "dataset_scaling_R30": {
-    "487": {
+    "1000": {
       "vulnerable": {
         "rps": {
-          "mean": 699.62,
-          "sd": 53.62,
-          "ci95": 19.19,
+          "mean": 786.62,
+          "sd": 51.23,
+          "ci95": 18.33,
           "ci95_bootstrap": {
-            "low": 678.742,
-            "high": 715.504,
-            "half_width": 18.381,
+            "low": 767.533,
+            "high": 803.547,
+            "half_width": 18.007,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 13.45,
-          "sd": 1.55,
-          "ci95": 0.55,
+          "mean": 11.91,
+          "sd": 0.88,
+          "ci95": 0.32,
           "ci95_bootstrap": {
-            "low": 13.024,
-            "high": 14.07,
-            "half_width": 0.523,
+            "low": 11.623,
+            "high": 12.242,
+            "half_width": 0.309,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 13.12,
-          "sd": 0.55,
-          "ci95": 0.2,
+          "mean": 11.62,
+          "sd": 0.62,
+          "ci95": 0.22,
           "ci95_bootstrap": {
-            "low": 12.928,
-            "high": 13.308,
-            "half_width": 0.19,
+            "low": 11.417,
+            "high": 11.857,
+            "half_width": 0.22,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 3.85,
-          "sd": 4.28,
-          "ci95": 1.53,
+          "mean": 3.28,
+          "sd": 0.58,
+          "ci95": 0.21,
           "ci95_bootstrap": {
-            "low": 2.927,
-            "high": 5.495,
-            "half_width": 1.284,
+            "low": 3.074,
+            "high": 3.489,
+            "half_width": 0.208,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 18.76,
-          "sd": 6.52,
-          "ci95": 2.33,
+          "mean": 17.86,
+          "sd": 4.5,
+          "ci95": 1.61,
           "ci95_bootstrap": {
-            "low": 17.076,
-            "high": 21.402,
-            "half_width": 2.163,
+            "low": 16.547,
+            "high": 19.64,
+            "half_width": 1.547,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 23.02,
-          "sd": 7.61,
-          "ci95": 2.72,
+          "mean": 20.95,
+          "sd": 5.73,
+          "ci95": 2.05,
           "ci95_bootstrap": {
-            "low": 20.628,
-            "high": 25.954,
-            "half_width": 2.663,
+            "low": 19.201,
+            "high": 23.167,
+            "half_width": 1.983,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -995,73 +995,73 @@
       },
       "orm_only": {
         "rps": {
-          "mean": 564.84,
-          "sd": 31.89,
-          "ci95": 11.41,
+          "mean": 643.04,
+          "sd": 33.23,
+          "ci95": 11.89,
           "ci95_bootstrap": {
-            "low": 552.88,
-            "high": 575.256,
-            "half_width": 11.188,
+            "low": 630.353,
+            "high": 653.551,
+            "half_width": 11.599,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 16.67,
-          "sd": 1.08,
-          "ci95": 0.39,
+          "mean": 14.67,
+          "sd": 0.86,
+          "ci95": 0.31,
           "ci95_bootstrap": {
-            "low": 16.331,
-            "high": 17.087,
-            "half_width": 0.378,
+            "low": 14.409,
+            "high": 15.011,
+            "half_width": 0.301,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 16.48,
-          "sd": 0.81,
-          "ci95": 0.29,
+          "mean": 14.63,
+          "sd": 0.64,
+          "ci95": 0.23,
           "ci95_bootstrap": {
-            "low": 16.207,
-            "high": 16.777,
-            "half_width": 0.285,
+            "low": 14.425,
+            "high": 14.866,
+            "half_width": 0.221,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 3.81,
-          "sd": 0.95,
-          "ci95": 0.34,
+          "mean": 3.43,
+          "sd": 0.62,
+          "ci95": 0.22,
           "ci95_bootstrap": {
-            "low": 3.479,
-            "high": 4.144,
-            "half_width": 0.332,
+            "low": 3.211,
+            "high": 3.652,
+            "half_width": 0.221,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 23.19,
-          "sd": 5.56,
-          "ci95": 1.99,
+          "mean": 20.52,
+          "sd": 4.73,
+          "ci95": 1.69,
           "ci95_bootstrap": {
-            "low": 21.685,
-            "high": 25.514,
-            "half_width": 1.914,
+            "low": 19.378,
+            "high": 22.416,
+            "half_width": 1.519,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 28.61,
-          "sd": 6.97,
-          "ci95": 2.49,
+          "mean": 23.02,
+          "sd": 5.73,
+          "ci95": 2.05,
           "ci95_bootstrap": {
-            "low": 26.37,
-            "high": 31.211,
-            "half_width": 2.42,
+            "low": 21.579,
+            "high": 25.316,
+            "half_width": 1.869,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1069,73 +1069,73 @@
       },
       "mitigated": {
         "rps": {
-          "mean": 492.42,
-          "sd": 22.53,
-          "ci95": 8.06,
+          "mean": 545.72,
+          "sd": 28.99,
+          "ci95": 10.37,
           "ci95_bootstrap": {
-            "low": 483.995,
-            "high": 499.86,
-            "half_width": 7.932,
+            "low": 535.134,
+            "high": 555.189,
+            "half_width": 10.027,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 19.18,
-          "sd": 1.01,
-          "ci95": 0.36,
+          "mean": 17.4,
+          "sd": 1.04,
+          "ci95": 0.37,
           "ci95_bootstrap": {
-            "low": 18.857,
-            "high": 19.566,
-            "half_width": 0.355,
+            "low": 17.062,
+            "high": 17.784,
+            "half_width": 0.361,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 19.17,
-          "sd": 0.71,
-          "ci95": 0.25,
+          "mean": 17.27,
+          "sd": 0.86,
+          "ci95": 0.31,
           "ci95_bootstrap": {
-            "low": 18.935,
-            "high": 19.424,
-            "half_width": 0.244,
+            "low": 16.993,
+            "high": 17.596,
+            "half_width": 0.301,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 4.71,
-          "sd": 1.25,
-          "ci95": 0.45,
+          "mean": 3.82,
+          "sd": 0.67,
+          "ci95": 0.24,
           "ci95_bootstrap": {
-            "low": 4.282,
-            "high": 5.151,
-            "half_width": 0.435,
+            "low": 3.592,
+            "high": 4.057,
+            "half_width": 0.232,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 26.55,
-          "sd": 5.11,
-          "ci95": 1.83,
+          "mean": 24.21,
+          "sd": 5.54,
+          "ci95": 1.98,
           "ci95_bootstrap": {
-            "low": 25.133,
-            "high": 28.629,
-            "half_width": 1.748,
+            "low": 22.589,
+            "high": 26.354,
+            "half_width": 1.882,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 30.26,
-          "sd": 5.98,
-          "ci95": 2.14,
+          "mean": 26.76,
+          "sd": 6.72,
+          "ci95": 2.41,
           "ci95_bootstrap": {
-            "low": 28.481,
-            "high": 32.619,
-            "half_width": 2.069,
+            "low": 24.75,
+            "high": 29.338,
+            "half_width": 2.294,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1143,18 +1143,18 @@
       },
       "dos_attack_ms": {
         "vulnerable": {
-          "median": 36.99,
-          "sd": 10.8,
+          "median": 43.81,
+          "sd": 3.17,
           "status": 200
         },
         "orm_only": {
-          "median": 21.35,
-          "sd": 5.1,
+          "median": 25.28,
+          "sd": 1.59,
           "status": 200
         },
         "mitigated": {
-          "median": 7.33,
-          "sd": 5.86,
+          "median": 2.91,
+          "sd": 0.6,
           "status": 422
         }
       }
@@ -1162,73 +1162,73 @@
     "5000": {
       "vulnerable": {
         "rps": {
-          "mean": 720.68,
-          "sd": 35.66,
-          "ci95": 12.76,
+          "mean": 786.51,
+          "sd": 43.24,
+          "ci95": 15.47,
           "ci95_bootstrap": {
-            "low": 707.335,
-            "high": 732.215,
-            "half_width": 12.44,
+            "low": 770.705,
+            "high": 800.887,
+            "half_width": 15.091,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 12.93,
-          "sd": 0.79,
-          "ci95": 0.28,
+          "mean": 11.89,
+          "sd": 0.71,
+          "ci95": 0.26,
           "ci95_bootstrap": {
-            "low": 12.685,
-            "high": 13.239,
-            "half_width": 0.277,
+            "low": 11.656,
+            "high": 12.153,
+            "half_width": 0.249,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 12.72,
-          "sd": 0.46,
-          "ci95": 0.17,
+          "mean": 11.61,
+          "sd": 0.51,
+          "ci95": 0.18,
           "ci95_bootstrap": {
-            "low": 12.565,
-            "high": 12.892,
-            "half_width": 0.164,
+            "low": 11.431,
+            "high": 11.785,
+            "half_width": 0.177,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 3.1,
-          "sd": 0.67,
-          "ci95": 0.24,
+          "mean": 3.16,
+          "sd": 0.62,
+          "ci95": 0.22,
           "ci95_bootstrap": {
-            "low": 2.864,
-            "high": 3.331,
-            "half_width": 0.233,
+            "low": 2.943,
+            "high": 3.38,
+            "half_width": 0.219,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 18.21,
-          "sd": 4.99,
-          "ci95": 1.79,
+          "mean": 17.85,
+          "sd": 4.87,
+          "ci95": 1.74,
           "ci95_bootstrap": {
-            "low": 17.006,
-            "high": 20.19,
-            "half_width": 1.592,
+            "low": 16.459,
+            "high": 19.813,
+            "half_width": 1.677,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 23.3,
-          "sd": 7.37,
-          "ci95": 2.64,
+          "mean": 20.91,
+          "sd": 4.98,
+          "ci95": 1.78,
           "ci95_bootstrap": {
-            "low": 20.928,
-            "high": 26.055,
-            "half_width": 2.564,
+            "low": 19.364,
+            "high": 22.842,
+            "half_width": 1.739,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1236,73 +1236,73 @@
       },
       "orm_only": {
         "rps": {
-          "mean": 564.15,
-          "sd": 29.17,
-          "ci95": 10.44,
+          "mean": 603.97,
+          "sd": 53.19,
+          "ci95": 19.03,
           "ci95_bootstrap": {
-            "low": 552.847,
-            "high": 573.366,
-            "half_width": 10.26,
+            "low": 584.638,
+            "high": 621.846,
+            "half_width": 18.604,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 16.69,
-          "sd": 1.0,
-          "ci95": 0.36,
+          "mean": 15.74,
+          "sd": 1.57,
+          "ci95": 0.56,
           "ci95_bootstrap": {
-            "low": 16.381,
-            "high": 17.085,
-            "half_width": 0.352,
+            "low": 15.226,
+            "high": 16.323,
+            "half_width": 0.549,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 16.53,
-          "sd": 0.55,
-          "ci95": 0.2,
+          "mean": 15.58,
+          "sd": 1.2,
+          "ci95": 0.43,
           "ci95_bootstrap": {
-            "low": 16.335,
-            "high": 16.723,
-            "half_width": 0.194,
+            "low": 15.183,
+            "high": 16.017,
+            "half_width": 0.417,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 3.94,
-          "sd": 1.09,
-          "ci95": 0.39,
+          "mean": 3.95,
+          "sd": 0.7,
+          "ci95": 0.25,
           "ci95_bootstrap": {
-            "low": 3.554,
-            "high": 4.319,
-            "half_width": 0.383,
+            "low": 3.712,
+            "high": 4.203,
+            "half_width": 0.246,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 23.31,
-          "sd": 6.25,
-          "ci95": 2.24,
+          "mean": 22.77,
+          "sd": 7.05,
+          "ci95": 2.52,
           "ci95_bootstrap": {
-            "low": 21.636,
-            "high": 25.886,
-            "half_width": 2.125,
+            "low": 20.697,
+            "high": 25.532,
+            "half_width": 2.417,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 29.06,
-          "sd": 9.28,
-          "ci95": 3.32,
+          "mean": 25.26,
+          "sd": 7.64,
+          "ci95": 2.73,
           "ci95_bootstrap": {
-            "low": 26.163,
-            "high": 32.686,
-            "half_width": 3.261,
+            "low": 22.958,
+            "high": 28.224,
+            "half_width": 2.633,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1310,73 +1310,73 @@
       },
       "mitigated": {
         "rps": {
-          "mean": 484.41,
-          "sd": 24.37,
-          "ci95": 8.72,
+          "mean": 536.41,
+          "sd": 33.61,
+          "ci95": 12.03,
           "ci95_bootstrap": {
-            "low": 475.418,
-            "high": 492.237,
-            "half_width": 8.409,
+            "low": 524.686,
+            "high": 547.726,
+            "half_width": 11.52,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 19.5,
-          "sd": 1.12,
-          "ci95": 0.4,
+          "mean": 17.69,
+          "sd": 1.2,
+          "ci95": 0.43,
           "ci95_bootstrap": {
-            "low": 19.153,
-            "high": 19.923,
-            "half_width": 0.385,
+            "low": 17.289,
+            "high": 18.109,
+            "half_width": 0.41,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 19.32,
-          "sd": 0.69,
-          "ci95": 0.25,
+          "mean": 17.69,
+          "sd": 1.03,
+          "ci95": 0.37,
           "ci95_bootstrap": {
-            "low": 19.093,
-            "high": 19.573,
-            "half_width": 0.24,
+            "low": 17.345,
+            "high": 18.055,
+            "half_width": 0.355,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 4.84,
-          "sd": 1.19,
-          "ci95": 0.43,
+          "mean": 4.1,
+          "sd": 0.81,
+          "ci95": 0.29,
           "ci95_bootstrap": {
-            "low": 4.431,
-            "high": 5.253,
-            "half_width": 0.411,
+            "low": 3.822,
+            "high": 4.39,
+            "half_width": 0.284,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 27.3,
-          "sd": 6.36,
-          "ci95": 2.28,
+          "mean": 23.95,
+          "sd": 4.19,
+          "ci95": 1.5,
           "ci95_bootstrap": {
-            "low": 25.638,
-            "high": 29.856,
-            "half_width": 2.109,
+            "low": 22.786,
+            "high": 25.688,
+            "half_width": 1.451,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 33.42,
-          "sd": 8.87,
-          "ci95": 3.17,
+          "mean": 26.36,
+          "sd": 4.57,
+          "ci95": 1.64,
           "ci95_bootstrap": {
-            "low": 30.572,
-            "high": 36.71,
-            "half_width": 3.069,
+            "low": 25.068,
+            "high": 28.226,
+            "half_width": 1.579,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1384,18 +1384,18 @@
       },
       "dos_attack_ms": {
         "vulnerable": {
-          "median": 208.5,
-          "sd": 16.53,
+          "median": 198.21,
+          "sd": 17.88,
           "status": 200
         },
         "orm_only": {
-          "median": 125.49,
-          "sd": 16.58,
+          "median": 99.2,
+          "sd": 11.64,
           "status": 200
         },
         "mitigated": {
-          "median": 6.77,
-          "sd": 9.58,
+          "median": 2.01,
+          "sd": 0.48,
           "status": 422
         }
       }
@@ -1403,73 +1403,73 @@
     "25000": {
       "vulnerable": {
         "rps": {
-          "mean": 726.22,
-          "sd": 33.29,
-          "ci95": 11.91,
+          "mean": 772.96,
+          "sd": 54.99,
+          "ci95": 19.68,
           "ci95_bootstrap": {
-            "low": 714.011,
-            "high": 737.048,
-            "half_width": 11.518,
+            "low": 752.618,
+            "high": 791.338,
+            "half_width": 19.36,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 12.8,
-          "sd": 0.66,
-          "ci95": 0.24,
+          "mean": 12.17,
+          "sd": 1.0,
+          "ci95": 0.36,
           "ci95_bootstrap": {
-            "low": 12.592,
-            "high": 13.049,
-            "half_width": 0.228,
+            "low": 11.846,
+            "high": 12.548,
+            "half_width": 0.351,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 12.61,
-          "sd": 0.47,
-          "ci95": 0.17,
+          "mean": 11.96,
+          "sd": 0.75,
+          "ci95": 0.27,
           "ci95_bootstrap": {
-            "low": 12.452,
-            "high": 12.783,
-            "half_width": 0.165,
+            "low": 11.705,
+            "high": 12.233,
+            "half_width": 0.264,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 3.07,
-          "sd": 0.85,
-          "ci95": 0.3,
+          "mean": 3.31,
+          "sd": 0.73,
+          "ci95": 0.26,
           "ci95_bootstrap": {
-            "low": 2.793,
-            "high": 3.387,
-            "half_width": 0.297,
+            "low": 3.053,
+            "high": 3.566,
+            "half_width": 0.256,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 17.76,
-          "sd": 2.45,
-          "ci95": 0.88,
+          "mean": 17.61,
+          "sd": 4.76,
+          "ci95": 1.7,
           "ci95_bootstrap": {
-            "low": 16.991,
-            "high": 18.697,
-            "half_width": 0.853,
+            "low": 16.391,
+            "high": 19.487,
+            "half_width": 1.548,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 22.99,
-          "sd": 5.71,
-          "ci95": 2.04,
+          "mean": 20.23,
+          "sd": 5.27,
+          "ci95": 1.88,
           "ci95_bootstrap": {
-            "low": 21.107,
-            "high": 25.067,
-            "half_width": 1.98,
+            "low": 18.835,
+            "high": 22.336,
+            "half_width": 1.751,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1477,73 +1477,73 @@
       },
       "orm_only": {
         "rps": {
-          "mean": 505.14,
-          "sd": 47.39,
-          "ci95": 16.96,
+          "mean": 567.27,
+          "sd": 37.38,
+          "ci95": 13.37,
           "ci95_bootstrap": {
-            "low": 486.75,
-            "high": 519.588,
-            "half_width": 16.419,
+            "low": 553.892,
+            "high": 579.73,
+            "half_width": 12.919,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 18.82,
-          "sd": 2.58,
-          "ci95": 0.92,
+          "mean": 16.74,
+          "sd": 1.19,
+          "ci95": 0.43,
           "ci95_bootstrap": {
-            "low": 18.079,
-            "high": 19.85,
-            "half_width": 0.885,
+            "low": 16.345,
+            "high": 17.168,
+            "half_width": 0.411,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 18.63,
-          "sd": 2.58,
-          "ci95": 0.92,
+          "mean": 16.58,
+          "sd": 1.03,
+          "ci95": 0.37,
           "ci95_bootstrap": {
-            "low": 17.955,
-            "high": 19.667,
-            "half_width": 0.856,
+            "low": 16.247,
+            "high": 16.963,
+            "half_width": 0.358,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 4.69,
-          "sd": 1.98,
-          "ci95": 0.71,
+          "mean": 3.83,
+          "sd": 0.75,
+          "ci95": 0.27,
           "ci95_bootstrap": {
-            "low": 4.13,
-            "high": 5.487,
-            "half_width": 0.678,
+            "low": 3.574,
+            "high": 4.11,
+            "half_width": 0.268,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 27.17,
-          "sd": 8.37,
-          "ci95": 3.0,
+          "mean": 23.58,
+          "sd": 5.52,
+          "ci95": 1.98,
           "ci95_bootstrap": {
-            "low": 24.601,
-            "high": 30.36,
-            "half_width": 2.88,
+            "low": 21.952,
+            "high": 25.777,
+            "half_width": 1.913,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 33.4,
-          "sd": 9.77,
-          "ci95": 3.5,
+          "mean": 25.83,
+          "sd": 5.94,
+          "ci95": 2.13,
           "ci95_bootstrap": {
-            "low": 30.174,
-            "high": 37.002,
-            "half_width": 3.414,
+            "low": 24.035,
+            "high": 28.153,
+            "half_width": 2.059,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1551,73 +1551,73 @@
       },
       "mitigated": {
         "rps": {
-          "mean": 449.75,
-          "sd": 21.12,
-          "ci95": 7.56,
+          "mean": 495.75,
+          "sd": 30.18,
+          "ci95": 10.8,
           "ci95_bootstrap": {
-            "low": 441.742,
-            "high": 456.65,
-            "half_width": 7.454,
+            "low": 484.597,
+            "high": 505.921,
+            "half_width": 10.662,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "mean": {
-          "mean": 21.01,
-          "sd": 1.12,
-          "ci95": 0.4,
+          "mean": 19.19,
+          "sd": 1.28,
+          "ci95": 0.46,
           "ci95_bootstrap": {
-            "low": 20.649,
-            "high": 21.442,
-            "half_width": 0.396,
+            "low": 18.768,
+            "high": 19.658,
+            "half_width": 0.445,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p50": {
-          "mean": 20.97,
-          "sd": 0.84,
-          "ci95": 0.3,
+          "mean": 19.17,
+          "sd": 1.08,
+          "ci95": 0.39,
           "ci95_bootstrap": {
-            "low": 20.691,
-            "high": 21.288,
-            "half_width": 0.299,
+            "low": 18.824,
+            "high": 19.56,
+            "half_width": 0.368,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "iqr": {
-          "mean": 4.98,
-          "sd": 1.12,
-          "ci95": 0.4,
+          "mean": 4.22,
+          "sd": 0.76,
+          "ci95": 0.27,
           "ci95_bootstrap": {
-            "low": 4.592,
-            "high": 5.379,
-            "half_width": 0.394,
+            "low": 3.965,
+            "high": 4.497,
+            "half_width": 0.266,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p95": {
-          "mean": 28.76,
-          "sd": 4.79,
-          "ci95": 1.71,
+          "mean": 26.58,
+          "sd": 5.66,
+          "ci95": 2.02,
           "ci95_bootstrap": {
-            "low": 27.443,
-            "high": 30.702,
-            "half_width": 1.629,
+            "low": 24.909,
+            "high": 28.814,
+            "half_width": 1.953,
             "resamples": 10000,
             "confidence": 0.95
           }
         },
         "p99": {
-          "mean": 34.56,
-          "sd": 7.61,
-          "ci95": 2.72,
+          "mean": 28.86,
+          "sd": 6.33,
+          "ci95": 2.27,
           "ci95_bootstrap": {
-            "low": 32.111,
-            "high": 37.533,
-            "half_width": 2.711,
+            "low": 26.959,
+            "high": 31.343,
+            "half_width": 2.192,
             "resamples": 10000,
             "confidence": 0.95
           }
@@ -1625,18 +1625,18 @@
       },
       "dos_attack_ms": {
         "vulnerable": {
-          "median": 1028.03,
-          "sd": 45.48,
+          "median": 969.58,
+          "sd": 23.93,
           "status": 200
         },
         "orm_only": {
-          "median": 572.78,
-          "sd": 17.95,
+          "median": 494.35,
+          "sd": 19.64,
           "status": 200
         },
         "mitigated": {
-          "median": 17.32,
-          "sd": 11.1,
+          "median": 1.98,
+          "sd": 0.24,
           "status": 422
         }
       }

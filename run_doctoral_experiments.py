@@ -292,8 +292,8 @@ def run_multi_trial_concurrency_and_scaling():
         conc_orm["p99_mean"].append(statistics.mean(x["p99"] for x in bt))
         conc_orm["p99_sd"].append(statistics.stdev(x["p99"] for x in bt))
 
-    # 3. Multi-scale dataset benchmark: N in {487, 5000, 25000} parcels (R=30 trials each at c=10)
-    scales = [487, 5000, 25000]
+    # 3. Multi-scale dataset benchmark: geometric N in {1000, 5000, 25000} parcels (R=30 trials each at c=10)
+    scales = [1000, 5000, 25000]
     scale_results = {}
     for sc in scales:
         seed_scale(sc)
@@ -354,7 +354,7 @@ def run_multi_trial_concurrency_and_scaling():
 
 def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
                              r_conc=10, r_trials=30,
-                             scales=(487, 5000, 25000)):
+                             scales=(1000, 5000, 25000)):
     R_CONC = r_conc
     R_TRIALS = r_trials
     scales = list(scales)
@@ -395,7 +395,7 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     ax1.grid(True)
     ax1.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=8.5)
 
-    # Panel B: Dataset Scalability (N = 487, 5,000, 25,000 parcels, R = 30 runs)
+    # Panel B: Dataset Scalability (N = 1,000, 5,000, 25,000 parcels, R = 30 runs)
     x_pos = np.arange(len(scales))
     width = 0.2
     v_means = [scale_results[str(s)]["vulnerable"]["mean"]["mean"] for s in scales]
@@ -514,7 +514,7 @@ def generate_defense_pipeline_diagram(deployment=None):
 
 def generate_cardinality_dos_figure(scale_results):
     print("[4/4] Generating cardinality DoS figure (supersedes the quad_segs benchmark)...")
-    scales = [487, 5000, 25000]
+    scales = [1000, 5000, 25000]
     postures = [("vulnerable", "Posture A: dynamic SQL", "#C0392B", "o-"),
                 ("orm_only", "Posture B: ORM only", "#F39C12", "s--"),
                 ("mitigated", "Posture C: SCIG + ORM", "#27AE60", "^:")]

@@ -24,7 +24,7 @@ postures = [("vulnerable", "Posture A: dynamic SQL", "#C0392B", "o-"),
             ("orm_only", "Posture B: ORM only", "#F39C12", "s--"),
             ("mitigated", "Posture C: SCIG + ORM", "#27AE60", "^:")]
 
-fig, ax = plt.subplots(figsize=(9.2, 5.2), dpi=FIGURE_DPI)
+fig, ax = plt.subplots(figsize=(9.6, 5.8), dpi=FIGURE_DPI)
 x_pos = np.arange(len(SCALES))
 for key, label, color, style in postures:
     means, sds = [], []
@@ -38,13 +38,14 @@ for key, label, color, style in postures:
 
 ax.set_yscale("log")
 ax.set_title("Municipality-wide aggregation with a caller-supplied candidate count",
-             fontsize=11, fontweight="bold", pad=10)
-ax.set_xlabel("Dataset scale (parcels)", fontsize=10)
-ax.set_ylabel("Execution latency (ms, log scale)", fontsize=10)
+             fontsize=15, fontweight="bold", pad=10)
+ax.set_xlabel("Dataset scale (parcels)", fontsize=14)
+ax.set_ylabel("Execution latency (ms, log scale)", fontsize=14)
+ax.tick_params(axis="both", labelsize=13)
 ax.set_xticks(x_pos)
-ax.set_xticklabels([f"N = {s:,}" for s in SCALES])
+ax.set_xticklabels([f"N = {s:,}" for s in SCALES], fontsize=13)
 ax.grid(True, which="both", alpha=0.4)
-ax.legend(frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=9)
+ax.legend(frameon=True, facecolor="white", edgecolor="#CCCCCC", fontsize=12)
 
 plt.tight_layout()
 os.makedirs(OUT, exist_ok=True)

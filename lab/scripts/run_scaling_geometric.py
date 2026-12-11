@@ -133,7 +133,7 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     m_p99 = np.array(conc_mit["p99_mean"])
     m_p99_sd = np.array(conc_mit["p99_sd"])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=FIGURE_DPI)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 6.0), dpi=FIGURE_DPI)
     ax1.plot(c_arr, v_p50, 'o-', color='#E74C3C', linewidth=1.8, label='Vulnerable p50 (Dynamic SQL)')
     ax1.plot(c_arr, v_p99, 'o:', color='#922B21', linewidth=2.2, label='Vulnerable p99 (±1 SD)')
     ax1.fill_between(c_arr, np.maximum(0, v_p99 - v_p99_sd), v_p99 + v_p99_sd, color='#E74C3C', alpha=0.15)
@@ -150,11 +150,12 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     ax1.plot(c_arr, m_p50, 's--', color='#2ECC71', linewidth=1.8, label='SCIG + ORM p50')
     ax1.plot(c_arr, m_p99, 's-.', color='#1E8449', linewidth=2.2, label='SCIG + ORM p99 (±1 SD)')
     ax1.fill_between(c_arr, np.maximum(0, m_p99 - m_p99_sd), m_p99 + m_p99_sd, color='#27AE60', alpha=0.15)
-    ax1.set_title(f'(a) Latency Percentiles vs. Concurrency (R = {R_CONC} Runs)', fontsize=11, fontweight='bold', pad=10)
-    ax1.set_xlabel('Concurrent Clients (Threads)', fontsize=10)
-    ax1.set_ylabel('Response Latency (ms)', fontsize=10)
+    ax1.set_title(f'(a) Latency Percentiles vs. Concurrency (R = {R_CONC} Runs)', fontsize=13.5, fontweight='bold', pad=10)
+    ax1.set_xlabel('Concurrent Clients (Threads)', fontsize=14)
+    ax1.set_ylabel('Response Latency (ms)', fontsize=14)
+    ax1.tick_params(axis='both', labelsize=13)
     ax1.grid(True)
-    ax1.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=8.5)
+    ax1.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=12, ncol=2)
 
     x_pos = np.arange(len(scales))
     width = 0.2
@@ -171,12 +172,13 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
     ax2.bar(x_pos - 0.5 * width, b_means, width, yerr=b_sds, capsize=4, color='#F39C12', edgecolor='#7E5109', label='Posture B: ORM only')
     ax2.bar(x_pos + 0.5 * width, m_means, width, yerr=m_sds, capsize=4, color='#27AE60', edgecolor='#145A32', label='Posture C: SCIG + ORM')
     ax2.bar(x_pos + 1.5 * width, dos_means, width, yerr=dos_sds, capsize=4, color='#C0392B', edgecolor='#641E16', label='Cardinality DoS (unmitigated)')
-    ax2.set_title(f'(b) Latency Across Dataset Scales (R = {R_TRIALS} Runs, c = 10)', fontsize=11, fontweight='bold', pad=10)
+    ax2.set_title(f'(b) Latency Across Dataset Scales (R = {R_TRIALS}, c = 10)', fontsize=13.5, fontweight='bold', pad=10)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels([f'N = {s:,}\n{DATASET.capitalize()}' for s in scales])
-    ax2.set_ylabel('Mean Response Latency (ms)', fontsize=10)
+    ax2.set_xticklabels([f'N = {s:,}\n{DATASET.capitalize()}' for s in scales], fontsize=13)
+    ax2.set_ylabel('Mean Response Latency (ms)', fontsize=14)
+    ax2.tick_params(axis='both', labelsize=13)
     ax2.grid(True, axis='y')
-    ax2.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=8.5)
+    ax2.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=10.5, ncol=1, loc='upper left')
 
     plt.tight_layout()
     out_dir = "/app/figures"
@@ -189,6 +191,14 @@ def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
 def main():
     print(f"Geometric scaling run: {DATASET} EPSG:{SRID} scales={SCALES}")
     data = json.load(open(RESULTS_PATH, encoding="utf-8"))
+    if os.environ.get("SCIG_PLOT_ONLY") == "1":
+        conc = data.get("concurrency_R10", {})
+        if conc:
+            plot_concurrency_scaling(conc["vulnerable"], conc["mitigated"],
+                                     data["dataset_scaling_R30"],
+                                     conc_orm=conc.get("orm_only"), scales=SCALES)
+        print(f"[OK] Plot-only mode: {RESULTS_PATH}")
+        return
     scale_results = {}
 
     for sc in SCALES:

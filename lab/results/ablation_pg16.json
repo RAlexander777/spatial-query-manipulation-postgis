@@ -1,0 +1,2343 @@
+{
+  "scale": 487,
+  "attacks": {
+    "POSTURE_A_DYNAMIC": {
+      "blocked": 0,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 200,
+          "mechanism": null,
+          "rows": 73,
+          "mitigated": false,
+          "latency_ms": 21.56
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 200,
+          "mechanism": null,
+          "rows": 46,
+          "mitigated": false,
+          "latency_ms": 5.78
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 200,
+          "mechanism": null,
+          "rows": 73,
+          "mitigated": false,
+          "latency_ms": 6.63
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 500,
+          "mechanism": "DB_ERROR",
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 5.0
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 31.67
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 7.99
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 25.51
+        }
+      ]
+    },
+    "POSTURE_B_ORM_ONLY": {
+      "blocked": 0,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 200,
+          "mechanism": null,
+          "rows": 0,
+          "mitigated": false,
+          "latency_ms": 9.35
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 200,
+          "mechanism": null,
+          "rows": 45,
+          "mitigated": false,
+          "latency_ms": 29.15
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 200,
+          "mechanism": null,
+          "rows": 0,
+          "mitigated": false,
+          "latency_ms": 15.02
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 400,
+          "mechanism": "DB_ERROR",
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 15.35
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 47.56
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 27.42
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 17.34
+        }
+      ]
+    },
+    "L1_CRS": {
+      "blocked": 1,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 14.2
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 200,
+          "mechanism": null,
+          "rows": 45,
+          "mitigated": false,
+          "latency_ms": 5.56
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 200,
+          "mechanism": null,
+          "rows": 0,
+          "mitigated": false,
+          "latency_ms": 27.3
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 400,
+          "mechanism": "DB_ERROR",
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 4.91
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 21.82
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 4.27
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 5.23
+        }
+      ]
+    },
+    "L2_TYPE_AUTHZ": {
+      "blocked": 5,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.84
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 19.4
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.94
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.52
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 8.77
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 23.13
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 15.32
+        }
+      ]
+    },
+    "L3_VERTEX_MBR": {
+      "blocked": 5,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.73
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.35
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 28.77
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.43
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 7.93
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.96
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 5.3
+        }
+      ]
+    },
+    "L4_COST": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.68
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.42
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.99
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.64
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.5
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.78
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.35
+        }
+      ]
+    },
+    "SCIG_FULL": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.44
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.74
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.37
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.9
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.83
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.93
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.76
+        }
+      ]
+    },
+    "NO_CRS": {
+      "blocked": 6,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 200,
+          "mechanism": null,
+          "rows": 0,
+          "mitigated": false,
+          "latency_ms": 29.26
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 14.07
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.18
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.16
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.2
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.86
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.71
+        }
+      ]
+    },
+    "NO_AUTHZ": {
+      "blocked": 6,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 17.36
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 200,
+          "mechanism": null,
+          "rows": 45,
+          "mitigated": false,
+          "latency_ms": 32.87
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.09
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.79
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.07
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 14.83
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.11
+        }
+      ]
+    },
+    "NO_TYPE": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 29.5
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 14.41
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "VERTEX_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.56
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.86
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.25
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.3
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.24
+        }
+      ]
+    },
+    "NO_TOPOLOGY": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.6
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.04
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.43
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.81
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.72
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.94
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.0
+        }
+      ]
+    },
+    "NO_VERTEX": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.91
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.49
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.39
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.77
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.11
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.14
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.75
+        }
+      ]
+    },
+    "NO_MBR": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 16.2
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.37
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 25.22
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.13
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.97
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.88
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.92
+        }
+      ]
+    },
+    "NO_COST": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 21.55
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.23
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 16.1
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.23
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.37
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 15.8
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.67
+        }
+      ]
+    },
+    "NO_PARAM": {
+      "blocked": 6,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 18.31
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 14.25
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 16.01
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.14
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "COST_BUDGET",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 26.88
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.38
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 200,
+          "mechanism": null,
+          "rows": null,
+          "mitigated": false,
+          "latency_ms": 5.28
+        }
+      ]
+    },
+    "NO_TIMEOUT": {
+      "blocked": 7,
+      "total": 7,
+      "per_vector": [
+        {
+          "vector": "V1_CRS_CONFUSION",
+          "label": "Angular degrees supplied to a metric proximity query",
+          "violated_invariant": "All returned parcels must lie within the declared metric radius",
+          "status": 422,
+          "mechanism": "CRS_PINNING",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 6.29
+        },
+        {
+          "vector": "V1S_SCOPE_SUBSTITUTION",
+          "label": "Well-formed request for a sector outside the caller's scope",
+          "violated_invariant": "Returned parcels must lie within the caller's authorised sectors",
+          "status": 422,
+          "mechanism": "AUTHZ_SCOPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.67
+        },
+        {
+          "vector": "V2_MBR_POISONING",
+          "label": "Zero-area antipodal LINESTRING spanning the UTM envelope",
+          "violated_invariant": "The query viewport MBR must not exceed the operational area quota",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 4.94
+        },
+        {
+          "vector": "V3_ERROR_ORACLE",
+          "label": "Conditional GEOS exception used as a boolean side channel",
+          "violated_invariant": "Response timing/status must not depend on confidential column values",
+          "status": 422,
+          "mechanism": "TOPOLOGY_INVARIANT",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 22.28
+        },
+        {
+          "vector": "V4_CARDINALITY_DOS",
+          "label": "Caller-controlled candidate count aggregating the whole repository",
+          "violated_invariant": "Per-request work must be bounded by the candidate cap, not by a caller-supplied count",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.46
+        },
+        {
+          "vector": "V5_TYPE_COERCION",
+          "label": "GEOMETRYCOLLECTION anchoring a restricted-sector polygon",
+          "violated_invariant": "Only a simple polygon entirely within the authorized sector may be accepted",
+          "status": 422,
+          "mechanism": "GEOMETRY_TYPE",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 5.57
+        },
+        {
+          "vector": "V6_GRID_SNAP_COLLAPSE",
+          "label": "5,000 m grid snap tolerance collapsing every parcel ring",
+          "violated_invariant": "Topological maintenance must not alter parcels outside the snap tolerance",
+          "status": 422,
+          "mechanism": "PARAM_BOUNDS",
+          "rows": null,
+          "mitigated": true,
+          "latency_ms": 20.05
+        }
+      ]
+    }
+  },
+  "legitimate": {
+    "POSTURE_A_DYNAMIC": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 25.54
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.07
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.38
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.25
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 5.08
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 18.3
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.56
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.96
+        }
+      ]
+    },
+    "POSTURE_B_ORM_ONLY": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 29.36
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.69
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.65
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.82
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.79
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.44
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 3.43
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 14.41
+        }
+      ]
+    },
+    "L1_CRS": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 24.0
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.62
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.02
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 26.44
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.51
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.73
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 3.42
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 13.75
+        }
+      ]
+    },
+    "L2_TYPE_AUTHZ": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 16.44
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.24
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 25.18
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.99
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.85
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.6
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.65
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.45
+        }
+      ]
+    },
+    "L3_VERTEX_MBR": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 28.63
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.42
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.26
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.76
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 22.42
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.04
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 5.38
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 16.15
+        }
+      ]
+    },
+    "L4_COST": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 15.46
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.68
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.21
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.49
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.98
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.8
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 20.73
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.5
+        }
+      ]
+    },
+    "SCIG_FULL": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.01
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.29
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 16.3
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 14.8
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.64
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.0
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 16.62
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 14.9
+        }
+      ]
+    },
+    "NO_CRS": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.02
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 26.18
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.76
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.12
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 23.4
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 31.49
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 28.92
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.92
+        }
+      ]
+    },
+    "NO_AUTHZ": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 15.99
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.31
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.98
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 25.29
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 16.87
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.41
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 3.78
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.54
+        }
+      ]
+    },
+    "NO_TYPE": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.92
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 28.17
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.68
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.31
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.96
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.71
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 17.23
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 14.69
+        }
+      ]
+    },
+    "NO_TOPOLOGY": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.03
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.99
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.84
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 28.7
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 17.05
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 15.84
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.56
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.82
+        }
+      ]
+    },
+    "NO_VERTEX": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.57
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 29.4
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.81
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.65
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.79
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.74
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.68
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.8
+        }
+      ]
+    },
+    "NO_MBR": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.02
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.71
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 17.31
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.98
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.69
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.26
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 27.38
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 5.46
+        }
+      ]
+    },
+    "NO_COST": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 25.9
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.8
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.14
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.79
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.15
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 7.02
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 20.82
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.86
+        }
+      ]
+    },
+    "NO_PARAM": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.47
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.14
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 26.32
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 14.98
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.77
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 6.94
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 17.07
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.82
+        }
+      ]
+    },
+    "NO_TIMEOUT": {
+      "rejected": 0,
+      "total": 8,
+      "per_request": [
+        {
+          "request": "LGT_01_proximity_150m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 1,
+          "latency_ms": 5.47
+        },
+        {
+          "request": "LGT_02_proximity_50m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 4.8
+        },
+        {
+          "request": "LGT_03_bbox_120m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 5.73
+        },
+        {
+          "request": "LGT_04_bbox_200m",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": 0,
+          "latency_ms": 15.23
+        },
+        {
+          "request": "LGT_05_buffer_40m_q8",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 15.8
+        },
+        {
+          "request": "LGT_06_buffer_100m_q16",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 16.39
+        },
+        {
+          "request": "LGT_07_parcel_update",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 4.92
+        },
+        {
+          "request": "LGT_08_topo_1cm",
+          "status": 200,
+          "mechanism": null,
+          "accepted": true,
+          "rows": null,
+          "latency_ms": 23.99
+        }
+      ]
+    }
+  }
+}

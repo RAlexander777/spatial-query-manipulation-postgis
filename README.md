@@ -1,193 +1,230 @@
-# Playground SQLi PostGIS
+# Spatial Query Manipulation in PostGIS Cadastral Systems
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PostgreSQL 15](https://img.shields.io/badge/PostgreSQL-15-336791.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![PostGIS 3.3](https://img.shields.io/badge/PostGIS-3.3-green.svg)](https://postgis.net/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![ISO 19152 LADM](https://img.shields.io/badge/Standard-ISO%2019152%20LADM-orange.svg)](https://www.iso.org/standard/51206.html)
+[![PostgreSQL 15](https://img.shields.io/badge/PostgreSQL-15.4-336791.svg?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![PostGIS 3.3](https://img.shields.io/badge/PostGIS-3.3.4-green.svg)](https://postgis.net/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![ISO 19152 LADM](https://img.shields.io/badge/Standard-ISO%2019152%20LADM-orange.svg)](https://www.iso.org/standard/85621.html)
 
-Interactive laboratory and experimental testbed accompanying the scientific research paper:
-> **"Experimental Evaluation of Spatial SQL Injection Vulnerabilities in PostGIS-Based Cadastral Information Systems"**
+Experimental artifact for the manuscript:
 
-This repository provides an interactive web playground, reproducible benchmark scripts, and an end-to-end containerized environment (PostgreSQL 15 + PostGIS 3.3 + FastAPI + Leaflet) to simulate, evaluate, and mitigate spatial SQL injection vulnerabilities across the CIA triad (Confidentiality, Integrity, and Availability).
+> **Experimental Evaluation of Spatial Query Manipulation and Denial-of-Service
+> Vulnerabilities in PostGIS-Based Cadastral Information Systems**
+
+This repository contains the testbed, the attack and legitimate request corpora, the
+Spatial Cost and Invariant Guard (SCIG), the ablation lattice, the measurement harnesses
+and every result file reported in the paper. Each number in the manuscript is produced by
+a script in `lab/scripts/` and stored as JSON in `lab/results/`; the publication figures are
+rendered from those files, never from hardcoded values.
 
 ---
 
-## Architecture Overview
+## What is here
 
-The testbed models real-world urban cadastral workflows using contiguous OpenStreetMap parcel cartography from **Lima Metropolitana (Peru)**, projected in `EPSG:32718` (WGS 84 / UTM Zone 18S) across three benchmark scales ($N = 487$ baseline urban core, $N = 5{,}000$ district scale, and $N = 25{,}000$ metropolitan scale) and structured under the **ISO 19152 Land Administration Domain Model (LADM)**:
-* `tg_lote`: Spatial unit persistence (`LA_SpatialUnit`, `objcad_lote_gemo`).
-* `catastro_titulares`: Fiscal valuation, property codes, and owner records (`LA_Party`).
-* `catastro_usuarios`: Role-based authentication and operational credentials.
+| Component | Location | Purpose |
+|:---|:---|:---|
+| Testbed | `lab/` | PostgreSQL 15.4 + PostGIS 3.3.4 + FastAPI, containerized |
+| Guard | `lab/src/security/spatial_guard.py` | SCIG policy, nine individually toggleable mechanisms |
+| Ablation | `lab/scripts/run_ablation.py` | 17 postures × 7 attack cases, database reseeded between postures |
+| Corpora | `lab/payloads/`, `lab/scripts/payloads.py` | 21 development + 31 held-out payloads, 178 legitimate requests |
+| Measurements | `lab/scripts/run_*.py` | Latency, throughput, scaling, cardinality, calibration, state evidence |
+| Results | `lab/results/*.json` | Every reported figure, one file per experiment |
+| Playground | `lab/src/web/index.html` | Browser UI exposing all 17 postures and the operator scope |
+
+---
+
+## Testbed
+
+The two deployments use real OpenStreetMap parcel cartography:
+
+| Deployment | Polygons | Zones | CRS | Engine |
+|:---|---:|---:|:---|:---|
+| Lima (Peru) | 32,354 | 6 | `EPSG:32718` | PG 15.4 / PostGIS 3.3.4 / GEOS 3.9.0 |
+| Arequipa (Peru) | 42,772 | 2 | `EPSG:32719` | PG 15.4 / PostGIS 3.3.4 |
+| Lima, second engine | 32,354 | 6 | `EPSG:32718` | PG 16.4 / PostGIS 3.4.3 |
+
+Within each deployment the workload is sampled at three scales, stratified by zone, so the
+sector under test grows with the repository instead of staying fixed:
+
+| Scale *N* | Sector parcels |
+|---:|---:|
+| 487 | 73 |
+| 5,000 | 744 |
+| 25,000 | 3,721 |
+
+Schema follows ISO 19152 LADM: `tg_lote` (`LA_SpatialUnit`), `catastro_titulares`
+(`LA_Party`), `catastro_usuarios` (operators and their authorized sectors).
+
+---
+
+## Attack vectors
+
+Six vectors, plus one variant that isolates the authorization failure.
+
+| # | Vector | Endpoint | Effect measured in the paper |
+|:-:|:---|:---|:---|
+| V1 | CRS confusion and proximity bypass | `GET /predios/radio` | Returns the whole 73-parcel sector instead of the handful inside the radius |
+| **V1S** | Sector substitution (variant of V1) | `GET /predios/analisis-expansion` | Returns parcels from sector `0106` to an operator scoped to `0101` |
+| V2 | Bounding-box poisoning of the GiST index | `GET /predios/bbox` | A zero-area linestring drives the index over a 400 km² envelope |
+| V3 | Error-channel inference | `GET /predios/poligono` | Syntax-level only: under binding it is refused by the parser, the oracle never fires |
+| V4 | Cardinality denial of service | `GET /predios/analisis-expansion` | 41.62 → 233.85 → 1,011.63 ms as the caller-supplied candidate count grows |
+| V5 | Type coercion | `POST /ficha/geometria` | Adds 246,403.49 m² of graphic area to one parcel, more than twice the sector total |
+| V6 | Grid-snap collapse | `POST /predios/depurar-topologia` | Removes 106,306.85 m² across 73 of 73 rows of a sector |
+
+The central result is negative for parameterization alone: Posture B (ORM binding, no
+spatial guard) blocks **0 of 21** development and **0 of 31** held-out payloads, because
+each payload is a legal value for the parameter it occupies.
+
+---
+
+## The guard
+
+`GuardPolicy` carries one flag per mechanism, so every posture in the paper is the same
+router with a different flag set:
+
+| Mechanism | Bound |
+|:---|:---|
+| `CRS_PINNING` | Deployment SRID, coordinates inside the deployment envelope |
+| `AUTHZ_SCOPE` | `cod_sector` must belong to the caller's authorized sectors |
+| `GEOMETRY_TYPE` | Polygon only |
+| `TOPOLOGY_INVARIANT` | `is_valid` and `is_simple` |
+| `VERTEX_BOUNDS` | ≤ 500 vertices |
+| `MBR_QUOTA` | ≤ 25 ha |
+| `PARAM_BOUNDS` | Radius ≤ 100 m, `quad_segs` ≤ 16, snap tolerance ≤ 0.05 m, candidate cap = 50 |
+| `COST_BUDGET` | `Ĉ_geom` ≤ 100,000 |
+| `TIMEOUT` | `statement_timeout` = 250 ms |
+
+The cost estimate is
 
 ```
-                  ┌─────────────────────────────────────────────────────────┐
-                  │                 Playground Web Interface                │
-                  │        (Leaflet + Bilingual ES/EN + Real-time AST)      │
-                  └───────────────────────────┬─────────────────────────────┘
-                                              │ HTTP Requests
-                                              ▼
-┌───────────────────────────────────────────────────────────────────────────────────────────┐
-│ FastAPI Application (Dual-Engine: Vulnerable vs. Mitigated)                               │
-│                                                                                           │
-│  [Vulnerable Path]                     [SCIG Defense Pipeline (3 Spatial Barriers)]       │
-│  • Dynamic SQL concatenation            1. CRS Pinning (EPSG:32718) & MBR Quota           │
-│  • Direct AST injection surface            (Area(MBR) <= 25 ha, float bounds).            │
-│  • Unrestricted topological calls       2. DE-9IM Invariant & Cost Guard (Shapely)        │
-│                                            (Polygon only, is_valid, C_geom <= 5000).      │
-│                                         3. GeoAlchemy2 EWKB Parameterization              │
-│                                            (Prepared statements, timeout = 250ms).        │
-└─────────────────────────────────────────────┬─────────────────────────────────────────────┘
-                                              │ Clean EWKB SQL / Prepared Statements
-                                              ▼
-                  ┌─────────────────────────────────────────────────────────┐
-                  │          PostgreSQL 15 + PostGIS 3.3 (Docker)           │
-                  │       Port: 5488 | Dataset: N = 487 / 5,000 / 25,000    │
-                  └─────────────────────────────────────────────────────────┘
+Ĉ_geom = N_cand · V · q · (1 + area(MBR)/A_sector)
 ```
 
----
+calibrated at engine level: Spearman 0.93 with the real candidate count against 0.32 with a
+static value, vertex exponent 0.23 (R² = 0.79, quadratic refuted), buffer resolution ×13
+predicted against ×1.44 measured.
 
-## Six Evaluated Spatial Attack Vectors
-
-| # | Spatial Vector | Evaluated Endpoint | Representative Payload | CIA Triad & Practical Impact |
-|:-:|:---|:---|:---|:---|
-| **V1** | **CRS / SRID Confusion & Proximity Bypass** | `GET /predios/radio` | `srid=4326, distancia=0.5` or `50) OR 1=1 --` | **Confidentiality:** Angular degree expansion ($\approx 55.6$~km) or proximity predicate cancellation, exfiltrating all parcels. |
-| **V2** | **MBR & GiST Index Poisoning** | `GET /predios/bbox` | `LINESTRING(270000 8660000, 290000 8680000)` into `&&` | **Confidentiality:** Zero-area 1D diagonal forces full $400\text{ km}^2$ MBR scan across GiST index, dumping entire cadastre. |
-| **V3** | **GEOS/PROJ Error-Based Side-Channel** | `GET /predios/poligono` | Conditional unclosed `LinearRing` exception oracle | **Confidentiality:** Blind side-channel inferring administrative credentials byte-by-byte via HTTP 500 differential errors. |
-| **V4** | **Algorithmic Buffer DoS $\mathcal{O}(V^2)$** | `GET /predios/analisis-expansion` | `ST_Buffer(..., quad_segs=192)` + `ST_Intersection` | **Availability:** Quadratic complexity explosion ($345{,}600$ pairwise vertices); locks PostgreSQL worker threads. |
-| **V5** | **Type Coercion & DE-9IM Bypass** | `POST /ficha/geometria` | `GEOMETRYCOLLECTION(POINT(...), POLYGON(...))` | **Integrity:** Point anchor satisfies `ST_Intersects` while coercing dimensions or injecting unauthorized exterior parcel areas. |
-| **V6** | **Topological Grid-Snap Collapse** | `POST /predios/depurar-topologia` | `ST_SnapToGrid(geom, tolerancia=5000.0)` | **Integrity & Availability:** Coarse $5{,}000$~m grid snaps all vertices to a single point node with area $0.0\text{ m}^2$. |
-
-### Relational Attacks & Custom SQL Console
-The playground also provides:
-* **Classic DML / Auth Testing:** Cadastral record tampering (`UPDATE` autovalúo to 0), full table purges (`DELETE` tautology), and login bypass (`admin' --`).
-* **Real-time Query Concatenation Inspector:** Displays dynamically how user inputs escape string quotes in vulnerable f-strings vs. how they are bound as safe binary parameters in ORM mode.
-* **In-Browser Interactive SQL Console:** Allows executing arbitrary custom spatial SQL queries and observing latency, HTTP status, and defensive pipeline behavior in real time.
+Posture C blocks 52 of 52 attack payloads and rejects 0 of 178 legitimate requests
+(Wilson 95% interval 0–2.11%), at a cost of +2.67 ms (+15.6%) over Posture B.
 
 ---
 
-## Quick Start & Replication Guide
+## Quick start
 
-### Prerequisites
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Docker Compose v2+)
-* [Python 3.11+](https://www.python.org/downloads/)
-* Modern web browser (Chrome, Firefox, Edge)
+Requires Docker Compose v2 and Python 3.11+.
 
-### 1. Clone the Repository
 ```bash
-git clone https://github.com/RAlexander777/Playground-SQLi-PostGIS.git
-cd Playground-SQLi-PostGIS
+git clone https://github.com/RAlexander777/spatial-query-manipulation-postgis.git
+cd spatial-query-manipulation-postgis/lab
+
+docker compose up -d --build          # PostgreSQL 15.4 + PostGIS 3.3.4 + FastAPI
+docker exec catastro_sqli_api python scripts/seed_data.py --scale 487
 ```
 
-### 2. Launch the Environment with Docker Compose
+* API: <http://localhost:8020/docs>
+* Playground: <http://localhost:8020/>
+
+For the second engine profile (PostgreSQL 16.4 / PostGIS 3.4.3):
+
 ```bash
-cd lab
-docker-compose up -d --build
+docker compose -f docker-compose.alt.yml up -d --build
 ```
-This spins up:
-* **PostGIS Database:** `localhost:5488`
-* **FastAPI Backend:** `localhost:8020` (Swagger UI at `http://localhost:8020/docs`)
-* **Interactive Web Playground:** `http://localhost:8020/`
 
-### 3. Seed Cadastral Sample Data
-From the `lab/` directory, seed the database with real OpenStreetMap parcels from Lima Metropolitana:
-```bash
-# Baseline scale (N = 487 parcels, Lima Centro Histórico)
-python scripts/seed_data.py --scale 487
-
-# Or scale up to district (5,000) or metropolitan (25,000) dataset:
-python scripts/seed_data.py --scale 5000
-python scripts/seed_data.py --scale 25000
-```
-*(Or inside the API container: `docker exec -it catastro_sqli_api python scripts/seed_data.py --scale 487`)*
+The playground exposes every posture of the ablation with the operator identity as a
+separate control, and reports the HTTP status, the rejection mechanism and the latency of
+each request, so a row of the ablation table can be reproduced interactively.
 
 ---
 
-## Reproducing Paper Benchmarks
+## Reproducing the measurements
 
-The repository includes the automated replication harness used in the paper:
+All harnesses write JSON to `lab/results/` and are safe to re-run.
 
 ```bash
-# Return to repository root
-cd ..
-
-# Install benchmarking dependencies
-pip install requests matplotlib numpy
-
-# Run the experimental suite (Concurrency curves, Spatial DoS, Pipeline diagram, Multi-scale evaluation)
-python run_doctoral_experiments.py
+docker exec catastro_sqli_api python scripts/run_ablation.py          # 17 postures x 7 cases
+docker exec catastro_sqli_api python scripts/run_payload_suite.py     # dev + held-out + legitimate
+docker exec catastro_sqli_api python scripts/run_concurrency_curve.py # throughput and percentiles
+docker exec catastro_sqli_api python scripts/run_cost_sweep.py        # engine-level calibration
+docker exec catastro_sqli_api python scripts/run_cardinality_dos.py   # V4 across three scales
+docker exec catastro_sqli_api python scripts/run_state_evidence.py    # before/after database state
 ```
 
-Generated publication figures are saved directly to `figures/`:
-* `fig1_defense_pipeline.png`: Architecture diagram of the 3-barrier SCIG + ORM defense pipeline.
-* `fig2_concurrency_latency.png`: Latency percentiles ($p_{50}$ and $p_{99}$) and multi-scale dataset scalability ($N = 487$, $5{,}000$, and $25{,}000$).
-* `fig3_spatial_dos_complexity.png`: Quadratic execution curve of the geometric buffer-overlay DoS vs. SCIG cost cutoff ($\tau_{\max} = 5{,}000$).
+The second deployment is measured with the same scripts after ingesting the Arequipa
+cartography, and the results are mirrored as `*_arequipa.json` and `*_pg16.json`.
+
+The tests verify the contract the paper relies on, and require the stack to be running:
+
+```bash
+docker exec catastro_sqli_api python -m pytest tests
+```
+
+Figures are rendered from the stored results, never re-measured:
+
+```bash
+python run_doctoral_experiments.py --figures-only
+```
+
+Figures are written at 600 dpi to `MDPI_JCP_Becerra_Lucano_Submission_v2/figures/`:
+`fig1_defense_pipeline.png`, `fig2_concurrency_latency.png`, `fig3_cardinality_dos.png`.
 
 ---
 
-## Repository Structure
+## Repository structure
 
 ```
 .
-├── figures/                          # Publication figures (High-DPI PNGs)
-│   ├── fig1_defense_pipeline.png
-│   ├── fig2_concurrency_latency.png
-│   └── fig3_spatial_dos_complexity.png
-├── lab/                              # Dockerized playground & microservices
-│   ├── data/                         # Real OpenStreetMap Lima GeoJSON datasets
-│   │   └── lima_osm_real.json
-│   ├── scripts/                      # Attack scripts, ingestion & seed harness
-│   │   ├── exploit_1_bypass.py
-│   │   ├── exploit_2_error_spatial.py
-│   │   ├── exploit_3_dos.py
-│   │   ├── exploit_4_tampering.py
-│   │   ├── exploit_5_destructive_drop.py
-│   │   ├── exploit_6_auth_bypass.py
-│   │   ├── ingest_peru_cities.py
-│   │   └── seed_data.py
+├── lab/
+│   ├── data/                     # OSM cartography: Lima, Arequipa
+│   ├── payloads/                 # Development and held-out payload corpora
+│   ├── results/                  # One JSON per experiment, source of every figure
+│   ├── scripts/                  # Ingestion, seeding, attack and measurement harnesses
 │   ├── src/
-│   │   ├── api/                      # Vulnerable, mitigated, and admin routes
-│   │   │   ├── admin.py
-│   │   │   ├── mitigated.py
-│   │   │   └── vulnerable.py
-│   │   ├── config/                   # Database engine & connection settings
-│   │   ├── models/                   # SQLAlchemy & GeoAlchemy2 models
-│   │   ├── security/                 # Spatial Cost and Invariant Guard (SCIG)
-│   │   │   └── spatial_guard.py
-│   │   └── web/                      # Interactive Bilingual Playground
-│   │       └── index.html
-│   ├── docker-compose.yml
-│   └── Dockerfile
-├── run_doctoral_experiments.py       # Full doctoral benchmark runner
-├── LICENSE                           # MIT License
-└── README.md                         # Repository documentation
+│   │   ├── api/                  # vulnerable, mitigated, ablation and admin routers
+│   │   ├── security/             # SCIG guard and policy
+│   │   ├── models/               # SQLAlchemy / GeoAlchemy2 models
+│   │   └── web/                  # Bilingual playground
+│   ├── tests/                    # Guard unit tests and endpoint integration tests
+│   ├── docker-compose.yml        # PostgreSQL 15.4 / PostGIS 3.3.4 profile
+│   └── docker-compose.alt.yml    # PostgreSQL 16.4 / PostGIS 3.4.3 profile
+├── run_doctoral_experiments.py   # Measurement runner and figure renderer
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Scientific Citation
+## Limitations
 
-If you use this playground, dataset, or architectural defense in your research, please cite:
+The cartography is an OpenStreetMap building-footprint proxy, not an official cadastral
+dataset. It is geometrically simpler than a production cadastre (68% of the polygons are
+single four-cornered rings), so the latency figures are a lower bound for an operational
+service, while the security findings depend on request handling and are unaffected. The
+application stack is held constant across both deployments; only geography and engine
+version vary. Thresholds are constants of this deployment and must be calibrated from the
+parcel distribution of another municipality, as described in the manuscript.
 
-**This paper may be cited as:**
+---
 
-> Becerra-Lucano, R. A., & Ibarra-Cabrera, M. J. (2026). Experimental Evaluation of Spatial SQL Injection Vulnerabilities in PostGIS-Based Cadastral Information Systems. *Preprint / Under Review*.
-
-### BibTeX
+## Citation
 
 ```bibtex
-@article{becerra2026spatial_sqli,
-  title={Experimental Evaluation of Spatial SQL Injection Vulnerabilities in PostGIS-Based Cadastral Information Systems},
-  author={Becerra-Lucano, Rodrigo Alexander and Ibarra-Cabrera, Manuel Jesus},
-  journal={Journal of Cybersecurity and Privacy},
-  note={Under review},
-  year={2026}
+@article{becerra2026spatial_manipulation,
+  title   = {Experimental Evaluation of Spatial Query Manipulation and
+             Denial-of-Service Vulnerabilities in PostGIS-Based Cadastral
+             Information Systems},
+  author  = {Becerra-Lucano, Rodrigo Alexander and Ibarra-Cabrera, Manuel J.},
+  journal = {Journal of Cybersecurity and Privacy},
+  year    = {2026},
+  note    = {Manuscript submitted for publication}
 }
 ```
+
+The artifact corresponding to the submitted version is the tagged release
+`jcp-submission-v3`.
 
 ---
 
 ## License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+MIT, see [LICENSE](LICENSE). The cartography derives from OpenStreetMap and is available
+under the Open Database License.

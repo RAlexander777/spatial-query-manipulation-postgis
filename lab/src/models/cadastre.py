@@ -1,11 +1,18 @@
+import os
+
 from sqlalchemy import Column, String, Numeric, Date, Integer, Text, Boolean
 from geoalchemy2 import Geometry
 from src.config.database import Base
 
+# Projected CRS of the deployment. Configurable so a second geographic setting can be
+# evaluated with the same schema and guard.
+SRID = int(os.environ.get("SCIG_SRID", "32718"))
+
+
 class TgLote(Base):
     """
     Componente Gráfico y Alfanumérico del Lote Catastral (ISO 19152 - LA_SpatialUnit).
-    SRID 32718 (WGS 84 / UTM Zona 18 Sur - Lima Metropolitana).
+    SRID configurable (por defecto 32718, WGS 84 / UTM Zona 18 Sur - Lima Metropolitana).
     """
     __tablename__ = 'tg_lote'
 
@@ -20,7 +27,7 @@ class TgLote(Base):
     
     # Atributo geométrico principal
     objcad_lote_gemo = Column(
-        Geometry(geometry_type='POLYGON', srid=32718, spatial_index=True), 
+        Geometry(geometry_type='POLYGON', srid=SRID, spatial_index=True), 
         nullable=True
     )
 
@@ -37,6 +44,9 @@ class UsuarioSistema(Base):
     role = Column(String(30), default="operador_catastral")
     email = Column(String(100))
     is_active = Column(Boolean, default=True)
+    # Comma-separated cadastral sectors this principal is authorised to read and
+    # write. This is the authorization policy the endpoints enforce.
+    sectores_autorizados = Column(String(100), nullable=True, default="0101")
 
 class TitularPredio(Base):
     """

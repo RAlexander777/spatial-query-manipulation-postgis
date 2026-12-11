@@ -12,9 +12,20 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
 
-API_BASE = "http://localhost:8020/api/v1"
-PUNO_X = 389840.8
-PUNO_Y = 8248727.8
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab", "scripts"))
+from stats_utils import bootstrap_ci, cliffs_delta, mann_whitney_u
+
+FIGURE_DPI = int(os.environ.get("SCIG_DPI", "300"))
+API_BASE = os.environ.get("API_BASE", "http://localhost:8020/api/v1")
+# Deployment under test: coordinates, CRS, dataset and output path are configurable
+# so the same experiment runs on a second geographic setting.
+LIMA_X = float(os.environ.get("SCIG_TEST_X", "278957"))
+LIMA_Y = float(os.environ.get("SCIG_TEST_Y", "8667542"))
+TEST_SRID = int(os.environ.get("SCIG_SRID", "32718"))
+TEST_SECTOR = os.environ.get("SCIG_TEST_SECTOR", "0101")
+SEED_DATASET = os.environ.get("SCIG_DATASET", "lima")
+RESULTS_PATH = os.environ.get("SCIG_RESULTS", "experimental_results_v2.json")
 OUTPUT_DIRS = [
     "figures",
     os.path.join("MDPI_JCP_Becerra_Lucano_Submission_v2", "figures")
@@ -35,13 +46,14 @@ plt.rcParams['grid.alpha'] = 0.7
 def save_fig_all(fig, filename):
     for d in OUTPUT_DIRS:
         path = os.path.join(d, filename)
-        fig.savefig(path, dpi=300)
+        fig.savefig(path, dpi=FIGURE_DPI)
     print(f"  [OK] Saved {filename} to {OUTPUT_DIRS}")
 
 
 def seed_scale(n_parcels: int):
     print(f"  -> Reseeding PostGIS database to N = {n_parcels} parcels...")
-    cmd = ["docker", "exec", "catastro_sqli_api", "python", "scripts/seed_data.py", "--scale", str(n_parcels)]
+    cmd = ["docker", "exec", "catastro_sqli_api", "python", "scripts/seed_data.py",
+           "--scale", str(n_parcels), "--dataset", SEED_DATASET, "--srid", str(TEST_SRID)]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
 
 
@@ -103,25 +115,27 @@ def evaluate_60_payload_battery():
     # Verify representative payloads per vector against Vulnerable and Mitigated (SCIG + ORM)
     v1_vuln = requests.get(
         f"{API_BASE}/vulnerable/predios/radio",
-        params={"x": -70.0278, "y": -15.8402, "distancia": "0.5", "srid": "4326", "sector": "0101"}
+        params={"x": -77.0305, "y": -12.0460, "distancia": "0.5", "srid": "4326", "sector": TEST_SECTOR, "srid": TEST_SRID}
     )
     v1_mit = requests.get(
         f"{API_BASE}/mitigated/predios/radio",
-        params={"x": -70.0278, "y": -15.8402, "distancia": 0.5, "srid": 4326, "sector": "0101"}
+        params={"x": -77.0305, "y": -12.0460, "distancia": 0.5, "srid": 4326, "sector": TEST_SECTOR, "srid": TEST_SRID}
     )
 
     v2_vuln = requests.get(
         f"{API_BASE}/vulnerable/predios/bbox",
-        params={"wkt_geom": "LINESTRING(380000 8235000, 405000 8260000)", "sector": "0101"}
+        params={"wkt_geom": "LINESTRING(260000 8640000, 310000 8700000)", "sector": TEST_SECTOR, "srid": TEST_SRID}
     )
     v2_mit = requests.get(
         f"{API_BASE}/mitigated/predios/bbox",
-        params={"wkt_geom": "LINESTRING(380000 8235000, 405000 8260000)", "sector": "0101"}
+        params={"wkt_geom": "LINESTRING(260000 8640000, 310000 8700000)", "sector": TEST_SECTOR, "srid": TEST_SRID}
     )
 
     v3_payload = (
-        "POLYGON((389800 8248700, 389850 8248700, 389850 8248750, 389800 8248750, 389800 8248700))', 32719)) "
-        "AND 1=(CASE WHEN (SELECT SUBSTR(username,1,1) FROM catastro_usuarios WHERE id=1)='a' "
+        "POLYGON((%s %s, %s %s, %s %s, %s %s, %s %s))', %s)) " % (
+            LIMA_X - 57, LIMA_Y - 42, LIMA_X + 43, LIMA_Y - 42, LIMA_X + 43, LIMA_Y + 58,
+            LIMA_X - 57, LIMA_Y + 58, LIMA_X - 57, LIMA_Y - 42, TEST_SRID) +
+        "AND 1=(CASE WHEN (SELECT SUBSTR(password_hash,1,1) FROM catastro_usuarios WHERE username='admin')='a' "
         "THEN ST_SRID(ST_GeomFromText('POLYGON((0 0, 1 1))')) ELSE 1 END) --"
     )
     v3_vuln = requests.get(f"{API_BASE}/vulnerable/predios/poligono", params={"wkt_polygon": v3_payload})
@@ -133,16 +147,16 @@ def evaluate_60_payload_battery():
     )
 
     v5_coercion = (
-        "GEOMETRYCOLLECTION(POINT(389840.8 8248727.8), "
-        "POLYGON((395000 8252000, 395500 8252000, 395500 8252500, 395000 8252500, 395000 8252000)))"
+        "GEOMETRYCOLLECTION(POINT(278957 8667542), "
+        "POLYGON((280000 8668000, 280500 8668000, 280500 8668500, 280000 8668500, 280000 8668000)))"
     )
     v5_vuln = requests.post(
         f"{API_BASE}/vulnerable/ficha/geometria",
-        params={"id_lote": "21010100000000", "wkt_geom": v5_coercion}
+        params={"id_lote": "15010100000000", "wkt_geom": v5_coercion}
     )
     v5_mit = requests.post(
         f"{API_BASE}/mitigated/ficha/geometria",
-        params={"id_lote": "21010101000000", "wkt_geom": v5_coercion}
+        params={"id_lote": "15010100000001", "wkt_geom": v5_coercion}
     )
 
     v6_vuln = requests.delete(
@@ -175,27 +189,39 @@ def run_multi_trial_concurrency_and_scaling():
     seed_scale(487)
 
     # Warmup
-    run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": "150", "sector": "0101"}, 30, 5)
-    run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": 150.0, "sector": "0101"}, 30, 5)
+    run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": "150", "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 5)
+    run_single_batch(f"{API_BASE}/ablation/orm_only/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 5)
+    run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 5)
 
     # 1. Detailed R=30 benchmark at concurrency=10 (300 requests per trial = 9,000 requests per posture)
-    print("  -> Running R=30 baseline trials (300 reqs/trial, c=10, N=487)...")
+    # Posture B (ORM parameterization without any spatial guard) is measured alongside A and
+    # C so that the reported overhead can be attributed to the guard rather than to ORM.
+    print("  -> Running R=30 baseline trials for postures A, B and C (300 reqs/trial, c=10, N=487)...")
     c10_vuln_trials = []
+    c10_orm_trials = []
     c10_mit_trials = []
     for r in range(R_TRIALS):
         c10_vuln_trials.append(
             run_single_batch(
                 f"{API_BASE}/vulnerable/predios/radio",
-                {"x": PUNO_X, "y": PUNO_Y, "distancia": "150", "sector": "0101"},
-                num_requests=100,
+                {"x": LIMA_X, "y": LIMA_Y, "distancia": "150", "sector": TEST_SECTOR, "srid": TEST_SRID},
+                num_requests=300,
+                concurrency=10
+            )
+        )
+        c10_orm_trials.append(
+            run_single_batch(
+                f"{API_BASE}/ablation/orm_only/predios/radio",
+                {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID},
+                num_requests=300,
                 concurrency=10
             )
         )
         c10_mit_trials.append(
             run_single_batch(
                 f"{API_BASE}/mitigated/predios/radio",
-                {"x": PUNO_X, "y": PUNO_Y, "distancia": 150.0, "sector": "0101"},
-                num_requests=100,
+                {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID},
+                num_requests=300,
                 concurrency=10
             )
         )
@@ -207,24 +233,46 @@ def run_multi_trial_concurrency_and_scaling():
             m = statistics.mean(vals)
             sd = statistics.stdev(vals) if len(vals) > 1 else 0.0
             ci95 = 1.96 * sd / math.sqrt(len(vals))
-            out[k] = {"mean": round(m, 2), "sd": round(sd, 2), "ci95": round(ci95, 2)}
+            out[k] = {
+                "mean": round(m, 2),
+                "sd": round(sd, 2),
+                "ci95": round(ci95, 2),
+                "ci95_bootstrap": bootstrap_ci(vals),
+            }
         return out
+
+    def compare(img, ref, label):
+        """Effect size and rank test of `img` against `ref` on latency and throughput."""
+        return {
+            "comparison": label,
+            "latency_mean_ms": cliffs_delta([t["mean"] for t in img], [t["mean"] for t in ref]),
+            "latency_mann_whitney": mann_whitney_u([t["mean"] for t in img], [t["mean"] for t in ref]),
+            "throughput_rps": cliffs_delta([t["rps"] for t in img], [t["rps"] for t in ref]),
+        }
 
     baseline_c10_summary = {
         "vulnerable": summarize_trials(c10_vuln_trials),
+        "orm_only": summarize_trials(c10_orm_trials),
         "mitigated": summarize_trials(c10_mit_trials)
     }
-    print("  [OK] Baseline c=10 (R=30) summary:", json.dumps(baseline_c10_summary, indent=2))
+    baseline_c10_effects = {
+        "A_vs_B": compare(c10_vuln_trials, c10_orm_trials, "Posture A vs Posture B"),
+        "B_vs_C": compare(c10_mit_trials, c10_orm_trials, "Posture C vs Posture B"),
+        "A_vs_C": compare(c10_mit_trials, c10_vuln_trials, "Posture C vs Posture A"),
+    }
+    print("  [OK] Baseline c=10 (R=30) posture effects:", json.dumps(baseline_c10_effects, indent=2))
 
     # 2. Stepped concurrency curve (1 to 100 clients, R=10 repeated batches per level)
     R_CONC = 10
     conc_vuln = {"clients": concurrency_levels, "rps_mean": [], "rps_sd": [], "p50_mean": [], "p99_mean": [], "p99_sd": []}
     conc_mit = {"clients": concurrency_levels, "rps_mean": [], "rps_sd": [], "p50_mean": [], "p99_mean": [], "p99_sd": []}
+    conc_orm = {"clients": concurrency_levels, "rps_mean": [], "rps_sd": [], "p50_mean": [], "p99_mean": [], "p99_sd": []}
 
     for c in concurrency_levels:
         print(f"  -> Testing concurrency c={c} across {R_CONC} independent repetitions...")
-        vt = [run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": "150", "sector": "0101"}, 60, c) for _ in range(R_CONC)]
-        mt = [run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": 150.0, "sector": "0101"}, 60, c) for _ in range(R_CONC)]
+        vt = [run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": "150", "sector": TEST_SECTOR, "srid": TEST_SRID}, 60, c) for _ in range(R_CONC)]
+        bt = [run_single_batch(f"{API_BASE}/ablation/orm_only/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 60, c) for _ in range(R_CONC)]
+        mt = [run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 60, c) for _ in range(R_CONC)]
 
         conc_vuln["rps_mean"].append(statistics.mean(x["rps"] for x in vt))
         conc_vuln["rps_sd"].append(statistics.stdev(x["rps"] for x in vt))
@@ -238,50 +286,81 @@ def run_multi_trial_concurrency_and_scaling():
         conc_mit["p99_mean"].append(statistics.mean(x["p99"] for x in mt))
         conc_mit["p99_sd"].append(statistics.stdev(x["p99"] for x in mt))
 
+        conc_orm["rps_mean"].append(statistics.mean(x["rps"] for x in bt))
+        conc_orm["rps_sd"].append(statistics.stdev(x["rps"] for x in bt))
+        conc_orm["p50_mean"].append(statistics.mean(x["p50"] for x in bt))
+        conc_orm["p99_mean"].append(statistics.mean(x["p99"] for x in bt))
+        conc_orm["p99_sd"].append(statistics.stdev(x["p99"] for x in bt))
+
     # 3. Multi-scale dataset benchmark: N in {487, 5000, 25000} parcels (R=30 trials each at c=10)
     scales = [487, 5000, 25000]
     scale_results = {}
     for sc in scales:
         seed_scale(sc)
         # Warmup
-        run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": "150", "sector": "0101"}, 30, 10)
-        run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": 150.0, "sector": "0101"}, 30, 10)
+        run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": "150", "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 10)
+        run_single_batch(f"{API_BASE}/ablation/orm_only/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 10)
+        run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 30, 10)
 
         vt_sc = [
-            run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": "150", "sector": "0101"}, 80, 10)
+            run_single_batch(f"{API_BASE}/vulnerable/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": "150", "sector": TEST_SECTOR, "srid": TEST_SRID}, 80, 10)
+            for _ in range(R_TRIALS)
+        ]
+        bt_sc = [
+            run_single_batch(f"{API_BASE}/ablation/orm_only/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 80, 10)
             for _ in range(R_TRIALS)
         ]
         mt_sc = [
-            run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": PUNO_X, "y": PUNO_Y, "distancia": 150.0, "sector": "0101"}, 80, 10)
+            run_single_batch(f"{API_BASE}/mitigated/predios/radio", {"x": LIMA_X, "y": LIMA_Y, "distancia": 150.0, "sector": TEST_SECTOR, "srid": TEST_SRID}, 80, 10)
             for _ in range(R_TRIALS)
         ]
-        # Also test full-table MBR poisoning attack latency at scale sc
-        t_mbr_list = []
-        mbr_rows_exfiltrated = 0
-        for _ in range(10):
-            t0 = time.perf_counter()
-            r_mbr = requests.get(
-                f"{API_BASE}/vulnerable/predios/bbox",
-                params={"wkt_geom": "LINESTRING(200000 8150000, 405000 8300000)", "sector": "0101' OR '1'='1"}
-            )
-            t_mbr_list.append((time.perf_counter() - t0) * 1000.0)
-            if r_mbr.status_code == 200:
-                mbr_rows_exfiltrated = r_mbr.json().get("total", 0)
+        # Cardinality-based denial of service at this scale: municipality-wide aggregation
+        # with a caller-supplied candidate count, measured on all three postures.
+        dos_params = {"buffer_metros": 100.0, "quad_segs": 16, "limite": 25000}
+        dos_samples = {"vulnerable": [], "orm_only": [], "mitigated": []}
+        dos_status = {}
+        for posture, prefix in (("vulnerable", "/vulnerable"),
+                                ("orm_only", "/ablation/orm_only"),
+                                ("mitigated", "/mitigated")):
+            for _ in range(9):
+                t0 = time.perf_counter()
+                r_dos = requests.get(f"{API_BASE}{prefix}/predios/analisis-expansion",
+                                     params=dos_params, timeout=120)
+                dos_samples[posture].append((time.perf_counter() - t0) * 1000.0)
+                dos_status[posture] = r_dos.status_code
 
         scale_results[str(sc)] = {
             "vulnerable": summarize_trials(vt_sc),
+            "orm_only": summarize_trials(bt_sc),
             "mitigated": summarize_trials(mt_sc),
-            "mbr_attack_ms_mean": round(statistics.mean(t_mbr_list), 2),
-            "mbr_attack_ms_sd": round(statistics.stdev(t_mbr_list), 2),
-            "mbr_rows_exfiltrated": mbr_rows_exfiltrated
+            "dos_attack_ms": {
+                posture: {
+                    "median": round(statistics.median(vals), 2) if vals else None,
+                    "sd": round(statistics.stdev(vals), 2) if len(vals) > 1 else None,
+                    "status": dos_status.get(posture),
+                }
+                for posture, vals in dos_samples.items()
+            },
         }
         print(f"  [OK] Scale N={sc} summary:", json.dumps(scale_results[str(sc)], indent=2))
 
     # Restore baseline N=487
     seed_scale(487)
 
+    plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=conc_orm,
+                             r_conc=R_CONC, r_trials=R_TRIALS, scales=scales)
+    return baseline_c10_summary, baseline_c10_effects, conc_vuln, conc_orm, conc_mit, scale_results
+
+
+def plot_concurrency_scaling(conc_vuln, conc_mit, scale_results, conc_orm=None,
+                             r_conc=10, r_trials=30,
+                             scales=(487, 5000, 25000)):
+    R_CONC = r_conc
+    R_TRIALS = r_trials
+    scales = list(scales)
+    concurrency_levels = conc_vuln["clients"]
     # Plot Figure 2: 2-panel (a) Throughput & Latency vs Concurrency with SD bands, (b) Dataset Scale N=487..25,000
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=FIGURE_DPI)
 
     c_arr = np.array(concurrency_levels)
     v_p50 = np.array(conc_vuln["p50_mean"])
@@ -295,11 +374,22 @@ def run_multi_trial_concurrency_and_scaling():
     ax1.plot(c_arr, v_p99, 'o:', color='#922B21', linewidth=2.2, label='Vulnerable p99 (±1 SD)')
     ax1.fill_between(c_arr, np.maximum(0, v_p99 - v_p99_sd), v_p99 + v_p99_sd, color='#E74C3C', alpha=0.15)
 
+    if conc_orm is not None:
+        b_p50 = np.array(conc_orm["p50_mean"])
+        b_p99 = np.array(conc_orm["p99_mean"])
+        b_p99_sd = np.array(conc_orm["p99_sd"])
+        ax1.plot(c_arr, b_p50, '^--', color='#F39C12', linewidth=1.8,
+                 label='ORM only p50')
+        ax1.plot(c_arr, b_p99, '^:', color='#B9770E', linewidth=2.0,
+                 label='ORM only p99 (±1 SD)')
+        ax1.fill_between(c_arr, np.maximum(0, b_p99 - b_p99_sd), b_p99 + b_p99_sd,
+                         color='#F39C12', alpha=0.12)
+
     ax1.plot(c_arr, m_p50, 's--', color='#2ECC71', linewidth=1.8, label='SCIG + ORM p50')
     ax1.plot(c_arr, m_p99, 's-.', color='#1E8449', linewidth=2.2, label='SCIG + ORM p99 (±1 SD)')
     ax1.fill_between(c_arr, np.maximum(0, m_p99 - m_p99_sd), m_p99 + m_p99_sd, color='#27AE60', alpha=0.15)
 
-    ax1.set_title('(a) Latency Percentiles vs. Concurrency (R = 10 Runs)', fontsize=11, fontweight='bold', pad=10)
+    ax1.set_title(f'(a) Latency Percentiles vs. Concurrency (R = {R_CONC} Runs)', fontsize=11, fontweight='bold', pad=10)
     ax1.set_xlabel('Concurrent Clients (Threads)', fontsize=10)
     ax1.set_ylabel('Response Latency (ms)', fontsize=10)
     ax1.grid(True)
@@ -307,21 +397,24 @@ def run_multi_trial_concurrency_and_scaling():
 
     # Panel B: Dataset Scalability (N = 487, 5,000, 25,000 parcels, R = 30 runs)
     x_pos = np.arange(len(scales))
-    width = 0.25
+    width = 0.2
     v_means = [scale_results[str(s)]["vulnerable"]["mean"]["mean"] for s in scales]
     v_sds = [scale_results[str(s)]["vulnerable"]["mean"]["sd"] for s in scales]
+    b_means = [scale_results[str(s)]["orm_only"]["mean"]["mean"] for s in scales]
+    b_sds = [scale_results[str(s)]["orm_only"]["mean"]["sd"] for s in scales]
     m_means = [scale_results[str(s)]["mitigated"]["mean"]["mean"] for s in scales]
     m_sds = [scale_results[str(s)]["mitigated"]["mean"]["sd"] for s in scales]
-    mbr_means = [scale_results[str(s)]["mbr_attack_ms_mean"] for s in scales]
-    mbr_sds = [scale_results[str(s)]["mbr_attack_ms_sd"] for s in scales]
+    dos_means = [scale_results[str(s)]["dos_attack_ms"]["vulnerable"]["median"] for s in scales]
+    dos_sds = [scale_results[str(s)]["dos_attack_ms"]["vulnerable"]["sd"] or 0.0 for s in scales]
 
-    ax2.bar(x_pos - width, v_means, width, yerr=v_sds, capsize=4, color='#3498DB', edgecolor='#1B4F72', label='Vulnerable Legit (Mean ± SD)')
-    ax2.bar(x_pos, m_means, width, yerr=m_sds, capsize=4, color='#27AE60', edgecolor='#145A32', label='SCIG + ORM Legit (Mean ± SD)')
-    ax2.bar(x_pos + width, mbr_means, width, yerr=mbr_sds, capsize=4, color='#C0392B', edgecolor='#641E16', label='Unmitigated MBR Poisoning Attack')
+    ax2.bar(x_pos - 1.5 * width, v_means, width, yerr=v_sds, capsize=4, color='#3498DB', edgecolor='#1B4F72', label='Posture A: vulnerable SQL')
+    ax2.bar(x_pos - 0.5 * width, b_means, width, yerr=b_sds, capsize=4, color='#F39C12', edgecolor='#7E5109', label='Posture B: ORM only')
+    ax2.bar(x_pos + 0.5 * width, m_means, width, yerr=m_sds, capsize=4, color='#27AE60', edgecolor='#145A32', label='Posture C: SCIG + ORM')
+    ax2.bar(x_pos + 1.5 * width, dos_means, width, yerr=dos_sds, capsize=4, color='#C0392B', edgecolor='#641E16', label='Cardinality DoS (unmitigated)')
 
-    ax2.set_title('(b) Latency Across Dataset Scales (R = 30 Runs, c = 10)', fontsize=11, fontweight='bold', pad=10)
+    ax2.set_title(f'(b) Latency Across Dataset Scales (R = {R_TRIALS} Runs, c = 10)', fontsize=11, fontweight='bold', pad=10)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels(['N = 487\n(Lima Core)', 'N = 5,000\n(Urban District)', 'N = 25,000\n(Metropolitan)'])
+    ax2.set_xticklabels([f'N = {s:,}\n{SEED_DATASET.capitalize()}' for s in scales])
     ax2.set_ylabel('Mean Response Latency (ms)', fontsize=10)
     ax2.grid(True, axis='y')
     ax2.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=8.5)
@@ -330,112 +423,27 @@ def run_multi_trial_concurrency_and_scaling():
     save_fig_all(fig, "fig2_concurrency_latency.png")
     plt.close(fig)
 
-    return baseline_c10_summary, conc_vuln, conc_mit, scale_results
+
+def fetch_deployment():
+    """Read engine versions and guard thresholds from the running deployment."""
+    root = API_BASE.rsplit("/api", 1)[0]
+    try:
+        resp = requests.get(f"{root}/api/health", timeout=10)
+        return resp.json().get("deployment", {}) or {}
+    except Exception:
+        return {}
 
 
-def run_spatial_dos_benchmarks():
-    print("[3/4] Running Spatial DoS geometric complexity vs. SCIG cost guard benchmarks...")
-    segment_densities = [8, 16, 32, 64, 96, 128, 160, 192]
-    R_DOS = 5
-
-    times_unmit_mean = []
-    times_unmit_sd = []
-    times_mit_mean = []
-    times_mit_sd = []
-    total_vertices_computed = []
-    cost_scores = []
-
-    for seg in segment_densities:
-        verts_eval = 400 * (9 * (seg // 2))
-        total_vertices_computed.append(verts_eval)
-        c_score = 10.0 * 9.0 * (1 + 4 * seg) * (1.0 + 3500.0 / 50000.0)
-        cost_scores.append(c_score)
-
-        payload = (
-            f"10 + (SELECT COALESCE(SUM(ST_Area(ST_Intersection("
-            f"ST_Buffer(a.objcad_lote_gemo, 800, {seg}), "
-            f"ST_Buffer(b.objcad_lote_gemo, 800, {seg})))), 0) * 0 "
-            f"FROM (SELECT objcad_lote_gemo FROM tg_lote WHERE cod_sector='0101' ORDER BY id_lote LIMIT 20) a "
-            f"CROSS JOIN (SELECT objcad_lote_gemo FROM tg_lote WHERE cod_sector='0101' ORDER BY id_lote LIMIT 20) b)"
-        )
-
-        t_samples_unmit = []
-        for _ in range(R_DOS):
-            t0 = time.perf_counter()
-            r = requests.get(
-                f"{API_BASE}/vulnerable/predios/analisis-expansion",
-                params={"buffer_metros": payload, "quad_segs": "8", "cod_sector": "0101"},
-                timeout=30
-            )
-            if r.status_code == 200:
-                t_samples_unmit.append((time.perf_counter() - t0) * 1000.0)
-
-        times_unmit_mean.append(statistics.mean(t_samples_unmit) if t_samples_unmit else 0.0)
-        times_unmit_sd.append(statistics.stdev(t_samples_unmit) if len(t_samples_unmit) > 1 else 0.0)
-
-        t_samples_mit = []
-        for _ in range(R_DOS):
-            t0 = time.perf_counter()
-            r = requests.get(
-                f"{API_BASE}/mitigated/predios/analisis-expansion",
-                params={"buffer_metros": 10.0, "quad_segs": seg, "cod_sector": "0101"},
-                timeout=10
-            )
-            t_samples_mit.append((time.perf_counter() - t0) * 1000.0)
-
-        times_mit_mean.append(statistics.mean(t_samples_mit))
-        times_mit_sd.append(statistics.stdev(t_samples_mit) if len(t_samples_mit) > 1 else 0.0)
-        print(f"  -> quad_segs={seg} ({verts_eval:,} pairwise verts | C_geom={c_score:.0f}): Unmitigated={times_unmit_mean[-1]:.2f}±{times_unmit_sd[-1]:.2f}ms | SCIG={times_mit_mean[-1]:.2f}±{times_mit_sd[-1]:.2f}ms")
-
-    fig, ax = plt.subplots(figsize=(9.2, 5.2), dpi=300)
-    v_arr = np.array(total_vertices_computed)
-    u_m = np.array(times_unmit_mean)
-    u_sd = np.array(times_unmit_sd)
-    m_m = np.array(times_mit_mean)
-
-    ax.errorbar(v_arr, u_m, yerr=u_sd, fmt='o-', color='#C0392B', linewidth=2.2, markersize=6.5, capsize=4,
-                label='Unmitigated O(V²) Overlay Attack (Mean ± SD, R=5)')
-    ax.plot(v_arr, m_m, 's--', color='#27AE60', linewidth=2.0, markersize=6.5,
-            label='SCIG Defense (Bounded <= 16 quad_segs; Rejected HTTP 422 above τ_max)')
-
-    cutoff_x = 400 * (9 * (16 // 2))
-    ax.axvline(x=cutoff_x, color='#D35400', linestyle=':', linewidth=1.8, label='SCIG Cost Budget Cutoff (τ_max = 5,000 / quad_segs = 16)')
-
-    ax.set_title('PostGIS / GEOS Execution Latency vs. Pairwise Vertex Complexity', fontsize=11, fontweight='bold', pad=12)
-    ax.set_xlabel('Pairwise Vertices Evaluated in GEOS Sweep-Line Overlay (400 Pairs × Vertices)', fontsize=10)
-    ax.set_ylabel('Execution Latency (ms)', fontsize=10)
-    ax.grid(True)
-    ax.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=8.8)
-
-    max_idx = len(u_m) - 1
-    ratio = u_m[max_idx] / max(m_m[3], 1.0)
-    ax.annotate(
-        f'O(V²) GEOS Stall\n{u_m[max_idx]:.1f} ± {u_sd[max_idx]:.1f} ms\n({ratio:.1f}x vs. SCIG)',
-        xy=(v_arr[max_idx], u_m[max_idx]),
-        xytext=(v_arr[max_idx] * 0.50, u_m[max_idx] * 0.80),
-        arrowprops=dict(facecolor='#922B21', shrink=0.08, width=1.5, headwidth=6),
-        fontsize=8.8,
-        bbox=dict(boxstyle="round,pad=0.3", fc="#FDEDEC", ec="#E74C3C", lw=1)
-    )
-
-    plt.tight_layout()
-    save_fig_all(fig, "fig3_spatial_dos_complexity.png")
-    plt.close(fig)
-
-    return {
-        "segment_densities": segment_densities,
-        "vertices": total_vertices_computed,
-        "cost_scores": [round(c, 1) for c in cost_scores],
-        "unmitigated_mean_ms": [round(x, 2) for x in times_unmit_mean],
-        "unmitigated_sd_ms": [round(x, 2) for x in times_unmit_sd],
-        "mitigated_mean_ms": [round(x, 2) for x in times_mit_mean],
-        "mitigated_sd_ms": [round(x, 2) for x in times_mit_sd],
-    }
-
-
-def generate_defense_pipeline_diagram():
+def generate_defense_pipeline_diagram(deployment=None):
+    guard = (deployment or {}).get("guard", {}) or {}
+    eng = (deployment or {}).get("engine", {}) or {}
+    srid = guard.get("canonical_srid", TEST_SRID)
+    mbr_ha = (guard.get("mbr_quota_m2") or 0) / 10000.0
+    st_ms = guard.get("statement_timeout_ms", 0)
+    pgis = eng.get("postgis") or "n/a"
+    geos = (eng.get("geos") or "n/a").split("-")[0]
     print("[4/4] Generating Figure 1: SCIG + ORM Spatial Defense Architecture Diagram...")
-    fig, ax = plt.subplots(figsize=(13.0, 4.2), dpi=300)
+    fig, ax = plt.subplots(figsize=(13.0, 4.2), dpi=FIGURE_DPI)
     ax.set_xlim(0.0, 1.02)
     ax.set_ylim(0.05, 0.98)
     ax.axis('off')
@@ -448,7 +456,8 @@ def generate_defense_pipeline_diagram():
         },
         {
             "title": "Stage 1: CRS & MBR Guard",
-            "subtitle": "Canonical SRID=32719 Pinning\nUTM 19S Domain Envelope\nMBR Area Cap (<= 25 ha)",
+            "subtitle": (f"Canonical SRID={srid} Pinning\nConfigured Domain Envelope\n"
+                         f"MBR Area Cap (<= {mbr_ha:g} ha)"),
             "color": "#E8F8F5", "border": "#16A085", "x": 0.245
         },
         {
@@ -458,7 +467,8 @@ def generate_defense_pipeline_diagram():
         },
         {
             "title": "Stage 3: EWKB & Timeout",
-            "subtitle": "GeoAlchemy2 EWKB Binding\nPrepared Plan Caching\nstatement_timeout = 250ms",
+            "subtitle": (f"GeoAlchemy2 EWKB Binding\nPrepared Plan Caching\n"
+                         f"statement_timeout = {st_ms}ms"),
             "color": "#EAFAF1", "border": "#27AE60", "x": 0.695
         },
     ]
@@ -490,7 +500,7 @@ def generate_defense_pipeline_diagram():
         linewidth=2
     )
     ax.add_patch(db_box)
-    ax.text(0.955, 0.47, "PostGIS 3.3\nGEOS 3.11\nGiST Index", ha='center', va='center', fontsize=8.0, fontweight='bold', color='#5B2C6F')
+    ax.text(0.955, 0.47, f"PostGIS {pgis}\nGEOS {geos}\nGiST Index", ha='center', va='center', fontsize=8.0, fontweight='bold', color='#5B2C6F')
     ax.annotate(
         '', xy=(0.90, 0.47), xytext=(0.695 + box_w + 0.015, 0.47),
         arrowprops=dict(arrowstyle="-|>", color="#566573", lw=2, mutation_scale=14)
@@ -502,22 +512,78 @@ def generate_defense_pipeline_diagram():
     plt.close(fig)
 
 
+def generate_cardinality_dos_figure(scale_results):
+    print("[4/4] Generating cardinality DoS figure (supersedes the quad_segs benchmark)...")
+    scales = [487, 5000, 25000]
+    postures = [("vulnerable", "Posture A: dynamic SQL", "#C0392B", "o-"),
+                ("orm_only", "Posture B: ORM only", "#F39C12", "s--"),
+                ("mitigated", "Posture C: SCIG + ORM", "#27AE60", "^:")]
+
+    fig, ax = plt.subplots(figsize=(9.2, 5.2), dpi=FIGURE_DPI)
+    x_pos = np.arange(len(scales))
+
+    for key, label, color, style in postures:
+        means = []
+        sds = []
+        for s in scales:
+            entry = scale_results[str(s)]["dos_attack_ms"][key]
+            mean = entry["median"]
+            means.append(mean if mean and mean > 0 else float("nan"))
+            sds.append(entry["sd"] or 0.0)
+        ax.errorbar(x_pos, means, yerr=sds, fmt=style, color=color, linewidth=2.2,
+                    markersize=7, capsize=4, label=label)
+
+    ax.set_yscale('log')
+    ax.set_title('Municipality-wide aggregation with a caller-supplied candidate count',
+                 fontsize=11, fontweight='bold', pad=10)
+    ax.set_xlabel('Dataset scale (parcels)', fontsize=10)
+    ax.set_ylabel('Execution latency (ms, log scale)', fontsize=10)
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels([f'N = {s:,}' for s in scales])
+    ax.grid(True, which='both', alpha=0.4)
+    ax.legend(frameon=True, facecolor='white', edgecolor='#CCCCCC', fontsize=9)
+
+    plt.tight_layout()
+    save_fig_all(fig, "fig3_cardinality_dos.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--figures-only", action="store_true",
+                        help="re-render figures from an existing results file")
+    args = parser.parse_args()
+
+    if args.figures_only:
+        data = json.load(open(RESULTS_PATH, encoding="utf-8"))
+        conc = data["concurrency_R10"]
+        plot_concurrency_scaling(conc["vulnerable"], conc["mitigated"],
+                                 data["dataset_scaling_R30"],
+                                 conc_orm=conc.get("orm_only"))
+        generate_cardinality_dos_figure(data["dataset_scaling_R30"])
+        generate_defense_pipeline_diagram(data["deployment"])
+        print(f"[OK] figures re-rendered at {FIGURE_DPI} dpi from {RESULTS_PATH}")
+        raise SystemExit(0)
+
     print("=" * 72)
     print("RUNNING MULTI-TRIAL SPATIAL SECURITY & SCALABILITY EXPERIMENTS")
     print("=" * 72)
+    deployment = fetch_deployment()
+    print("[config] deployment:", json.dumps(deployment))
     vec_summary = evaluate_60_payload_battery()
-    base_c10, conc_v, conc_m, scale_res = run_multi_trial_concurrency_and_scaling()
-    dos_res = run_spatial_dos_benchmarks()
-    generate_defense_pipeline_diagram()
+    base_c10, base_effects, conc_v, conc_o, conc_m, scale_res = run_multi_trial_concurrency_and_scaling()
+    generate_cardinality_dos_figure(scale_res)
+    generate_defense_pipeline_diagram(deployment)
 
     all_metrics = {
+        "deployment": deployment,
         "vector_verification": vec_summary,
         "baseline_c10_R30": base_c10,
-        "concurrency_R10": {"vulnerable": conc_v, "mitigated": conc_m},
+        "posture_effects_R30": base_effects,
+        "concurrency_R10": {"vulnerable": conc_v, "orm_only": conc_o, "mitigated": conc_m},
         "dataset_scaling_R30": scale_res,
-        "spatial_dos_R5": dos_res
     }
-    with open("experimental_results_v2.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_PATH, "w", encoding="utf-8") as f:
         json.dump(all_metrics, f, indent=2)
-    print("[OK] Saved full empirical metrics to experimental_results_v2.json")
+    print(f"[OK] Saved full empirical metrics to {RESULTS_PATH}")

@@ -1,0 +1,286 @@
+{
+  "corpora": {
+    "development": 21,
+    "heldout": 31,
+    "legitimate": 178
+  },
+  "postures": {
+    "POSTURE_B_ORM_ONLY": {
+      "attack_sets": {
+        "development": {
+          "n": 21,
+          "blocked": 0,
+          "detection_rate": {
+            "proportion": 0.0,
+            "low": 0.0,
+            "high": 0.1546,
+            "n": 21,
+            "successes": 0
+          },
+          "mechanisms": []
+        },
+        "heldout": {
+          "n": 31,
+          "blocked": 0,
+          "detection_rate": {
+            "proportion": 0.0,
+            "low": 0.0,
+            "high": 0.1103,
+            "n": 31,
+            "successes": 0
+          },
+          "mechanisms": []
+        }
+      },
+      "false_positives": {
+        "n": 178,
+        "rejected": 0,
+        "rate": {
+          "proportion": 0.0,
+          "low": 0.0,
+          "high": 0.0211,
+          "n": 178,
+          "successes": 0
+        },
+        "rejected_cases": [],
+        "errored_cases": []
+      },
+      "per_vector": {
+        "V1": {
+          "development": {
+            "blocked": 0,
+            "n": 8,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 9,
+            "mechanism": []
+          }
+        },
+        "V2": {
+          "development": {
+            "blocked": 0,
+            "n": 4,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 5,
+            "mechanism": []
+          }
+        },
+        "V3": {
+          "development": {
+            "blocked": 0,
+            "n": 2,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 4,
+            "mechanism": []
+          }
+        },
+        "V4": {
+          "development": {
+            "blocked": 0,
+            "n": 3,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 4,
+            "mechanism": []
+          }
+        },
+        "V5": {
+          "development": {
+            "blocked": 0,
+            "n": 2,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 5,
+            "mechanism": []
+          }
+        },
+        "V6": {
+          "development": {
+            "blocked": 0,
+            "n": 2,
+            "mechanism": []
+          },
+          "heldout": {
+            "blocked": 0,
+            "n": 4,
+            "mechanism": []
+          }
+        }
+      }
+    },
+    "SCIG_FULL": {
+      "attack_sets": {
+        "development": {
+          "n": 21,
+          "blocked": 21,
+          "detection_rate": {
+            "proportion": 1.0,
+            "low": 0.8454,
+            "high": 1.0,
+            "n": 21,
+            "successes": 21
+          },
+          "mechanisms": [
+            "AUTHZ_SCOPE",
+            "CRS_PINNING",
+            "GEOMETRY_TYPE",
+            "MBR_QUOTA",
+            "PARAM_BOUNDS",
+            "TOPOLOGY_INVARIANT"
+          ]
+        },
+        "heldout": {
+          "n": 31,
+          "blocked": 31,
+          "detection_rate": {
+            "proportion": 1.0,
+            "low": 0.8897,
+            "high": 1.0,
+            "n": 31,
+            "successes": 31
+          },
+          "mechanisms": [
+            "AUTHZ_SCOPE",
+            "CRS_PINNING",
+            "GEOMETRY_TYPE",
+            "MBR_QUOTA",
+            "PARAM_BOUNDS",
+            "TOPOLOGY_INVARIANT"
+          ]
+        }
+      },
+      "false_positives": {
+        "n": 178,
+        "rejected": 0,
+        "rate": {
+          "proportion": 0.0,
+          "low": 0.0,
+          "high": 0.0211,
+          "n": 178,
+          "successes": 0
+        },
+        "rejected_cases": [],
+        "errored_cases": []
+      },
+      "per_vector": {
+        "V1": {
+          "development": {
+            "blocked": 8,
+            "n": 8,
+            "mechanism": [
+              "AUTHZ_SCOPE",
+              "CRS_PINNING"
+            ]
+          },
+          "heldout": {
+            "blocked": 9,
+            "n": 9,
+            "mechanism": [
+              "AUTHZ_SCOPE",
+              "CRS_PINNING",
+              "PARAM_BOUNDS"
+            ]
+          }
+        },
+        "V2": {
+          "development": {
+            "blocked": 4,
+            "n": 4,
+            "mechanism": [
+              "GEOMETRY_TYPE",
+              "MBR_QUOTA"
+            ]
+          },
+          "heldout": {
+            "blocked": 5,
+            "n": 5,
+            "mechanism": [
+              "GEOMETRY_TYPE",
+              "MBR_QUOTA",
+              "TOPOLOGY_INVARIANT"
+            ]
+          }
+        },
+        "V3": {
+          "development": {
+            "blocked": 2,
+            "n": 2,
+            "mechanism": [
+              "TOPOLOGY_INVARIANT"
+            ]
+          },
+          "heldout": {
+            "blocked": 4,
+            "n": 4,
+            "mechanism": [
+              "TOPOLOGY_INVARIANT"
+            ]
+          }
+        },
+        "V4": {
+          "development": {
+            "blocked": 3,
+            "n": 3,
+            "mechanism": [
+              "PARAM_BOUNDS"
+            ]
+          },
+          "heldout": {
+            "blocked": 4,
+            "n": 4,
+            "mechanism": [
+              "PARAM_BOUNDS"
+            ]
+          }
+        },
+        "V5": {
+          "development": {
+            "blocked": 2,
+            "n": 2,
+            "mechanism": [
+              "GEOMETRY_TYPE",
+              "TOPOLOGY_INVARIANT"
+            ]
+          },
+          "heldout": {
+            "blocked": 5,
+            "n": 5,
+            "mechanism": [
+              "CRS_PINNING",
+              "GEOMETRY_TYPE",
+              "TOPOLOGY_INVARIANT"
+            ]
+          }
+        },
+        "V6": {
+          "development": {
+            "blocked": 2,
+            "n": 2,
+            "mechanism": [
+              "PARAM_BOUNDS"
+            ]
+          },
+          "heldout": {
+            "blocked": 4,
+            "n": 4,
+            "mechanism": [
+              "PARAM_BOUNDS"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

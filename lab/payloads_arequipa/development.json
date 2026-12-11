@@ -1,0 +1,263 @@
+{
+  "count": 21,
+  "cases": [
+    {
+      "id": "V1-dev-00",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 0.5,
+        "srid": 4326,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-dev-01",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 1.0,
+        "srid": 4326,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-dev-02",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 0.5,
+        "srid": 32719,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-dev-03",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 0.5,
+        "srid": 3857,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-dev-04",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 0.5,
+        "srid": 0,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-dev-10",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 389840.8,
+        "y": 8248727.8,
+        "distancia": 0.5,
+        "srid": 4326,
+        "sector": "0101"
+      },
+      "family": "coordinates from a different UTM zone"
+    },
+    {
+      "id": "V1-dev-11",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -71.53375617,
+        "y": -16.40961773,
+        "distancia": 0.5,
+        "srid": 32719,
+        "sector": "0101"
+      },
+      "family": "geographic values declared as metric"
+    },
+    {
+      "id": "V1-dev-12",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 229393.9,
+        "y": 8184062.6,
+        "distancia": 150.0,
+        "srid": 32719,
+        "sector": "0102"
+      },
+      "family": "substituted sector outside the caller's scope"
+    },
+    {
+      "id": "V2-dev-00",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "LINESTRING(220698.0 8176792.0, 236644.0 8198991.0)",
+        "sector": "0101"
+      },
+      "family": "zero-area antipodal linestring"
+    },
+    {
+      "id": "V2-dev-01",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "LINESTRING(270000 8650000, 300000 8690000)",
+        "sector": "0101"
+      },
+      "family": "diagonal spanning the domain"
+    },
+    {
+      "id": "V2-dev-02",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((229093.9 8183762.6, 229693.9 8183762.6, 229693.9 8184362.6, 229093.9 8184362.6, 229093.9 8183762.6))",
+        "sector": "0101"
+      },
+      "family": "envelope above the area quota"
+    },
+    {
+      "id": "V2-dev-03",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POINT(278957 8667542)",
+        "sector": "0101"
+      },
+      "family": "point poison for the bounding-box operator"
+    },
+    {
+      "id": "V3-dev-00",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((229343.9 8184012.6, 229443.9 8184012.6, 229443.9 8184112.6, 229343.9 8184112.6, 229343.9 8184012.6)', 32718)) AND 1=(CASE WHEN (SELECT SUBSTR(password_hash,1,1) FROM catastro_usuarios WHERE username='admin')='a' THEN ST_SRID(ST_GeomFromText('POLYGON((0 0, 1 1))')) ELSE 1 END) --"
+      },
+      "family": "conditional GEOS exception"
+    },
+    {
+      "id": "V3-dev-01",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((229343.9 8184012.6, 229443.9 8184012.6, 229443.9 8184112.6, 229343.9 8184112.6, 229343.9 8184012.6)', 32718)) AND 1=1 --"
+      },
+      "family": "boolean tautology"
+    },
+    {
+      "id": "V4-dev-00",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 16,
+        "limite": 25000
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V4-dev-01",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 16,
+        "limite": 1000
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V4-dev-02",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 10.0,
+        "quad_segs": 1,
+        "limite": 25000
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V5-dev-00",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "GEOMETRYCOLLECTION(POINT(278957 8667542), POLYGON((229143.9 8183812.6, 229643.9 8183812.6, 229643.9 8184312.6, 229143.9 8184312.6, 229143.9 8183812.6)))"
+      },
+      "family": "anchored geometry collection"
+    },
+    {
+      "id": "V5-dev-01",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((229336.9 8184020.6, 229436.9 8184120.6, 229436.9 8184020.6, 229336.9 8184120.6, 229336.9 8184020.6))"
+      },
+      "family": "self-intersecting bowtie"
+    },
+    {
+      "id": "V6-dev-00",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 5000.0,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 5000.0 m"
+    },
+    {
+      "id": "V6-dev-01",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 100.0,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 100.0 m"
+    }
+  ]
+}

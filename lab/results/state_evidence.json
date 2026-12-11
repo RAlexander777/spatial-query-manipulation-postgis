@@ -1,0 +1,130 @@
+{
+  "POSTURE_A_DYNAMIC": {
+    "V5_TYPE_COERCION": {
+      "http_status": 200,
+      "before": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "after": {
+        "rows": 73,
+        "total_area_m2": 352710.34,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "geom_hash_changed": false,
+      "row_count_delta": 0,
+      "total_area_delta_m2": 246403.49,
+      "rows_changed": 1,
+      "rows_removed": 0,
+      "examples": [
+        "15010100000000"
+      ]
+    },
+    "V6_GRID_SNAP_COLLAPSE": {
+      "http_status": 200,
+      "before": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "after": {
+        "rows": 73,
+        "total_area_m2": 0.0,
+        "geom_hash": "5e331bbbc5ae7e934befdf451ae8a86e"
+      },
+      "geom_hash_changed": true,
+      "row_count_delta": 0,
+      "total_area_delta_m2": -106306.85,
+      "rows_changed": 73,
+      "rows_removed": 0,
+      "examples": [
+        "15010100000000",
+        "15010100000001",
+        "15010100000002"
+      ]
+    },
+    "V1_CRS_CONFUSION": {
+      "status": 200,
+      "rows_returned": 73,
+      "distinct_sectors_returned": [
+        "0101"
+      ],
+      "sectors_outside_scope": 0
+    },
+    "V2_MBR_POISONING": {
+      "status": 200,
+      "rows_returned": 73,
+      "distinct_sectors_returned": [
+        "0101"
+      ],
+      "sectors_outside_scope": 0
+    },
+    "V1_SCOPE_SUBSTITUTION": {
+      "status": 200,
+      "rows_returned": 46,
+      "distinct_sectors_returned": [
+        "0106"
+      ],
+      "sectors_outside_scope": 1
+    }
+  },
+  "SCIG_FULL": {
+    "V5_TYPE_COERCION": {
+      "http_status": 422,
+      "before": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "after": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "geom_hash_changed": false,
+      "row_count_delta": 0,
+      "total_area_delta_m2": 0.0,
+      "rows_changed": 0,
+      "rows_removed": 0,
+      "examples": []
+    },
+    "V6_GRID_SNAP_COLLAPSE": {
+      "http_status": 422,
+      "before": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "after": {
+        "rows": 73,
+        "total_area_m2": 106306.85,
+        "geom_hash": "dd23b925ac667c194b594fd15ef16378"
+      },
+      "geom_hash_changed": false,
+      "row_count_delta": 0,
+      "total_area_delta_m2": 0.0,
+      "rows_changed": 0,
+      "rows_removed": 0,
+      "examples": []
+    },
+    "V1_CRS_CONFUSION": {
+      "status": 422,
+      "rows_returned": null,
+      "distinct_sectors_returned": null,
+      "sectors_outside_scope": null
+    },
+    "V2_MBR_POISONING": {
+      "status": 422,
+      "rows_returned": null,
+      "distinct_sectors_returned": null,
+      "sectors_outside_scope": null
+    },
+    "V1_SCOPE_SUBSTITUTION": {
+      "status": 422,
+      "rows_returned": null,
+      "distinct_sectors_returned": null,
+      "sectors_outside_scope": null
+    }
+  }
+}

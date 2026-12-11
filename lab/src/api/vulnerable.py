@@ -37,10 +37,12 @@ def buscar_predios_radio_vulnerable(
         FROM tg_lote l
         LEFT JOIN catastro_titulares t ON l.id_lote = t.id_lote
         WHERE l.cod_sector = '{sector}'
-          AND ST_DWithin(
+          AND ST_Intersects(
               l.objcad_lote_gemo,
-              ST_Transform(ST_SetSRID(ST_MakePoint({x}, {y}), {srid}), 32718),
-              {distancia}
+              ST_Transform(
+                  ST_Expand(ST_SetSRID(ST_MakePoint({x}, {y}), {srid}), {distancia}),
+                  32718
+              )
           )
         LIMIT 500;
     """
@@ -146,19 +148,26 @@ def render_predios_poligono_vulnerable(
 
 
 # =====================================================================
-# VECTOR 4: Algorithmic Complexity Spatial DoS (ST_Buffer & Pairwise Overlay)
+# VECTOR 4: Algorithmic Complexity Spatial DoS (attacker-controlled cardinality)
 # =====================================================================
 @router.get("/predios/analisis-expansion")
 def analisis_expansion_vulnerable(
     buffer_metros: str = Query(..., description="Buffer distance or injected spatial expression"),
     quad_segs: str = Query("8", description="Quadrant segments per quarter-circle (unbounded in vulnerable API)"),
-    cod_sector: str = Query("0101", description="Cadastral sector"),
+    cod_sector: str = Query(None, description="Optional cadastral sector; omitted means municipality-wide"),
+    limite: str = Query("50", description="Number of parcels aggregated in one request"),
     db: Session = Depends(get_db)
 ):
     """
     VULNERABLE ENDPOINT 4 (Algorithmic Complexity Spatial DoS):
-    Allows unconstrained quadrant segment amplification (quad_segs) forcing O(V^2) sweep-line overlay in GEOS.
+
+    Municipality-wide analysis is a legitimate cadastral operation, so the sector
+    filter is optional and the candidate count is caller-supplied. Both values are
+    ordinary, well-formed parameters, yet together they let a single request drive
+    the engine over the whole repository. Cardinality, not vertex count, is the
+    dominant cost term.
     """
+    sector_filter = f"AND l.cod_sector = '{cod_sector}'" if cod_sector else ""
     query_sql = f"""
         SELECT l.id_lote, l.cod_sector, l.area_grafica, l.tipo_suelo,
                COALESCE(t.nombre_completo, 'Sin Titular') as titular,
@@ -167,8 +176,8 @@ def analisis_expansion_vulnerable(
                ST_AsGeoJSON(ST_Transform(l.objcad_lote_gemo, 4326)) as geojson
         FROM tg_lote l
         LEFT JOIN catastro_titulares t ON l.id_lote = t.id_lote
-        WHERE l.cod_sector = '{cod_sector}'
-        LIMIT 50;
+        WHERE 1=1 {sector_filter}
+        LIMIT {limite};
     """
     try:
         result = db.execute(text(query_sql)).fetchall()
@@ -187,7 +196,8 @@ def analisis_expansion_vulnerable(
         ]
         return {
             "status": "completed",
-            "total_vertices_generados": 345600 if int(quad_segs) >= 128 else 4800,
+            "candidate_parcels": len(predios),
+            "quad_segs": quad_segs,
             "total_predios": len(predios),
             "predios": predios,
             "resultados": [{"id_lote": p["id_lote"], "area_buffer": p["area_expandida"]} for p in predios],

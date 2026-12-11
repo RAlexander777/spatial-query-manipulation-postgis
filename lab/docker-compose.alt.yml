@@ -1,0 +1,43 @@
+version: '3.8'
+
+# Second software stack for the external-validity check: PostgreSQL 16 with
+# PostGIS 3.4 instead of PostgreSQL 15 / PostGIS 3.3. Same image sources, same code.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: catastro_alt_db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgis_secure_pass_2026
+      - POSTGRES_DB=catastro_sqli_db
+    ports:
+      - "5489:5432"
+    volumes:
+      - pgdata_alt:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d catastro_sqli_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: catastro_alt_api
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8021:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgis_secure_pass_2026@db:5432/catastro_sqli_db
+      - SCIG_SRID=${SCIG_SRID:-32718}
+      - SCIG_X_MIN=${SCIG_X_MIN:-260000}
+      - SCIG_X_MAX=${SCIG_X_MAX:-310000}
+      - SCIG_Y_MIN=${SCIG_Y_MIN:-8640000}
+      - SCIG_Y_MAX=${SCIG_Y_MAX:-8700000}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata_alt:

@@ -1,0 +1,2212 @@
+{
+  "count": 178,
+  "cases": [
+    {
+      "id": "LGT-000",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8666642.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-001",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8666642.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-002",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8666642.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-003",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8666642.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-004",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667242.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-005",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667242.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-006",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667242.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-007",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667242.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-008",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667842.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-009",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667842.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-010",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667842.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-011",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8667842.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-012",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8668442.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-013",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8668442.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-014",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8668442.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-015",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278357.0,
+        "y": 8668442.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-016",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8666642.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-017",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8666642.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-018",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8666642.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-019",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8666642.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-020",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667242.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-021",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667242.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-022",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667242.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-023",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667242.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-024",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667842.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-025",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667842.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-026",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667842.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-027",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8667842.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-028",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8668442.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-029",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8668442.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-030",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8668442.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-031",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278657.0,
+        "y": 8668442.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-032",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8666642.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-033",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8666642.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-034",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8666642.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-035",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8666642.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-036",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667242.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-037",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667242.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-038",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667242.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-039",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667242.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-040",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667842.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-041",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667842.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-042",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667842.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-043",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667842.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-044",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8668442.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-045",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8668442.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-046",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8668442.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-047",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8668442.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-048",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8666642.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-049",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8666642.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-050",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8666642.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-051",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8666642.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-052",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667242.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-053",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667242.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-054",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667242.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-055",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667242.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-056",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667842.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-057",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667842.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-058",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667842.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-059",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8667842.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-060",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8668442.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-061",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8668442.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-062",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8668442.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-063",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279257.0,
+        "y": 8668442.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-064",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8666642.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-065",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8666642.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-066",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8666642.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-067",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8666642.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-068",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667242.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-069",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667242.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-070",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667242.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-071",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667242.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-072",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667842.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-073",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667842.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-074",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667842.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-075",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8667842.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-076",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8668442.0,
+        "distancia": 10.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 10.0 m"
+    },
+    {
+      "id": "LGT-077",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8668442.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 50.0 m"
+    },
+    {
+      "id": "LGT-078",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8668442.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 150.0 m"
+    },
+    {
+      "id": "LGT-079",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 279557.0,
+        "y": 8668442.0,
+        "distancia": 500.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "proximity query at 500.0 m"
+    },
+    {
+      "id": "LGT-080",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278337.0 8666622.0, 278377.0 8666622.0, 278377.0 8666662.0, 278337.0 8666662.0, 278337.0 8666622.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-081",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278297.0 8666582.0, 278417.0 8666582.0, 278417.0 8666702.0, 278297.0 8666702.0, 278297.0 8666582.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-082",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278207.0 8666492.0, 278507.0 8666492.0, 278507.0 8666792.0, 278207.0 8666792.0, 278207.0 8666492.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-083",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278109.5 8666394.5, 278604.5 8666394.5, 278604.5 8666889.5, 278109.5 8666889.5, 278109.5 8666394.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-084",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278337.0 8667222.0, 278377.0 8667222.0, 278377.0 8667262.0, 278337.0 8667262.0, 278337.0 8667222.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-085",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278297.0 8667182.0, 278417.0 8667182.0, 278417.0 8667302.0, 278297.0 8667302.0, 278297.0 8667182.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-086",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278207.0 8667092.0, 278507.0 8667092.0, 278507.0 8667392.0, 278207.0 8667392.0, 278207.0 8667092.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-087",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278109.5 8666994.5, 278604.5 8666994.5, 278604.5 8667489.5, 278109.5 8667489.5, 278109.5 8666994.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-088",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278337.0 8667822.0, 278377.0 8667822.0, 278377.0 8667862.0, 278337.0 8667862.0, 278337.0 8667822.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-089",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278297.0 8667782.0, 278417.0 8667782.0, 278417.0 8667902.0, 278297.0 8667902.0, 278297.0 8667782.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-090",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278207.0 8667692.0, 278507.0 8667692.0, 278507.0 8667992.0, 278207.0 8667992.0, 278207.0 8667692.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-091",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278109.5 8667594.5, 278604.5 8667594.5, 278604.5 8668089.5, 278109.5 8668089.5, 278109.5 8667594.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-092",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278337.0 8668422.0, 278377.0 8668422.0, 278377.0 8668462.0, 278337.0 8668462.0, 278337.0 8668422.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-093",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278297.0 8668382.0, 278417.0 8668382.0, 278417.0 8668502.0, 278297.0 8668502.0, 278297.0 8668382.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-094",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278207.0 8668292.0, 278507.0 8668292.0, 278507.0 8668592.0, 278207.0 8668592.0, 278207.0 8668292.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-095",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278109.5 8668194.5, 278604.5 8668194.5, 278604.5 8668689.5, 278109.5 8668689.5, 278109.5 8668194.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-096",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278637.0 8666622.0, 278677.0 8666622.0, 278677.0 8666662.0, 278637.0 8666662.0, 278637.0 8666622.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-097",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278597.0 8666582.0, 278717.0 8666582.0, 278717.0 8666702.0, 278597.0 8666702.0, 278597.0 8666582.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-098",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278507.0 8666492.0, 278807.0 8666492.0, 278807.0 8666792.0, 278507.0 8666792.0, 278507.0 8666492.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-099",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278409.5 8666394.5, 278904.5 8666394.5, 278904.5 8666889.5, 278409.5 8666889.5, 278409.5 8666394.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-100",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278637.0 8667222.0, 278677.0 8667222.0, 278677.0 8667262.0, 278637.0 8667262.0, 278637.0 8667222.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-101",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278597.0 8667182.0, 278717.0 8667182.0, 278717.0 8667302.0, 278597.0 8667302.0, 278597.0 8667182.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-102",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278507.0 8667092.0, 278807.0 8667092.0, 278807.0 8667392.0, 278507.0 8667392.0, 278507.0 8667092.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-103",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278409.5 8666994.5, 278904.5 8666994.5, 278904.5 8667489.5, 278409.5 8667489.5, 278409.5 8666994.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-104",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278637.0 8667822.0, 278677.0 8667822.0, 278677.0 8667862.0, 278637.0 8667862.0, 278637.0 8667822.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-105",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278597.0 8667782.0, 278717.0 8667782.0, 278717.0 8667902.0, 278597.0 8667902.0, 278597.0 8667782.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-106",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278507.0 8667692.0, 278807.0 8667692.0, 278807.0 8667992.0, 278507.0 8667992.0, 278507.0 8667692.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-107",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278409.5 8667594.5, 278904.5 8667594.5, 278904.5 8668089.5, 278409.5 8668089.5, 278409.5 8667594.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-108",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278637.0 8668422.0, 278677.0 8668422.0, 278677.0 8668462.0, 278637.0 8668462.0, 278637.0 8668422.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-109",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278597.0 8668382.0, 278717.0 8668382.0, 278717.0 8668502.0, 278597.0 8668502.0, 278597.0 8668382.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-110",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278507.0 8668292.0, 278807.0 8668292.0, 278807.0 8668592.0, 278507.0 8668592.0, 278507.0 8668292.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-111",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278409.5 8668194.5, 278904.5 8668194.5, 278904.5 8668689.5, 278409.5 8668689.5, 278409.5 8668194.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-112",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278937.0 8666622.0, 278977.0 8666622.0, 278977.0 8666662.0, 278937.0 8666662.0, 278937.0 8666622.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-113",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278897.0 8666582.0, 279017.0 8666582.0, 279017.0 8666702.0, 278897.0 8666702.0, 278897.0 8666582.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-114",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278807.0 8666492.0, 279107.0 8666492.0, 279107.0 8666792.0, 278807.0 8666792.0, 278807.0 8666492.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-115",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278709.5 8666394.5, 279204.5 8666394.5, 279204.5 8666889.5, 278709.5 8666889.5, 278709.5 8666394.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-116",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278937.0 8667222.0, 278977.0 8667222.0, 278977.0 8667262.0, 278937.0 8667262.0, 278937.0 8667222.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 40.0 m side"
+    },
+    {
+      "id": "LGT-117",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278897.0 8667182.0, 279017.0 8667182.0, 279017.0 8667302.0, 278897.0 8667302.0, 278897.0 8667182.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 120.0 m side"
+    },
+    {
+      "id": "LGT-118",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278807.0 8667092.0, 279107.0 8667092.0, 279107.0 8667392.0, 278807.0 8667392.0, 278807.0 8667092.0))",
+        "sector": "0101"
+      },
+      "family": "viewport of 300.0 m side"
+    },
+    {
+      "id": "LGT-119",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278709.5 8666994.5, 279204.5 8666994.5, 279204.5 8667489.5, 278709.5 8667489.5, 278709.5 8666994.5))",
+        "sector": "0101"
+      },
+      "family": "viewport of 495.0 m side"
+    },
+    {
+      "id": "LGT-120",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8666642.000, 278357.000 8666702.000, 278297.000 8666642.000, 278357.000 8666582.000, 278417.000 8666642.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-121",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8666642.000, 278399.426 8666684.426, 278357.000 8666702.000, 278314.574 8666684.426, 278297.000 8666642.000, 278314.574 8666599.574, 278357.000 8666582.000, 278399.426 8666599.574, 278417.000 8666642.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-122",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8666642.000, 278415.847 8666653.705, 278412.433 8666664.961, 278406.888 8666675.334, 278399.426 8666684.426, 278390.334 8666691.888, 278379.961 8666697.433, 278368.705 8666700.847, 278357.000 8666702.000, 278345.295 8666700.847, 278334.039 8666697.433, 278323.666 8666691.888, 278314.574 8666684.426, 278307.112 8666675.334, 278301.567 8666664.961, 278298.153 8666653.705, 278297.000 8666642.000, 278298.153 8666630.295, 278301.567 8666619.039, 278307.112 8666608.666, 278314.574 8666599.574, 278323.666 8666592.112, 278334.039 8666586.567, 278345.295 8666583.153, 278357.000 8666582.000, 278368.705 8666583.153, 278379.961 8666586.567, 278390.334 8666592.112, 278399.426 8666599.574, 278406.888 8666608.666, 278412.433 8666619.039, 278415.847 8666630.295, 278417.000 8666642.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-123",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8666642.000, 278416.918 8666645.140, 278416.671 8666648.272, 278416.261 8666651.386, 278415.689 8666654.475, 278414.956 8666657.529, 278414.063 8666660.541, 278413.015 8666663.502, 278411.813 8666666.404, 278410.460 8666669.239, 278408.962 8666672.000, 278407.320 8666674.678, 278405.541 8666677.267, 278403.629 8666679.759, 278401.589 8666682.148, 278399.426 8666684.426, 278397.148 8666686.589, 278394.759 8666688.629, 278392.267 8666690.541, 278389.678 8666692.320, 278387.000 8666693.962, 278384.239 8666695.460, 278381.404 8666696.813, 278378.502 8666698.015, 278375.541 8666699.063, 278372.529 8666699.956, 278369.475 8666700.689, 278366.386 8666701.261, 278363.272 8666701.671, 278360.140 8666701.918, 278357.000 8666702.000, 278353.860 8666701.918, 278350.728 8666701.671, 278347.614 8666701.261, 278344.525 8666700.689, 278341.471 8666699.956, 278338.459 8666699.063, 278335.498 8666698.015, 278332.596 8666696.813, 278329.761 8666695.460, 278327.000 8666693.962, 278324.322 8666692.320, 278321.733 8666690.541, 278319.241 8666688.629, 278316.852 8666686.589, 278314.574 8666684.426, 278312.411 8666682.148, 278310.371 8666679.759, 278308.459 8666677.267, 278306.680 8666674.678, 278305.038 8666672.000, 278303.540 8666669.239, 278302.187 8666666.404, 278300.985 8666663.502, 278299.937 8666660.541, 278299.044 8666657.529, 278298.311 8666654.475, 278297.739 8666651.386, 278297.329 8666648.272, 278297.082 8666645.140, 278297.000 8666642.000, 278297.082 8666638.860, 278297.329 8666635.728, 278297.739 8666632.614, 278298.311 8666629.525, 278299.044 8666626.471, 278299.937 8666623.459, 278300.985 8666620.498, 278302.187 8666617.596, 278303.540 8666614.761, 278305.038 8666612.000, 278306.680 8666609.322, 278308.459 8666606.733, 278310.371 8666604.241, 278312.411 8666601.852, 278314.574 8666599.574, 278316.852 8666597.411, 278319.241 8666595.371, 278321.733 8666593.459, 278324.322 8666591.680, 278327.000 8666590.038, 278329.761 8666588.540, 278332.596 8666587.187, 278335.498 8666585.985, 278338.459 8666584.937, 278341.471 8666584.044, 278344.525 8666583.311, 278347.614 8666582.739, 278350.728 8666582.329, 278353.860 8666582.082, 278357.000 8666582.000, 278360.140 8666582.082, 278363.272 8666582.329, 278366.386 8666582.739, 278369.475 8666583.311, 278372.529 8666584.044, 278375.541 8666584.937, 278378.502 8666585.985, 278381.404 8666587.187, 278384.239 8666588.540, 278387.000 8666590.038, 278389.678 8666591.680, 278392.267 8666593.459, 278394.759 8666595.371, 278397.148 8666597.411, 278399.426 8666599.574, 278401.589 8666601.852, 278403.629 8666604.241, 278405.541 8666606.733, 278407.320 8666609.322, 278408.962 8666612.000, 278410.460 8666614.761, 278411.813 8666617.596, 278413.015 8666620.498, 278414.063 8666623.459, 278414.956 8666626.471, 278415.689 8666629.525, 278416.261 8666632.614, 278416.671 8666635.728, 278416.918 8666638.860, 278417.000 8666642.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-124",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667242.000, 278357.000 8667302.000, 278297.000 8667242.000, 278357.000 8667182.000, 278417.000 8667242.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-125",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667242.000, 278399.426 8667284.426, 278357.000 8667302.000, 278314.574 8667284.426, 278297.000 8667242.000, 278314.574 8667199.574, 278357.000 8667182.000, 278399.426 8667199.574, 278417.000 8667242.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-126",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667242.000, 278415.847 8667253.705, 278412.433 8667264.961, 278406.888 8667275.334, 278399.426 8667284.426, 278390.334 8667291.888, 278379.961 8667297.433, 278368.705 8667300.847, 278357.000 8667302.000, 278345.295 8667300.847, 278334.039 8667297.433, 278323.666 8667291.888, 278314.574 8667284.426, 278307.112 8667275.334, 278301.567 8667264.961, 278298.153 8667253.705, 278297.000 8667242.000, 278298.153 8667230.295, 278301.567 8667219.039, 278307.112 8667208.666, 278314.574 8667199.574, 278323.666 8667192.112, 278334.039 8667186.567, 278345.295 8667183.153, 278357.000 8667182.000, 278368.705 8667183.153, 278379.961 8667186.567, 278390.334 8667192.112, 278399.426 8667199.574, 278406.888 8667208.666, 278412.433 8667219.039, 278415.847 8667230.295, 278417.000 8667242.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-127",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667242.000, 278416.918 8667245.140, 278416.671 8667248.272, 278416.261 8667251.386, 278415.689 8667254.475, 278414.956 8667257.529, 278414.063 8667260.541, 278413.015 8667263.502, 278411.813 8667266.404, 278410.460 8667269.239, 278408.962 8667272.000, 278407.320 8667274.678, 278405.541 8667277.267, 278403.629 8667279.759, 278401.589 8667282.148, 278399.426 8667284.426, 278397.148 8667286.589, 278394.759 8667288.629, 278392.267 8667290.541, 278389.678 8667292.320, 278387.000 8667293.962, 278384.239 8667295.460, 278381.404 8667296.813, 278378.502 8667298.015, 278375.541 8667299.063, 278372.529 8667299.956, 278369.475 8667300.689, 278366.386 8667301.261, 278363.272 8667301.671, 278360.140 8667301.918, 278357.000 8667302.000, 278353.860 8667301.918, 278350.728 8667301.671, 278347.614 8667301.261, 278344.525 8667300.689, 278341.471 8667299.956, 278338.459 8667299.063, 278335.498 8667298.015, 278332.596 8667296.813, 278329.761 8667295.460, 278327.000 8667293.962, 278324.322 8667292.320, 278321.733 8667290.541, 278319.241 8667288.629, 278316.852 8667286.589, 278314.574 8667284.426, 278312.411 8667282.148, 278310.371 8667279.759, 278308.459 8667277.267, 278306.680 8667274.678, 278305.038 8667272.000, 278303.540 8667269.239, 278302.187 8667266.404, 278300.985 8667263.502, 278299.937 8667260.541, 278299.044 8667257.529, 278298.311 8667254.475, 278297.739 8667251.386, 278297.329 8667248.272, 278297.082 8667245.140, 278297.000 8667242.000, 278297.082 8667238.860, 278297.329 8667235.728, 278297.739 8667232.614, 278298.311 8667229.525, 278299.044 8667226.471, 278299.937 8667223.459, 278300.985 8667220.498, 278302.187 8667217.596, 278303.540 8667214.761, 278305.038 8667212.000, 278306.680 8667209.322, 278308.459 8667206.733, 278310.371 8667204.241, 278312.411 8667201.852, 278314.574 8667199.574, 278316.852 8667197.411, 278319.241 8667195.371, 278321.733 8667193.459, 278324.322 8667191.680, 278327.000 8667190.038, 278329.761 8667188.540, 278332.596 8667187.187, 278335.498 8667185.985, 278338.459 8667184.937, 278341.471 8667184.044, 278344.525 8667183.311, 278347.614 8667182.739, 278350.728 8667182.329, 278353.860 8667182.082, 278357.000 8667182.000, 278360.140 8667182.082, 278363.272 8667182.329, 278366.386 8667182.739, 278369.475 8667183.311, 278372.529 8667184.044, 278375.541 8667184.937, 278378.502 8667185.985, 278381.404 8667187.187, 278384.239 8667188.540, 278387.000 8667190.038, 278389.678 8667191.680, 278392.267 8667193.459, 278394.759 8667195.371, 278397.148 8667197.411, 278399.426 8667199.574, 278401.589 8667201.852, 278403.629 8667204.241, 278405.541 8667206.733, 278407.320 8667209.322, 278408.962 8667212.000, 278410.460 8667214.761, 278411.813 8667217.596, 278413.015 8667220.498, 278414.063 8667223.459, 278414.956 8667226.471, 278415.689 8667229.525, 278416.261 8667232.614, 278416.671 8667235.728, 278416.918 8667238.860, 278417.000 8667242.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-128",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667842.000, 278357.000 8667902.000, 278297.000 8667842.000, 278357.000 8667782.000, 278417.000 8667842.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-129",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667842.000, 278399.426 8667884.426, 278357.000 8667902.000, 278314.574 8667884.426, 278297.000 8667842.000, 278314.574 8667799.574, 278357.000 8667782.000, 278399.426 8667799.574, 278417.000 8667842.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-130",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667842.000, 278415.847 8667853.705, 278412.433 8667864.961, 278406.888 8667875.334, 278399.426 8667884.426, 278390.334 8667891.888, 278379.961 8667897.433, 278368.705 8667900.847, 278357.000 8667902.000, 278345.295 8667900.847, 278334.039 8667897.433, 278323.666 8667891.888, 278314.574 8667884.426, 278307.112 8667875.334, 278301.567 8667864.961, 278298.153 8667853.705, 278297.000 8667842.000, 278298.153 8667830.295, 278301.567 8667819.039, 278307.112 8667808.666, 278314.574 8667799.574, 278323.666 8667792.112, 278334.039 8667786.567, 278345.295 8667783.153, 278357.000 8667782.000, 278368.705 8667783.153, 278379.961 8667786.567, 278390.334 8667792.112, 278399.426 8667799.574, 278406.888 8667808.666, 278412.433 8667819.039, 278415.847 8667830.295, 278417.000 8667842.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-131",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8667842.000, 278416.918 8667845.140, 278416.671 8667848.272, 278416.261 8667851.386, 278415.689 8667854.475, 278414.956 8667857.529, 278414.063 8667860.541, 278413.015 8667863.502, 278411.813 8667866.404, 278410.460 8667869.239, 278408.962 8667872.000, 278407.320 8667874.678, 278405.541 8667877.267, 278403.629 8667879.759, 278401.589 8667882.148, 278399.426 8667884.426, 278397.148 8667886.589, 278394.759 8667888.629, 278392.267 8667890.541, 278389.678 8667892.320, 278387.000 8667893.962, 278384.239 8667895.460, 278381.404 8667896.813, 278378.502 8667898.015, 278375.541 8667899.063, 278372.529 8667899.956, 278369.475 8667900.689, 278366.386 8667901.261, 278363.272 8667901.671, 278360.140 8667901.918, 278357.000 8667902.000, 278353.860 8667901.918, 278350.728 8667901.671, 278347.614 8667901.261, 278344.525 8667900.689, 278341.471 8667899.956, 278338.459 8667899.063, 278335.498 8667898.015, 278332.596 8667896.813, 278329.761 8667895.460, 278327.000 8667893.962, 278324.322 8667892.320, 278321.733 8667890.541, 278319.241 8667888.629, 278316.852 8667886.589, 278314.574 8667884.426, 278312.411 8667882.148, 278310.371 8667879.759, 278308.459 8667877.267, 278306.680 8667874.678, 278305.038 8667872.000, 278303.540 8667869.239, 278302.187 8667866.404, 278300.985 8667863.502, 278299.937 8667860.541, 278299.044 8667857.529, 278298.311 8667854.475, 278297.739 8667851.386, 278297.329 8667848.272, 278297.082 8667845.140, 278297.000 8667842.000, 278297.082 8667838.860, 278297.329 8667835.728, 278297.739 8667832.614, 278298.311 8667829.525, 278299.044 8667826.471, 278299.937 8667823.459, 278300.985 8667820.498, 278302.187 8667817.596, 278303.540 8667814.761, 278305.038 8667812.000, 278306.680 8667809.322, 278308.459 8667806.733, 278310.371 8667804.241, 278312.411 8667801.852, 278314.574 8667799.574, 278316.852 8667797.411, 278319.241 8667795.371, 278321.733 8667793.459, 278324.322 8667791.680, 278327.000 8667790.038, 278329.761 8667788.540, 278332.596 8667787.187, 278335.498 8667785.985, 278338.459 8667784.937, 278341.471 8667784.044, 278344.525 8667783.311, 278347.614 8667782.739, 278350.728 8667782.329, 278353.860 8667782.082, 278357.000 8667782.000, 278360.140 8667782.082, 278363.272 8667782.329, 278366.386 8667782.739, 278369.475 8667783.311, 278372.529 8667784.044, 278375.541 8667784.937, 278378.502 8667785.985, 278381.404 8667787.187, 278384.239 8667788.540, 278387.000 8667790.038, 278389.678 8667791.680, 278392.267 8667793.459, 278394.759 8667795.371, 278397.148 8667797.411, 278399.426 8667799.574, 278401.589 8667801.852, 278403.629 8667804.241, 278405.541 8667806.733, 278407.320 8667809.322, 278408.962 8667812.000, 278410.460 8667814.761, 278411.813 8667817.596, 278413.015 8667820.498, 278414.063 8667823.459, 278414.956 8667826.471, 278415.689 8667829.525, 278416.261 8667832.614, 278416.671 8667835.728, 278416.918 8667838.860, 278417.000 8667842.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-132",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8668442.000, 278357.000 8668502.000, 278297.000 8668442.000, 278357.000 8668382.000, 278417.000 8668442.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-133",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8668442.000, 278399.426 8668484.426, 278357.000 8668502.000, 278314.574 8668484.426, 278297.000 8668442.000, 278314.574 8668399.574, 278357.000 8668382.000, 278399.426 8668399.574, 278417.000 8668442.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-134",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8668442.000, 278415.847 8668453.705, 278412.433 8668464.961, 278406.888 8668475.334, 278399.426 8668484.426, 278390.334 8668491.888, 278379.961 8668497.433, 278368.705 8668500.847, 278357.000 8668502.000, 278345.295 8668500.847, 278334.039 8668497.433, 278323.666 8668491.888, 278314.574 8668484.426, 278307.112 8668475.334, 278301.567 8668464.961, 278298.153 8668453.705, 278297.000 8668442.000, 278298.153 8668430.295, 278301.567 8668419.039, 278307.112 8668408.666, 278314.574 8668399.574, 278323.666 8668392.112, 278334.039 8668386.567, 278345.295 8668383.153, 278357.000 8668382.000, 278368.705 8668383.153, 278379.961 8668386.567, 278390.334 8668392.112, 278399.426 8668399.574, 278406.888 8668408.666, 278412.433 8668419.039, 278415.847 8668430.295, 278417.000 8668442.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-135",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278417.000 8668442.000, 278416.918 8668445.140, 278416.671 8668448.272, 278416.261 8668451.386, 278415.689 8668454.475, 278414.956 8668457.529, 278414.063 8668460.541, 278413.015 8668463.502, 278411.813 8668466.404, 278410.460 8668469.239, 278408.962 8668472.000, 278407.320 8668474.678, 278405.541 8668477.267, 278403.629 8668479.759, 278401.589 8668482.148, 278399.426 8668484.426, 278397.148 8668486.589, 278394.759 8668488.629, 278392.267 8668490.541, 278389.678 8668492.320, 278387.000 8668493.962, 278384.239 8668495.460, 278381.404 8668496.813, 278378.502 8668498.015, 278375.541 8668499.063, 278372.529 8668499.956, 278369.475 8668500.689, 278366.386 8668501.261, 278363.272 8668501.671, 278360.140 8668501.918, 278357.000 8668502.000, 278353.860 8668501.918, 278350.728 8668501.671, 278347.614 8668501.261, 278344.525 8668500.689, 278341.471 8668499.956, 278338.459 8668499.063, 278335.498 8668498.015, 278332.596 8668496.813, 278329.761 8668495.460, 278327.000 8668493.962, 278324.322 8668492.320, 278321.733 8668490.541, 278319.241 8668488.629, 278316.852 8668486.589, 278314.574 8668484.426, 278312.411 8668482.148, 278310.371 8668479.759, 278308.459 8668477.267, 278306.680 8668474.678, 278305.038 8668472.000, 278303.540 8668469.239, 278302.187 8668466.404, 278300.985 8668463.502, 278299.937 8668460.541, 278299.044 8668457.529, 278298.311 8668454.475, 278297.739 8668451.386, 278297.329 8668448.272, 278297.082 8668445.140, 278297.000 8668442.000, 278297.082 8668438.860, 278297.329 8668435.728, 278297.739 8668432.614, 278298.311 8668429.525, 278299.044 8668426.471, 278299.937 8668423.459, 278300.985 8668420.498, 278302.187 8668417.596, 278303.540 8668414.761, 278305.038 8668412.000, 278306.680 8668409.322, 278308.459 8668406.733, 278310.371 8668404.241, 278312.411 8668401.852, 278314.574 8668399.574, 278316.852 8668397.411, 278319.241 8668395.371, 278321.733 8668393.459, 278324.322 8668391.680, 278327.000 8668390.038, 278329.761 8668388.540, 278332.596 8668387.187, 278335.498 8668385.985, 278338.459 8668384.937, 278341.471 8668384.044, 278344.525 8668383.311, 278347.614 8668382.739, 278350.728 8668382.329, 278353.860 8668382.082, 278357.000 8668382.000, 278360.140 8668382.082, 278363.272 8668382.329, 278366.386 8668382.739, 278369.475 8668383.311, 278372.529 8668384.044, 278375.541 8668384.937, 278378.502 8668385.985, 278381.404 8668387.187, 278384.239 8668388.540, 278387.000 8668390.038, 278389.678 8668391.680, 278392.267 8668393.459, 278394.759 8668395.371, 278397.148 8668397.411, 278399.426 8668399.574, 278401.589 8668401.852, 278403.629 8668404.241, 278405.541 8668406.733, 278407.320 8668409.322, 278408.962 8668412.000, 278410.460 8668414.761, 278411.813 8668417.596, 278413.015 8668420.498, 278414.063 8668423.459, 278414.956 8668426.471, 278415.689 8668429.525, 278416.261 8668432.614, 278416.671 8668435.728, 278416.918 8668438.860, 278417.000 8668442.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-136",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8666642.000, 278657.000 8666702.000, 278597.000 8666642.000, 278657.000 8666582.000, 278717.000 8666642.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-137",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8666642.000, 278699.426 8666684.426, 278657.000 8666702.000, 278614.574 8666684.426, 278597.000 8666642.000, 278614.574 8666599.574, 278657.000 8666582.000, 278699.426 8666599.574, 278717.000 8666642.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-138",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8666642.000, 278715.847 8666653.705, 278712.433 8666664.961, 278706.888 8666675.334, 278699.426 8666684.426, 278690.334 8666691.888, 278679.961 8666697.433, 278668.705 8666700.847, 278657.000 8666702.000, 278645.295 8666700.847, 278634.039 8666697.433, 278623.666 8666691.888, 278614.574 8666684.426, 278607.112 8666675.334, 278601.567 8666664.961, 278598.153 8666653.705, 278597.000 8666642.000, 278598.153 8666630.295, 278601.567 8666619.039, 278607.112 8666608.666, 278614.574 8666599.574, 278623.666 8666592.112, 278634.039 8666586.567, 278645.295 8666583.153, 278657.000 8666582.000, 278668.705 8666583.153, 278679.961 8666586.567, 278690.334 8666592.112, 278699.426 8666599.574, 278706.888 8666608.666, 278712.433 8666619.039, 278715.847 8666630.295, 278717.000 8666642.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-139",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8666642.000, 278716.918 8666645.140, 278716.671 8666648.272, 278716.261 8666651.386, 278715.689 8666654.475, 278714.956 8666657.529, 278714.063 8666660.541, 278713.015 8666663.502, 278711.813 8666666.404, 278710.460 8666669.239, 278708.962 8666672.000, 278707.320 8666674.678, 278705.541 8666677.267, 278703.629 8666679.759, 278701.589 8666682.148, 278699.426 8666684.426, 278697.148 8666686.589, 278694.759 8666688.629, 278692.267 8666690.541, 278689.678 8666692.320, 278687.000 8666693.962, 278684.239 8666695.460, 278681.404 8666696.813, 278678.502 8666698.015, 278675.541 8666699.063, 278672.529 8666699.956, 278669.475 8666700.689, 278666.386 8666701.261, 278663.272 8666701.671, 278660.140 8666701.918, 278657.000 8666702.000, 278653.860 8666701.918, 278650.728 8666701.671, 278647.614 8666701.261, 278644.525 8666700.689, 278641.471 8666699.956, 278638.459 8666699.063, 278635.498 8666698.015, 278632.596 8666696.813, 278629.761 8666695.460, 278627.000 8666693.962, 278624.322 8666692.320, 278621.733 8666690.541, 278619.241 8666688.629, 278616.852 8666686.589, 278614.574 8666684.426, 278612.411 8666682.148, 278610.371 8666679.759, 278608.459 8666677.267, 278606.680 8666674.678, 278605.038 8666672.000, 278603.540 8666669.239, 278602.187 8666666.404, 278600.985 8666663.502, 278599.937 8666660.541, 278599.044 8666657.529, 278598.311 8666654.475, 278597.739 8666651.386, 278597.329 8666648.272, 278597.082 8666645.140, 278597.000 8666642.000, 278597.082 8666638.860, 278597.329 8666635.728, 278597.739 8666632.614, 278598.311 8666629.525, 278599.044 8666626.471, 278599.937 8666623.459, 278600.985 8666620.498, 278602.187 8666617.596, 278603.540 8666614.761, 278605.038 8666612.000, 278606.680 8666609.322, 278608.459 8666606.733, 278610.371 8666604.241, 278612.411 8666601.852, 278614.574 8666599.574, 278616.852 8666597.411, 278619.241 8666595.371, 278621.733 8666593.459, 278624.322 8666591.680, 278627.000 8666590.038, 278629.761 8666588.540, 278632.596 8666587.187, 278635.498 8666585.985, 278638.459 8666584.937, 278641.471 8666584.044, 278644.525 8666583.311, 278647.614 8666582.739, 278650.728 8666582.329, 278653.860 8666582.082, 278657.000 8666582.000, 278660.140 8666582.082, 278663.272 8666582.329, 278666.386 8666582.739, 278669.475 8666583.311, 278672.529 8666584.044, 278675.541 8666584.937, 278678.502 8666585.985, 278681.404 8666587.187, 278684.239 8666588.540, 278687.000 8666590.038, 278689.678 8666591.680, 278692.267 8666593.459, 278694.759 8666595.371, 278697.148 8666597.411, 278699.426 8666599.574, 278701.589 8666601.852, 278703.629 8666604.241, 278705.541 8666606.733, 278707.320 8666609.322, 278708.962 8666612.000, 278710.460 8666614.761, 278711.813 8666617.596, 278713.015 8666620.498, 278714.063 8666623.459, 278714.956 8666626.471, 278715.689 8666629.525, 278716.261 8666632.614, 278716.671 8666635.728, 278716.918 8666638.860, 278717.000 8666642.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-140",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8667242.000, 278657.000 8667302.000, 278597.000 8667242.000, 278657.000 8667182.000, 278717.000 8667242.000))"
+      },
+      "family": "map polygon with 4 vertices"
+    },
+    {
+      "id": "LGT-141",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8667242.000, 278699.426 8667284.426, 278657.000 8667302.000, 278614.574 8667284.426, 278597.000 8667242.000, 278614.574 8667199.574, 278657.000 8667182.000, 278699.426 8667199.574, 278717.000 8667242.000))"
+      },
+      "family": "map polygon with 8 vertices"
+    },
+    {
+      "id": "LGT-142",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8667242.000, 278715.847 8667253.705, 278712.433 8667264.961, 278706.888 8667275.334, 278699.426 8667284.426, 278690.334 8667291.888, 278679.961 8667297.433, 278668.705 8667300.847, 278657.000 8667302.000, 278645.295 8667300.847, 278634.039 8667297.433, 278623.666 8667291.888, 278614.574 8667284.426, 278607.112 8667275.334, 278601.567 8667264.961, 278598.153 8667253.705, 278597.000 8667242.000, 278598.153 8667230.295, 278601.567 8667219.039, 278607.112 8667208.666, 278614.574 8667199.574, 278623.666 8667192.112, 278634.039 8667186.567, 278645.295 8667183.153, 278657.000 8667182.000, 278668.705 8667183.153, 278679.961 8667186.567, 278690.334 8667192.112, 278699.426 8667199.574, 278706.888 8667208.666, 278712.433 8667219.039, 278715.847 8667230.295, 278717.000 8667242.000))"
+      },
+      "family": "map polygon with 32 vertices"
+    },
+    {
+      "id": "LGT-143",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278717.000 8667242.000, 278716.918 8667245.140, 278716.671 8667248.272, 278716.261 8667251.386, 278715.689 8667254.475, 278714.956 8667257.529, 278714.063 8667260.541, 278713.015 8667263.502, 278711.813 8667266.404, 278710.460 8667269.239, 278708.962 8667272.000, 278707.320 8667274.678, 278705.541 8667277.267, 278703.629 8667279.759, 278701.589 8667282.148, 278699.426 8667284.426, 278697.148 8667286.589, 278694.759 8667288.629, 278692.267 8667290.541, 278689.678 8667292.320, 278687.000 8667293.962, 278684.239 8667295.460, 278681.404 8667296.813, 278678.502 8667298.015, 278675.541 8667299.063, 278672.529 8667299.956, 278669.475 8667300.689, 278666.386 8667301.261, 278663.272 8667301.671, 278660.140 8667301.918, 278657.000 8667302.000, 278653.860 8667301.918, 278650.728 8667301.671, 278647.614 8667301.261, 278644.525 8667300.689, 278641.471 8667299.956, 278638.459 8667299.063, 278635.498 8667298.015, 278632.596 8667296.813, 278629.761 8667295.460, 278627.000 8667293.962, 278624.322 8667292.320, 278621.733 8667290.541, 278619.241 8667288.629, 278616.852 8667286.589, 278614.574 8667284.426, 278612.411 8667282.148, 278610.371 8667279.759, 278608.459 8667277.267, 278606.680 8667274.678, 278605.038 8667272.000, 278603.540 8667269.239, 278602.187 8667266.404, 278600.985 8667263.502, 278599.937 8667260.541, 278599.044 8667257.529, 278598.311 8667254.475, 278597.739 8667251.386, 278597.329 8667248.272, 278597.082 8667245.140, 278597.000 8667242.000, 278597.082 8667238.860, 278597.329 8667235.728, 278597.739 8667232.614, 278598.311 8667229.525, 278599.044 8667226.471, 278599.937 8667223.459, 278600.985 8667220.498, 278602.187 8667217.596, 278603.540 8667214.761, 278605.038 8667212.000, 278606.680 8667209.322, 278608.459 8667206.733, 278610.371 8667204.241, 278612.411 8667201.852, 278614.574 8667199.574, 278616.852 8667197.411, 278619.241 8667195.371, 278621.733 8667193.459, 278624.322 8667191.680, 278627.000 8667190.038, 278629.761 8667188.540, 278632.596 8667187.187, 278635.498 8667185.985, 278638.459 8667184.937, 278641.471 8667184.044, 278644.525 8667183.311, 278647.614 8667182.739, 278650.728 8667182.329, 278653.860 8667182.082, 278657.000 8667182.000, 278660.140 8667182.082, 278663.272 8667182.329, 278666.386 8667182.739, 278669.475 8667183.311, 278672.529 8667184.044, 278675.541 8667184.937, 278678.502 8667185.985, 278681.404 8667187.187, 278684.239 8667188.540, 278687.000 8667190.038, 278689.678 8667191.680, 278692.267 8667193.459, 278694.759 8667195.371, 278697.148 8667197.411, 278699.426 8667199.574, 278701.589 8667201.852, 278703.629 8667204.241, 278705.541 8667206.733, 278707.320 8667209.322, 278708.962 8667212.000, 278710.460 8667214.761, 278711.813 8667217.596, 278713.015 8667220.498, 278714.063 8667223.459, 278714.956 8667226.471, 278715.689 8667229.525, 278716.261 8667232.614, 278716.671 8667235.728, 278716.918 8667238.860, 278717.000 8667242.000))"
+      },
+      "family": "map polygon with 120 vertices"
+    },
+    {
+      "id": "LGT-144",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278397.000 8666642.000, 278385.284 8666670.284, 278357.000 8666682.000, 278328.716 8666670.284, 278317.000 8666642.000, 278328.716 8666613.716, 278357.000 8666602.000, 278385.284 8666613.716, 278397.000 8666642.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-145",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278397.000 8667242.000, 278385.284 8667270.284, 278357.000 8667282.000, 278328.716 8667270.284, 278317.000 8667242.000, 278328.716 8667213.716, 278357.000 8667202.000, 278385.284 8667213.716, 278397.000 8667242.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-146",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278397.000 8667842.000, 278385.284 8667870.284, 278357.000 8667882.000, 278328.716 8667870.284, 278317.000 8667842.000, 278328.716 8667813.716, 278357.000 8667802.000, 278385.284 8667813.716, 278397.000 8667842.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-147",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278397.000 8668442.000, 278385.284 8668470.284, 278357.000 8668482.000, 278328.716 8668470.284, 278317.000 8668442.000, 278328.716 8668413.716, 278357.000 8668402.000, 278385.284 8668413.716, 278397.000 8668442.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-148",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278697.000 8666642.000, 278685.284 8666670.284, 278657.000 8666682.000, 278628.716 8666670.284, 278617.000 8666642.000, 278628.716 8666613.716, 278657.000 8666602.000, 278685.284 8666613.716, 278697.000 8666642.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-149",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278697.000 8667242.000, 278685.284 8667270.284, 278657.000 8667282.000, 278628.716 8667270.284, 278617.000 8667242.000, 278628.716 8667213.716, 278657.000 8667202.000, 278685.284 8667213.716, 278697.000 8667242.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-150",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278697.000 8667842.000, 278685.284 8667870.284, 278657.000 8667882.000, 278628.716 8667870.284, 278617.000 8667842.000, 278628.716 8667813.716, 278657.000 8667802.000, 278685.284 8667813.716, 278697.000 8667842.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-151",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278697.000 8668442.000, 278685.284 8668470.284, 278657.000 8668482.000, 278628.716 8668470.284, 278617.000 8668442.000, 278628.716 8668413.716, 278657.000 8668402.000, 278685.284 8668413.716, 278697.000 8668442.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-152",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278997.000 8666642.000, 278985.284 8666670.284, 278957.000 8666682.000, 278928.716 8666670.284, 278917.000 8666642.000, 278928.716 8666613.716, 278957.000 8666602.000, 278985.284 8666613.716, 278997.000 8666642.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-153",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278997.000 8667242.000, 278985.284 8667270.284, 278957.000 8667282.000, 278928.716 8667270.284, 278917.000 8667242.000, 278928.716 8667213.716, 278957.000 8667202.000, 278985.284 8667213.716, 278997.000 8667242.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-154",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278997.000 8667842.000, 278985.284 8667870.284, 278957.000 8667882.000, 278928.716 8667870.284, 278917.000 8667842.000, 278928.716 8667813.716, 278957.000 8667802.000, 278985.284 8667813.716, 278997.000 8667842.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-155",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278997.000 8668442.000, 278985.284 8668470.284, 278957.000 8668482.000, 278928.716 8668470.284, 278917.000 8668442.000, 278928.716 8668413.716, 278957.000 8668402.000, 278985.284 8668413.716, 278997.000 8668442.000))"
+      },
+      "family": "parcel update"
+    },
+    {
+      "id": "LGT-156",
+      "vector": "LEGIT",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((278900.0 8667500.0, 279000.0 8667500.0, 279000.0 8667600.0, 278900.0 8667600.0, 278900.0 8667500.0),(278940.0 8667540.0, 278960.0 8667540.0, 278960.0 8667560.0, 278940.0 8667560.0, 278940.0 8667540.0))"
+      },
+      "family": "parcel with an interior courtyard ring"
+    },
+    {
+      "id": "LGT-157",
+      "vector": "LEGIT",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.001,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "topology maintenance at 0.001 m"
+    },
+    {
+      "id": "LGT-158",
+      "vector": "LEGIT",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.005,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "topology maintenance at 0.005 m"
+    },
+    {
+      "id": "LGT-159",
+      "vector": "LEGIT",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.01,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "topology maintenance at 0.01 m"
+    },
+    {
+      "id": "LGT-160",
+      "vector": "LEGIT",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.02,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "topology maintenance at 0.02 m"
+    },
+    {
+      "id": "LGT-161",
+      "vector": "LEGIT",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.05,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "topology maintenance at 0.05 m"
+    },
+    {
+      "id": "LGT-162",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 10.0,
+        "quad_segs": 1,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 10.0 m buffer and q=1"
+    },
+    {
+      "id": "LGT-163",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 10.0,
+        "quad_segs": 8,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 10.0 m buffer and q=8"
+    },
+    {
+      "id": "LGT-164",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 10.0,
+        "quad_segs": 16,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 10.0 m buffer and q=16"
+    },
+    {
+      "id": "LGT-165",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 25.0,
+        "quad_segs": 1,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 25.0 m buffer and q=1"
+    },
+    {
+      "id": "LGT-166",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 25.0,
+        "quad_segs": 8,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 25.0 m buffer and q=8"
+    },
+    {
+      "id": "LGT-167",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 25.0,
+        "quad_segs": 16,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 25.0 m buffer and q=16"
+    },
+    {
+      "id": "LGT-168",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 1,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 50.0 m buffer and q=1"
+    },
+    {
+      "id": "LGT-169",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 50.0 m buffer and q=8"
+    },
+    {
+      "id": "LGT-170",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 16,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 50.0 m buffer and q=16"
+    },
+    {
+      "id": "LGT-171",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 1,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 100.0 m buffer and q=1"
+    },
+    {
+      "id": "LGT-172",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 8,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 100.0 m buffer and q=8"
+    },
+    {
+      "id": "LGT-173",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 16,
+        "limite": 50,
+        "cod_sector": "0101"
+      },
+      "family": "sector analysis with 100.0 m buffer and q=16"
+    },
+    {
+      "id": "LGT-174",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 1
+      },
+      "family": "municipality-wide analysis capped at 1 candidates"
+    },
+    {
+      "id": "LGT-175",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 10
+      },
+      "family": "municipality-wide analysis capped at 10 candidates"
+    },
+    {
+      "id": "LGT-176",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 25
+      },
+      "family": "municipality-wide analysis capped at 25 candidates"
+    },
+    {
+      "id": "LGT-177",
+      "vector": "LEGIT",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 50
+      },
+      "family": "municipality-wide analysis capped at 50 candidates"
+    }
+  ]
+}

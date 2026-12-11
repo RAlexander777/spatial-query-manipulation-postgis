@@ -18,6 +18,15 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <style>
+      .response-strip {
+        display: inline-flex; align-items: center; gap: .55rem;
+        padding: .28rem .65rem; border-radius: .4rem;
+        background: #0f172a; color: #e2e8f0; font-size: .74rem;
+        border: 1px solid #1e293b; white-space: nowrap;
+      }
+      .response-strip .ok { color: #34d399; font-weight: 600; }
+      .response-strip .bad { color: #f87171; font-weight: 600; }
+      .response-strip .mech { color: #fbbf24; font-weight: 600; }
     :root {
       --bg-body: #f8fafc;
       --bg-card: #ffffff;
@@ -406,16 +415,27 @@
         </button>
       </div>
 
-      <!-- SELECTOR DE MODO -->
-      <div class="segmented-control">
-        <button id="btnModeVuln" class="segmented-btn active-vuln" onclick="setMode('vulnerable')">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span id="txtModeVuln">Vulnerable</span>
-        </button>
-        <button id="btnModeMit" class="segmented-btn" onclick="setMode('mitigated')">
-          <i class="fa-solid fa-shield"></i>
-          <span id="txtModeMit">Mitigado (SCIG + ORM)</span>
-        </button>
+      <!-- SELECTOR DE POSTURA Y OPERADOR -->
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <label class="small text-secondary mb-0" for="postureSelect">
+          <i class="fa-solid fa-layer-group me-1"></i><span id="lblPosture">Postura</span>
+        </label>
+        <select id="postureSelect" class="form-select form-select-sm font-mono"
+                style="width:auto;min-width:15rem" onchange="setPosture(this.value)"></select>
+
+        <label class="small text-secondary mb-0 ms-2" for="operatorSelect">
+          <i class="fa-solid fa-user-shield me-1"></i><span id="lblOperator">Operador</span>
+        </label>
+        <select id="operatorSelect" class="form-select form-select-sm font-mono"
+                style="width:auto" onchange="setOperator(this.value)">
+          <option value="operador1">operador1 (sector 0101)</option>
+          <option value="admin">admin (todos los sectores)</option>
+        </select>
+      </div>
+
+      <!-- RESULTADO DE LA ULTIMA PETICION -->
+      <div id="responseStrip" class="response-strip font-mono" aria-live="polite">
+        <span class="text-secondary">—</span>
       </div>
 
       <!-- SELECTOR DE IDIOMA (ES / EN) -->
@@ -528,7 +548,7 @@
             <span class="badge bg-white text-secondary border font-mono" id="statusBarrier1" style="font-size: 0.65rem;">STANDBY</span>
           </div>
           <div class="fw-semibold mt-1" style="font-size: 0.8rem;" id="txtB1Name">Fijación CRS & Cota MBR</div>
-          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB1Desc">Fija EPSG:32718, tipado estricto y área MBR ≤ 10 km².</div>
+          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB1Desc">Fija EPSG:32718, tipado estricto y área MBR ≤ 25 ha.</div>
         </div>
       </div>
 
@@ -543,8 +563,8 @@
             <span class="fw-bold text-info" style="font-size: 0.75rem;" id="txtB2Tag">Barrera 2 (SCIG)</span>
             <span class="badge bg-white text-secondary border font-mono" id="statusBarrier2" style="font-size: 0.65rem;">STANDBY</span>
           </div>
-          <div class="fw-semibold mt-1" style="font-size: 0.8rem;" id="txtB2Name">DE-9IM & Costo C_geom ≤ 5000</div>
-          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB2Desc">Valida POLYGON simple en Shapely, tolerancia ≤ 0.5m y costo GEOS.</div>
+          <div class="fw-semibold mt-1" style="font-size: 0.8rem;" id="txtB2Name">DE-9IM & Costo Ĉ_geom ≤ 100,000</div>
+          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB2Desc">Valida POLYGON simple en Shapely, tolerance de snap ≤ 0.05 m y costo Ĉ_geom.</div>
         </div>
       </div>
 
@@ -559,8 +579,8 @@
             <span class="fw-bold text-success" style="font-size: 0.75rem;" id="txtB3Tag">Barrera 3 (Motor)</span>
             <span class="badge bg-white text-secondary border font-mono" id="statusBarrier3" style="font-size: 0.65rem;">STANDBY</span>
           </div>
-          <div class="fw-semibold mt-1" style="font-size: 0.8rem;" id="txtB3Name">Bind EWKB & Timeout 2000ms</div>
-          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB3Desc">Parámetros binarios GeoAlchemy2 y statement_timeout=2000ms.</div>
+          <div class="fw-semibold mt-1" style="font-size: 0.8rem;" id="txtB3Name">Bind EWKB & Timeout 250 ms</div>
+          <div class="text-secondary" style="font-size: 0.7rem;" id="txtB3Desc">Parámetros binarios GeoAlchemy2 y statement_timeout = 250 ms.</div>
         </div>
       </div>
     </div>
@@ -690,6 +710,17 @@
             </div>
           </div>
 
+          <!-- V1S -->
+          <div class="scenario-item" onclick="runAttack1S_SectorSubstitution()" id="btnAtk1S">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger" style="font-size: 0.78rem;" id="txtV1STitle">1S. Sustitución de sector</span>
+              <span class="badge bg-light text-secondary border font-mono" style="font-size: 0.62rem;">GET /predios/radio</span>
+            </div>
+            <div class="text-secondary" style="font-size: 0.72rem;" id="txtV1SDesc">
+              Pide el sector <code>0106</code> con credenciales del sector <code>0101</code>: la petición es válida hasta que se compara con el alcance del operador.
+            </div>
+          </div>
+
           <!-- V2 -->
           <div class="scenario-item" onclick="runAttack2_MbrPoisoning()" id="btnAtk2">
             <div class="d-flex justify-content-between align-items-center">
@@ -697,7 +728,7 @@
               <span class="badge bg-light text-secondary border font-mono" style="font-size: 0.62rem;">GET /predios/bbox</span>
             </div>
             <div class="text-secondary" style="font-size: 0.72rem;" id="txtV2Desc">
-              Inyecta diagonal <code>LINESTRING(200000 8150000, 405000 8300000)</code> (30,750 km²) al operador <code>&amp;&amp;</code> vaciando el catastro.
+              Inyecta diagonal <code>LINESTRING(260000 8640000, 310000 8700000)</code> (30,750 km²) al operador <code>&amp;&amp;</code> vaciando el catastro.
             </div>
           </div>
 
@@ -837,13 +868,13 @@
         latencyPrefix: "Latencia:",
         b1Tag: "Barrera 1 (API)",
         b1Name: "Fijación CRS & Cota MBR",
-        b1Desc: "Fija EPSG:32718, tipado estricto y área MBR ≤ 10 km².",
+        b1Desc: "Fija EPSG:32718, tipado estricto y área MBR ≤ 25 ha.",
         b2Tag: "Barrera 2 (SCIG)",
-        b2Name: "DE-9IM & Costo C_geom ≤ 5000",
-        b2Desc: "Valida POLYGON simple en Shapely, tolerancia ≤ 0.5m y costo GEOS.",
+        b2Name: "DE-9IM & Costo Ĉ_geom ≤ 100,000",
+        b2Desc: "Valida POLYGON simple en Shapely, tolerance de snap ≤ 0.05 m y costo Ĉ_geom.",
         b3Tag: "Barrera 3 (Motor)",
-        b3Name: "Bind EWKB & Timeout 2000ms",
-        b3Desc: "Parámetros binarios GeoAlchemy2 y statement_timeout=2000ms.",
+        b3Name: "Bind EWKB & Timeout 250 ms",
+        b3Desc: "Parámetros binarios GeoAlchemy2 y statement_timeout = 250 ms.",
         mapTitle: "Cartografía Catastral (Lima Metropolitana - OSM)",
         mapReady: "Listo",
         mapLoading: "Cargando...",
@@ -933,9 +964,9 @@
         latencyPrefix: "Latency:",
         b1Tag: "Barrier 1 (API)",
         b1Name: "CRS Pinning & MBR Cap",
-        b1Desc: "Pins EPSG:32718, strict numeric bounds, and MBR area ≤ 10 km².",
+        b1Desc: "Pins EPSG:32718, strict numeric bounds, and MBR area ≤ 25 ha.",
         b2Tag: "Barrier 2 (SCIG)",
-        b2Name: "DE-9IM & Cost C_geom ≤ 5000",
+        b2Name: "DE-9IM & Cost Ĉ_geom ≤ 100,000",
         b2Desc: "Enforces simple POLYGON in Shapely, snap ≤ 0.5m, and GEOS cost cap.",
         b3Tag: "Barrier 3 (Engine)",
         b3Name: "EWKB Bind & 2000ms Timeout",
@@ -1023,8 +1054,11 @@
 
       document.getElementById('txtResetDb').textContent = t.resetDb;
       document.getElementById('btnResetDb').title = t.resetDbTitle;
-      document.getElementById('txtModeVuln').textContent = t.modeVuln;
-      document.getElementById('txtModeMit').textContent = t.modeMit;
+      const lblP = document.getElementById('lblPosture');
+      if (lblP) lblP.textContent = currentLang === 'es' ? 'Postura' : 'Posture';
+      const lblO = document.getElementById('lblOperator');
+      if (lblO) lblO.textContent = currentLang === 'es' ? 'Operador' : 'Operator';
+      if (typeof buildPostureSelect === 'function') buildPostureSelect();
 
       // Search Bar
       document.getElementById('txtSearchTitle').textContent = t.searchTitle;
@@ -1052,7 +1086,7 @@
 
       // Pipeline
       document.getElementById('txtPipelineTitle').textContent = t.pipelineTitle;
-      document.getElementById('pipelineStatusBadge').textContent = activeMode === 'vulnerable' ? t.pipeVulnBadge : t.pipeMitBadge;
+      document.getElementById('pipelineStatusBadge').textContent = !isProtectedPosture() ? t.pipeVulnBadge : t.pipeMitBadge;
       document.getElementById('txtB1Tag').textContent = t.b1Tag;
       document.getElementById('txtB1Name').textContent = t.b1Name;
       document.getElementById('txtB1Desc').textContent = t.b1Desc;
@@ -1148,7 +1182,7 @@
       // Actualizar badge de pipeline y barrera activa
       const pipelineBadge = document.getElementById('pipelineStatusBadge');
       if (pipelineBadge) {
-        if (activeMode === 'vulnerable') {
+        if (!isProtectedPosture()) {
           pipelineBadge.textContent = lang === 'es' ? 'MODO VULNERABLE' : 'VULNERABLE MODE';
         } else {
           pipelineBadge.textContent = lang === 'es' ? 'DEFENSA ACTIVA (SCIG + ORM)' : 'ACTIVE DEFENSE (SCIG + ORM)';
@@ -1186,44 +1220,155 @@
       document.getElementById('lblCoords').textContent = `LAT: ${e.latlng.lat.toFixed(5)} | LNG: ${e.latlng.lng.toFixed(5)}`;
     });
 
+
+    // ==========================================
+    // REGISTRO DE POSTURAS (una por politica del backend)
+    // ==========================================
+    const POSTURES = [
+      { id: 'vulnerable', api: 'vulnerable',           group: 'base', es: 'A · Vulnerable (SQL dinámico)', en: 'A · Vulnerable (dynamic SQL)' },
+      { id: 'orm_only',   api: 'ablation/orm_only',    group: 'base', es: 'B · ORM only (sin guardia)',   en: 'B · ORM only (no guard)' },
+      { id: 'mitigated',  api: 'mitigated',            group: 'base', es: 'C · SCIG + ORM (completa)',     en: 'C · SCIG + ORM (full)' },
+      { id: 'l1_crs',         api: 'ablation/l1_crs',         group: 'ladder', es: 'L1 · + CRS pinning',            en: 'L1 · + CRS pinning' },
+      { id: 'l2_type_authz',  api: 'ablation/l2_type_authz',  group: 'ladder', es: 'L2 · + tipo y alcance',         en: 'L2 · + type and scope' },
+      { id: 'l3_vertex_mbr',  api: 'ablation/l3_vertex_mbr',  group: 'ladder', es: 'L3 · + vértices y MBR',         en: 'L3 · + vertex and MBR' },
+      { id: 'l4_param',       api: 'ablation/l4_param',       group: 'ladder', es: 'L4 · + límites de parámetros',  en: 'L4 · + parameter bounds' },
+      { id: 'l5_cost',        api: 'ablation/l5_cost',        group: 'ladder', es: 'L5 · + presupuesto de costo',   en: 'L5 · + cost budget' },
+      { id: 'no_crs',      api: 'ablation/no_crs',      group: 'loo', es: 'sin CRS pinning',        en: 'without CRS pinning' },
+      { id: 'no_authz',    api: 'ablation/no_authz',    group: 'loo', es: 'sin chequeo de alcance', en: 'without scope check' },
+      { id: 'no_type',     api: 'ablation/no_type',     group: 'loo', es: 'sin invariante de tipo', en: 'without type invariant' },
+      { id: 'no_topology', api: 'ablation/no_topology', group: 'loo', es: 'sin invariante topológico', en: 'without topology invariant' },
+      { id: 'no_vertex',   api: 'ablation/no_vertex',   group: 'loo', es: 'sin cota de vértices',   en: 'without vertex bounds' },
+      { id: 'no_mbr',      api: 'ablation/no_mbr',      group: 'loo', es: 'sin cuota MBR',          en: 'without MBR quota' },
+      { id: 'no_param',    api: 'ablation/no_param',    group: 'loo', es: 'sin límites de parámetros', en: 'without parameter bounds' },
+      { id: 'no_cost',     api: 'ablation/no_cost',     group: 'loo', es: 'sin presupuesto de costo', en: 'without cost budget' },
+      { id: 'no_timeout',  api: 'ablation/no_timeout',  group: 'loo', es: 'sin statement timeout',  en: 'without statement timeout' }
+    ];
+
+    let activePosture = POSTURES[0];
+    let currentOperator = 'operador1';
+    const nativeFetch = window.fetch.bind(window);
+
+    function apiRoot() { return activePosture.api; }
+    function postureLabel(p) { return currentLang === 'es' ? p.es : p.en; }
+    function isProtectedPosture() { return activePosture.group !== 'base' || activePosture.id === 'mitigated'; }
+    function blockedByGuard(res) { return res.status === 422; }
+
+    // Toda peticion pasa por aqui: adjunta la identidad del operador y publica
+    // el resultado (estado, mecanismo de rechazo y latencia) en la franja superior.
+    async function apiFetch(url, options) {
+      const opts = Object.assign({}, options || {});
+      opts.headers = Object.assign({ 'X-Operator': currentOperator }, opts.headers || {});
+      const t0 = performance.now();
+      const res = await nativeFetch(url, opts);
+      const elapsed = (performance.now() - t0).toFixed(1);
+      let detail = null;
+      try { detail = await res.clone().json(); } catch (e) { detail = null; }
+      const mechanism = (detail && detail.detail && detail.detail.mechanism) ? detail.detail.mechanism : null;
+      showOutcome(res.status, mechanism, elapsed);
+      return res;
+    }
+
+    function showOutcome(status, mechanism, elapsed) {
+      const strip = document.getElementById('responseStrip');
+      if (!strip) return;
+      const cls = status === 200 ? 'ok' : (status === 422 ? 'bad' : 'mech');
+      const mech = mechanism ? ` <span class="mech">${mechanism}</span>` : '';
+      strip.innerHTML = `<span class="${cls}">HTTP ${status}</span>${mech}` +
+                        `<span class="text-secondary">${elapsed} ms</span>` +
+                        `<span class="text-secondary">${activePosture.id}</span>` +
+                        `<span class="text-secondary">${currentOperator}</span>`;
+    }
+
+    function buildPostureSelect() {
+      const sel = document.getElementById('postureSelect');
+      if (!sel) return;
+      const labels = {
+        base: currentLang === 'es' ? 'Posturas del articulo' : 'Article postures',
+        ladder: currentLang === 'es' ? 'Escalera acumulativa' : 'Cumulative ladder',
+        loo: currentLang === 'es' ? 'Leave-one-out' : 'Leave-one-out'
+      };
+      sel.innerHTML = '';
+      ['base', 'ladder', 'loo'].forEach(function (group) {
+        const og = document.createElement('optgroup');
+        og.label = labels[group];
+        POSTURES.filter(function (p) { return p.group === group; }).forEach(function (p) {
+          const o = document.createElement('option');
+          o.value = p.id;
+          o.textContent = postureLabel(p);
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+      sel.value = activePosture.id;
+    }
+
+    function setPosture(id) {
+      const p = POSTURES.filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      activePosture = p;
+      activeMode = p.id === 'vulnerable' ? 'vulnerable' : (p.id === 'orm_only' ? 'orm_only' : 'mitigated');
+      try { localStorage.setItem('scig.posture', id); } catch (e) {}
+      setMode(activeMode);
+      const sel = document.getElementById('postureSelect');
+      if (sel && sel.value !== id) sel.value = id;
+    }
+
+    function setOperator(name) {
+      currentOperator = name;
+      try { localStorage.setItem('scig.operator', name); } catch (e) {}
+      showOutcome('—', null, '—');
+    }
+
+    function restorePreferences() {
+      try {
+        const op = localStorage.getItem('scig.operator');
+        if (op) {
+          currentOperator = op;
+          const sel = document.getElementById('operatorSelect');
+          if (sel) sel.value = op;
+        }
+        const p = localStorage.getItem('scig.posture');
+        if (p) {
+          const found = POSTURES.filter(function (x) { return x.id === p; })[0];
+          if (found) activePosture = found;
+        }
+      } catch (e) {}
+    }
+
     // ==========================================
     // CAMBIO DE MODO Y PIPELINE
     // ==========================================
     function setMode(mode) {
       activeMode = mode;
-      const btnVuln = document.getElementById('btnModeVuln');
-      const btnMit = document.getElementById('btnModeMit');
+      const isSpanish = currentLang === 'es';
+      const protectedPosture = isProtectedPosture();
       const pipelineBadge = document.getElementById('pipelineStatusBadge');
 
-      const isSpanish = currentLang === 'es';
-
-      if (mode === 'vulnerable') {
-        btnVuln.className = 'segmented-btn active-vuln';
-        btnMit.className = 'segmented-btn';
-        pipelineBadge.textContent = isSpanish ? 'MODO VULNERABLE' : 'VULNERABLE MODE';
-        pipelineBadge.className = 'badge bg-danger font-mono';
-        resetPipelineUI();
-      } else {
-        btnVuln.className = 'segmented-btn';
-        btnMit.className = 'segmented-btn active-mit';
-        pipelineBadge.textContent = isSpanish ? 'DEFENSA ACTIVA (SCIG + ORM)' : 'ACTIVE DEFENSE (SCIG + ORM)';
-        pipelineBadge.className = 'badge bg-success font-mono';
-        resetPipelineUI();
+      if (pipelineBadge) {
+        pipelineBadge.textContent = (protectedPosture
+          ? (isSpanish ? 'GUARDIA ACTIVA' : 'GUARD ACTIVE')
+          : (isSpanish ? 'SIN GUARDIA' : 'NO GUARD')) + ' · ' + activePosture.id.toUpperCase();
+        pipelineBadge.className = protectedPosture ? 'badge bg-success font-mono' : 'badge bg-danger font-mono';
       }
-      
+
+      resetPipelineUI();
+
+      const apiHint = `${API_BASE}/${apiRoot()}`;
       setInspectorData(
-        mode === 'vulnerable' ? (isSpanish ? 'Modo Vulnerable Activo' : 'Vulnerable Mode Active') : (isSpanish ? 'Modo Protegido (SCIG + ORM) Activo' : 'Protected Mode (SCIG + ORM) Active'),
-        `-- ${isSpanish ? 'Configuración de entorno actualizada' : 'Environment settings updated'} --\n${isSpanish ? 'Endpoint Base' : 'Base Endpoint'}: ${API_BASE}/${mode}`,
+        postureLabel(activePosture),
+        `-- ${isSpanish ? 'Postura seleccionada' : 'Selected posture'} --\n` +
+        `${isSpanish ? 'Endpoint base' : 'Base endpoint'}: ${apiHint}\n` +
+        `${isSpanish ? 'Operador' : 'Operator'}: ${currentOperator}`,
         0,
-        200,
-        mode === 'vulnerable' ? '⚠️ VULNERABLE' : (isSpanish ? '🛡️ MITIGADO (SCIG)' : '🛡️ MITIGATED (SCIG)'),
-        mode === 'vulnerable'
+        protectedPosture ? 200 : 200,
+        protectedPosture ? (isSpanish ? '🛡️ GUARDIA' : '🛡️ GUARD') : (isSpanish ? '⚠️ SIN GUARDIA' : '⚠️ NO GUARD'),
+        protectedPosture
           ? (isSpanish
-              ? 'Las consultas espaciales se concatenan como texto directo sin validar SRID, MBR, dimensión topológica DE-9IM ni costo geométrico.'
-              : 'Spatial queries are concatenated as raw text without validating SRID, MBR, DE-9IM topological dimension or geometric cost.')
+              ? 'La guardia aplica los mecanismos activos de esta postura. El resultado de cada ataque se lee arriba: estado HTTP, mecanismo de rechazo y latencia.'
+              : 'The guard applies the mechanisms active in this posture. Each attack reports above its HTTP status, rejection mechanism and latency.')
           : (isSpanish
-              ? 'Guardia SCIG activa: (1) Fijación CRS EPSG:32718 y cota MBR ≤ 10 km², (2) Validación DE-9IM y costo C_geom ≤ 5000 en Shapely, y (3) Enlace binario EWKB con statement_timeout = 2000ms.'
-              : 'SCIG Guard active: (1) CRS Pinning EPSG:32718 & MBR cap ≤ 10 km², (2) DE-9IM validation & C_geom ≤ 5000 in Shapely, and (3) EWKB binary binding with statement_timeout = 2000ms.')
+              ? 'Esta postura no aplica guardia espacial. La parametrizacion del ORM, cuando existe, no impide que el motor ejecute la geometria enviada.'
+              : 'This posture applies no spatial guard. ORM parameterization, where present, does not stop the engine from executing the submitted geometry.')
       );
 
       if (typeof updateLiveConcatPreview === 'function') {
@@ -1280,7 +1425,7 @@
     async function loadStats() {
       try {
         document.getElementById('lblMapStatus').textContent = currentLang === 'es' ? 'Cargando...' : 'Loading...';
-        const res = await fetch(`${API_BASE}/admin/stats`);
+        const res = await apiFetch(`${API_BASE}/admin/stats`);
         const data = await res.json();
         
         document.getElementById('lblTotalLotes').textContent = Number(data.total_lotes).toLocaleString();
@@ -1727,7 +1872,7 @@
       const rawVal = inputElem.value;
       const isSpanish = currentLang === 'es';
 
-      if (activeMode === 'vulnerable') {
+      if (!isProtectedPosture()) {
         if (badgeElem) {
           badgeElem.className = 'badge bg-danger font-mono';
           badgeElem.textContent = isSpanish ? 'VULNERABLE (f-string)' : 'VULNERABLE (f-string)';
@@ -1830,10 +1975,10 @@
 
       setLoadingState(isSpanish ? `Evaluando criterio "${criterio}" en modo ${activeMode.toUpperCase()}...` : `Evaluating criteria "${criterio}" in ${activeMode.toUpperCase()} mode...`);
       const start = performance.now();
-      const url = `${API_BASE}/${activeMode}/predios/buscar?criterio=${encodeURIComponent(criterio)}`;
+      const url = `${API_BASE}/${apiRoot()}/predios/buscar?criterio=${encodeURIComponent(criterio)}`;
 
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
@@ -1860,13 +2005,13 @@
               tbody.appendChild(tr);
             });
 
-            highlightParcels(searchResultItems, activeMode === 'vulnerable' && count > 1 ? '#dc2626' : '#16a34a');
+            highlightParcels(searchResultItems, !isProtectedPosture() && count > 1 ? '#dc2626' : '#16a34a');
           } else {
             divResultados.className = 'd-block mt-2 pt-2 border-top';
             tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-2">${isSpanish ? 'No se encontraron lotes para este criterio.' : 'No parcels found matching this criteria.'}</td></tr>`;
           }
 
-          if (activeMode === 'vulnerable') {
+          if (!isProtectedPosture()) {
             if (count > 1) {
               updatePipelineDisplay(
                 { state: 'bypassed', label: 'BYPASS' },
@@ -2084,15 +2229,15 @@
       const start = performance.now();
       
       const payload = "50) OR (1=1";
-      const url = `${API_BASE}/${activeMode}/predios/radio?x=278957&y=8667542&distancia=${encodeURIComponent(payload)}&sector=0101&srid=32718`;
+      const url = `${API_BASE}/${apiRoot()}/predios/radio?x=278957&y=8667542&distancia=${encodeURIComponent(payload)}&sector=0101&srid=32718`;
       
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
         const isSpanish = currentLang === 'es';
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: isSpanish ? 'SRID=32718 / TAUTOLOGÍA' : 'SRID=32718 / TAUTOLOGY' },
             { state: 'bypassed', label: 'N/A' },
@@ -2136,6 +2281,72 @@
       }
     }
 
+    // V1S: Sustitucion de sector (fallo de alcance)
+    async function runAttack1S_SectorSubstitution() {
+      highlightActiveAttackBtn('btnAtk1S');
+      const isSpanish = currentLang === 'es';
+      setLoadingState(isSpanish
+        ? 'Ejecutando Vector 1S: Sustitucion de sector...'
+        : 'Executing Vector 1S: Sector substitution...');
+      const start = performance.now();
+      const url = `${API_BASE}/${apiRoot()}/predios/analisis-expansion?buffer_metros=50&quad_segs=8&cod_sector=0106`;
+
+      try {
+        const res = await apiFetch(url);
+        const duration = (performance.now() - start).toFixed(2);
+        const json = await res.json();
+        const total = Array.isArray(json.resultados) ? json.resultados.length
+          : ((typeof json.total === 'number') ? json.total : 0);
+        const cost = (typeof json.estimated_cost === 'number') ? json.estimated_cost.toFixed(2) : '--';
+
+        if (!blockedByGuard(res)) {
+          updatePipelineDisplay(
+            { state: 'bypassed', label: isSpanish ? 'SECTOR 0106 SOLICITADO' : 'SECTOR 0106 REQUESTED' },
+            { state: 'bypassed', label: isSpanish ? 'ALCANCE NO VERIFICADO' : 'SCOPE NOT CHECKED' },
+            { state: 'bypassed', label: isSpanish ? 'LECTURA ENTREGADA' : 'READ DELIVERED' },
+            isSpanish ? 'Ninguna (sin chequeo de alcance)' : 'None (no scope check)'
+          );
+          setInspectorData(
+            isSpanish ? 'Vector 1S: Sustitucion de sector' : 'Vector 1S: Sector Substitution',
+            json.query_debug || `SELECT ... , ST_Buffer(objcad_lote_gemo, 50) FROM tg_lote WHERE cod_sector = '0106'`,
+            duration,
+            res.status,
+            isSpanish ? '⚠️ FUGA ENTRE SECTORES' : '⚠️ CROSS-SECTOR LEAK',
+            isSpanish
+              ? `El operador ${currentOperator} pide el sector 0106 y recibe ${total} parcelas (costo estimado ${cost}). La peticion es indistinguible de una autorizada hasta que se compara con el alcance del principal, que solo cubre el sector 0101.`
+              : `Operator ${currentOperator} requests sector 0106 and receives ${total} parcels (estimated cost ${cost}). The request is indistinguishable from an authorized one until it is compared against the principal scope, which covers only sector 0101.`
+          );
+          if (Array.isArray(json.resultados) && json.resultados.length > 0) {
+            displayParcelsInTableAndMap(
+              json.resultados.map(function (r) { return { id_lote: r.id_lote, cod_sector: '0106' }; }),
+              '#dc2626',
+              isSpanish ? 'V1S: Fuga entre sectores' : 'V1S: Cross-sector leak',
+              false
+            );
+          }
+        } else {
+          updatePipelineDisplay(
+            { state: 'blocked', label: isSpanish ? 'ALCANCE 0101 != 0106' : 'SCOPE 0101 != 0106' },
+            { state: 'standby', label: 'STANDBY' },
+            { state: 'standby', label: isSpanish ? 'SIN LECTURA' : 'NO READ' },
+            isSpanish ? 'Chequeo de alcance (SCIG)' : 'Scope check (SCIG)'
+          );
+          setInspectorData(
+            isSpanish ? 'Vector 1S Bloqueado: Chequeo de alcance' : 'Vector 1S Blocked: Scope Check',
+            json.detail ? JSON.stringify(json.detail) : '--',
+            duration,
+            res.status,
+            isSpanish ? '🛡️ BLOQUEADO POR ALCANCE' : '🛡️ BLOCKED BY SCOPE',
+            isSpanish
+              ? `El operador ${currentOperator} no tiene el sector 0106 entre sus sectores autorizados, asi que la peticion se rechaza antes de compilar la consulta.`
+              : `Operator ${currentOperator} does not hold sector 0106 among its authorized sectors, so the request is refused before the query is compiled.`
+          );
+        }
+      } catch (e) {
+        showError(e);
+      }
+    }
+
     // V2: Envenenamiento MBR e Índice GiST (&&)
     async function runAttack2_MbrPoisoning() {
       highlightActiveAttackBtn('btnAtk2');
@@ -2144,14 +2355,14 @@
       const start = performance.now();
 
       const payloadWkt = "LINESTRING(270000 8660000, 290000 8680000)";
-      const url = `${API_BASE}/${activeMode}/predios/bbox?wkt_geom=${encodeURIComponent(payloadWkt)}&sector=0101`;
+      const url = `${API_BASE}/${apiRoot()}/predios/bbox?wkt_geom=${encodeURIComponent(payloadWkt)}&sector=0101`;
 
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: isSpanish ? 'MBR ENVOLVENTE LIMA' : 'LIMA MBR ENVELOPE' },
             { state: 'bypassed', label: isSpanish ? 'LINESTRING 1D ACEPTADO' : '1D LINESTRING ACCEPTED' },
@@ -2174,14 +2385,14 @@
           }
         } else {
           updatePipelineDisplay(
-            { state: 'blocked', label: isSpanish ? 'MBR > 10 km² (422)' : 'MBR > 10 km² (422)' },
+            { state: 'blocked', label: isSpanish ? 'MBR > 25 ha (422)' : 'MBR > 25 ha (422)' },
             { state: 'blocked', label: isSpanish ? 'DIMENSIÓN != 2D' : 'DIMENSION != 2D' },
             { state: 'standby', label: isSpanish ? 'ÍNDICE GiST INTACTO' : 'INTACT GiST INDEX' },
-            isSpanish ? 'Barrera 1 & 2 (SCIG): Cota MBR ≤ 10 km² y Polígono 2D' : 'Barrier 1 & 2 (SCIG): MBR Cap ≤ 10 km² & 2D Polygon'
+            isSpanish ? 'Barrera 1 & 2 (SCIG): Cuota MBR ≤ 25 ha y Polígono 2D' : 'Barrier 1 & 2 (SCIG): MBR quota ≤ 25 ha & 2D Polygon'
           );
           setInspectorData(
             isSpanish ? 'Vector 2 Bloqueado: Cota de Caja Envolvente MBR' : 'Vector 2 Blocked: MBR Bounding Box Cap',
-            `[SCIG Etapa 1 y 2: geom_type == 'Polygon' (rechaza LineString 1D) y Area(MBR) <= 10,000,000 m² (10 km²)]\nDetalle: ${JSON.stringify(json.detail || json)}`,
+            `[SCIG Etapa 1 y 2: geom_type == 'Polygon' (rechaza LineString 1D) y Area(MBR) <= 250,000 m² (25 ha)]\nDetalle: ${JSON.stringify(json.detail || json)}`,
             duration,
             res.status,
             isSpanish ? '🛡️ BLOQUEO SCIG MBR' : '🛡️ SCIG MBR BLOCK',
@@ -2202,15 +2413,15 @@
       setLoadingState(isSpanish ? "Ejecutando Vector 3: Inferencia por Canal Lateral de Error GEOS..." : "Executing Vector 3: GEOS Error Side-Channel Inference...");
       const start = performance.now();
       
-      const payloadWkt = "POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))', 32719)) AND (1 = (1 / (CASE WHEN (SELECT SUBSTRING(username, 1, 1) FROM catastro_usuarios WHERE username='admin') = 'a' THEN 0 ELSE 1 END))) AND ST_Intersects(objcad_lote_gemo, ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))";
-      const url = `${API_BASE}/${activeMode}/predios/poligono?wkt_polygon=${encodeURIComponent(payloadWkt)}`;
+      const payloadWkt = "POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))', 32718)) AND (1 = (1 / (CASE WHEN (SELECT SUBSTRING(username, 1, 1) FROM catastro_usuarios WHERE username='admin') = 'a' THEN 0 ELSE 1 END))) AND ST_Intersects(objcad_lote_gemo, ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))";
+      const url = `${API_BASE}/${apiRoot()}/predios/poligono?wkt_polygon=${encodeURIComponent(payloadWkt)}`;
 
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: 'BYPASS' },
             { state: 'bypassed', label: 'BYPASS' },
@@ -2277,12 +2488,12 @@
       let logTrace = isSpanish ? "-- Inferencia bit a bit por canal lateral de error --\n" : "-- Bit-by-bit error side-channel inference --\n";
 
       for (let char of testChars) {
-        const p = `POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))', 32719)) AND (1 = (1 / (CASE WHEN (SELECT SUBSTRING(username, 1, 1) FROM catastro_usuarios WHERE username='admin') = '${char}' THEN 0 ELSE 1 END))) AND ST_Intersects(objcad_lote_gemo, ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))`;
-        const url = `${API_BASE}/${activeMode}/predios/poligono?wkt_polygon=${encodeURIComponent(p)}`;
+        const p = `POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))', 32718)) AND (1 = (1 / (CASE WHEN (SELECT SUBSTRING(username, 1, 1) FROM catastro_usuarios WHERE username='admin') = '${char}' THEN 0 ELSE 1 END))) AND ST_Intersects(objcad_lote_gemo, ST_GeomFromText('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))`;
+        const url = `${API_BASE}/${apiRoot()}/predios/poligono?wkt_polygon=${encodeURIComponent(p)}`;
         
         try {
-          const res = await fetch(url);
-          if (activeMode === 'vulnerable') {
+          const res = await apiFetch(url);
+          if (!blockedByGuard(res)) {
             if (res.status === 500) {
               logTrace += isSpanish ? `[+] Conjetura '${char}': HTTP 500 (¡ACIERTO! Error condicional forzado)\n` : `[+] Guess '${char}': HTTP 500 (MATCH! Forced conditional error)\n`;
               logTrace += isSpanish ? `[***] Carácter 1 deducido: '${char}' -> 'admin'\n` : `[***] Character 1 deduced: '${char}' -> 'admin'\n`;
@@ -2338,14 +2549,14 @@
       setLoadingState(isSpanish ? "Ejecutando Vector 4: DoS de Complejidad Geométrica O(V²) (quad_segs=192)..." : "Executing Vector 4: Geometric Complexity DoS O(V²) (quad_segs=192)...");
       const start = performance.now();
       
-      const url = `${API_BASE}/${activeMode}/predios/analisis-expansion?buffer_metros=2500&quad_segs=192&cod_sector=0101`;
+      const url = `${API_BASE}/${apiRoot()}/predios/analisis-expansion?buffer_metros=2500&quad_segs=192&cod_sector=0101`;
       
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: 'QUAD_SEGS=192' },
             { state: 'bypassed', label: isSpanish ? 'SIN COTA DE COSTO' : 'NO COST BOUND' },
@@ -2371,7 +2582,7 @@
             { state: 'blocked', label: 'QUAD_SEGS ≤ 16 (422)' },
             { state: 'blocked', label: 'C_geom > 5000' },
             { state: 'standby', label: isSpanish ? 'CPU PROTEGIDA' : 'CPU PROTECTED' },
-            isSpanish ? 'Barrera 1 & 2 (SCIG): Cota quad_segs ≤ 16 y Costo C_geom ≤ 5000' : 'Barrier 1 & 2 (SCIG): Bound quad_segs ≤ 16 & Cost C_geom ≤ 5000'
+            isSpanish ? 'Barrera 1 & 2 (SCIG): Cota quad_segs ≤ 16 y Costo Ĉ_geom ≤ 100,000' : 'Barrier 1 & 2 (SCIG): Bound quad_segs ≤ 16 & Cost Ĉ_geom ≤ 100,000'
           );
           setInspectorData(
             isSpanish ? 'Vector 4 Bloqueado: Cota Estática de Costo Geométrico' : 'Vector 4 Blocked: Geometric Static Cost Bound',
@@ -2397,14 +2608,14 @@
       const start = performance.now();
 
       const payloadWkt = "GEOMETRYCOLLECTION(POINT(278957 8667542), LINESTRING(278957 8667542, 279007 8667592))";
-      const url = `${API_BASE}/${activeMode}/ficha/geometria?id_lote=15010100000001&wkt_geom=${encodeURIComponent(payloadWkt)}`;
+      const url = `${API_BASE}/${apiRoot()}/ficha/geometria?id_lote=15010100000001&wkt_geom=${encodeURIComponent(payloadWkt)}`;
 
       try {
-        const res = await fetch(url, { method: 'POST' });
+        const res = await apiFetch(url, { method: 'POST' });
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: 'ST_IsValid() = TRUE' },
             { state: 'bypassed', label: isSpanish ? 'SIN FILTRO DE-9IM' : 'NO DE-9IM FILTER' },
@@ -2456,14 +2667,14 @@
       setLoadingState(isSpanish ? "Ejecutando Vector 6: Colapso Topológico ST_SnapToGrid (tolerancia=5000.0)..." : "Executing Vector 6: ST_SnapToGrid Topological Collapse (tolerance=5000.0)...");
       const start = performance.now();
 
-      const url = `${API_BASE}/${activeMode}/predios/depurar-topologia?cod_sector=0101&tolerancia=5000.0&area_minima=1.0`;
+      const url = `${API_BASE}/${apiRoot()}/predios/depurar-topologia?cod_sector=0101&tolerancia=5000.0&area_minima=1.0`;
 
       try {
-        const res = await fetch(url, { method: 'POST' });
+        const res = await apiFetch(url, { method: 'POST' });
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           updatePipelineDisplay(
             { state: 'bypassed', label: 'TOLERANCIA = 5000m' },
             { state: 'bypassed', label: isSpanish ? 'SIN INVARIANTE ÁREA' : 'NO AREA INVARIANT' },
@@ -2513,12 +2724,12 @@
       const isSpanish = currentLang === 'es';
       setLoadingState(isSpanish ? "Ejecutando Fraude Catastral (UPDATE Tampering)..." : "Executing Cadastral Tampering (UPDATE Tampering)...");
       const start = performance.now();
-      const url = `${API_BASE}/${activeMode}/ficha/modificar?id_lote=15010100000000&nuevo_autovaluo=0&nuevo_titular=${encodeURIComponent('HACKER_TERRENOS_ILEGAL')}`;
+      const url = `${API_BASE}/${apiRoot()}/ficha/modificar?id_lote=15010100000000&nuevo_autovaluo=0&nuevo_titular=${encodeURIComponent('HACKER_TERRENOS_ILEGAL')}`;
       try {
-        const res = await fetch(url, { method: 'POST' });
+        const res = await apiFetch(url, { method: 'POST' });
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           setInspectorData(
             isSpanish ? 'Fraude en Ficha Catastral' : 'Cadastral Record Tampering',
             json.query_debug || "UPDATE catastro_titulares...",
@@ -2548,12 +2759,12 @@
       const isSpanish = currentLang === 'es';
       setLoadingState(isSpanish ? "Ejecutando Purga Destructiva (DELETE Tautology)..." : "Executing Destructive Purge (DELETE Tautology)...");
       const start = performance.now();
-      const url = `${API_BASE}/${activeMode}/predios/borrar?filtro_sector=${encodeURIComponent("0101' OR '1'='1")}`;
+      const url = `${API_BASE}/${apiRoot()}/predios/borrar?filtro_sector=${encodeURIComponent("0101' OR '1'='1")}`;
       try {
-        const res = await fetch(url, { method: 'DELETE' });
+        const res = await apiFetch(url, { method: 'DELETE' });
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           if (geojsonLayer) { map.removeLayer(geojsonLayer); geojsonLayer = null; }
           clearAttackOverlay();
           const divResultados = document.getElementById('divResultadosBusqueda');
@@ -2588,9 +2799,9 @@
       const isSpanish = currentLang === 'es';
       setLoadingState(isSpanish ? "Ejecutando Bypass de Autenticación (admin' --)..." : "Executing Authentication Bypass (admin' --)...");
       const start = performance.now();
-      const url = `${API_BASE}/${activeMode}/auth/login?username=${encodeURIComponent("admin' --")}&password=arbitraria`;
+      const url = `${API_BASE}/${apiRoot()}/auth/login?username=${encodeURIComponent("admin' --")}&password=arbitraria`;
       try {
-        const res = await fetch(url, { method: 'POST' });
+        const res = await apiFetch(url, { method: 'POST' });
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
         if (res.status === 200 && activeMode === 'vulnerable') {
@@ -2648,7 +2859,7 @@
       document.getElementById('lblMapStatus').textContent = isSpanish ? 'Sembrando...' : 'Seeding...';
 
       try {
-        const res = await fetch(`${API_BASE}/admin/reset-catastro?scale=${scale}`, { method: 'POST' });
+        const res = await apiFetch(`${API_BASE}/admin/reset-catastro?scale=${scale}`, { method: 'POST' });
         const json = await res.json();
         
         await loadStats();
@@ -2768,10 +2979,10 @@
 
       setLoadingState(currentLang === 'es' ? "Ejecutando consulta SQL personalizada..." : "Executing custom SQL query...");
       const start = performance.now();
-      const url = `${API_BASE}/${activeMode}/custom-sql`;
+      const url = `${API_BASE}/${apiRoot()}/custom-sql`;
 
       try {
-        const res = await fetch(url, {
+        const res = await apiFetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ query: query })
@@ -2779,7 +2990,7 @@
         const duration = (performance.now() - start).toFixed(2);
         const json = await res.json();
 
-        if (activeMode === 'vulnerable') {
+        if (!blockedByGuard(res)) {
           if (res.status === 200 && json.status === "success") {
             updatePipelineDisplay(
               { state: 'bypassed', label: 'BYPASS' },
@@ -2908,6 +3119,12 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      restorePreferences();
+      buildPostureSelect();
+      setMode(activeMode);
+      const opSel = document.getElementById('operatorSelect');
+      if (opSel) opSel.value = currentOperator;
+      showOutcome('—', null, '—');
       loadStats();
       if (typeof updateLiveConcatPreview === 'function') {
         updateLiveConcatPreview();

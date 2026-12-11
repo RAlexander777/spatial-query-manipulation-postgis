@@ -45,3 +45,26 @@ manual_*.md
 generate_docx*.py
 generate_en_pptx.py
 slides.py
+
+# Local backups and edited copies
+_bak/
+lab_backup/
+*_backup.py
+*.bak
+
+# Archives and submission packages (not part of the artifact)
+*.zip
+MDPI_JCP_Becerra_Lucano_Submission/
+MDPI_JCP_Becerra_Lucano_Submission_v2/
+MDPI_template_APA.zip
+mdpi_template_tex/
+
+# Session tooling
+.commandcode/
+
+
+# Browser automation snapshots
+.playwright-mcp/
+
+# Internal planning notes
+PLAN_*.md

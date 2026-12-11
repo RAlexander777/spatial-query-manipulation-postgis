@@ -27,6 +27,11 @@ services:
       - "8020:8000"
     environment:
       - DATABASE_URL=postgresql://postgres:postgis_secure_pass_2026@db:5432/catastro_sqli_db
+      - SCIG_SRID=${SCIG_SRID:-32718}
+      - SCIG_X_MIN=${SCIG_X_MIN:-260000}
+      - SCIG_X_MAX=${SCIG_X_MAX:-310000}
+      - SCIG_Y_MIN=${SCIG_Y_MIN:-8640000}
+      - SCIG_Y_MAX=${SCIG_Y_MAX:-8700000}
     depends_on:
       db:
         condition: service_healthy

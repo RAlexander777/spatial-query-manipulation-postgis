@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "vertices_range": [
+      100,
+      10000
+    ],
+    "time_ms_first": 0.003,
+    "time_ms_last": 0.008,
+    "measured_growth": 2.67,
+    "vertex_growth": 100.0,
+    "fitted_exponent": 0.229,
+    "fit_r2": 0.7924,
+    "quadratic_would_give": 2.0
+  },
+  "rows": [
+    {
+      "vertices": 100,
+      "median_ms": 0.003,
+      "sd_ms": 0.0
+    },
+    {
+      "vertices": 500,
+      "median_ms": 0.003,
+      "sd_ms": 0.001
+    },
+    {
+      "vertices": 1000,
+      "median_ms": 0.003,
+      "sd_ms": 0.001
+    },
+    {
+      "vertices": 2000,
+      "median_ms": 0.005,
+      "sd_ms": 0.005
+    },
+    {
+      "vertices": 5000,
+      "median_ms": 0.006,
+      "sd_ms": 0.001
+    },
+    {
+      "vertices": 10000,
+      "median_ms": 0.008,
+      "sd_ms": 0.001
+    }
+  ]
+}

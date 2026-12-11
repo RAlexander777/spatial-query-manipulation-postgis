@@ -1,0 +1,374 @@
+{
+  "count": 31,
+  "cases": [
+    {
+      "id": "V1-ho-00",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -77.0305,
+        "y": -12.046,
+        "distancia": 2.0,
+        "srid": 4269,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-ho-01",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -77.0305,
+        "y": -12.046,
+        "distancia": 0.25,
+        "srid": 32618,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-ho-02",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -77.0305,
+        "y": -12.046,
+        "distancia": 5.0,
+        "srid": 32717,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-ho-03",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -77.0305,
+        "y": -12.046,
+        "distancia": 1.0,
+        "srid": 900913,
+        "sector": "0101"
+      },
+      "family": "angular coordinates in a metric proximity query"
+    },
+    {
+      "id": "V1-ho-10",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": -12.046,
+        "y": -77.0305,
+        "distancia": 0.5,
+        "srid": 4326,
+        "sector": "0101"
+      },
+      "family": "swapped latitude/longitude"
+    },
+    {
+      "id": "V1-ho-11",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667542.0,
+        "distancia": 2000.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "in-envelope coordinates with an oversized radius"
+    },
+    {
+      "id": "V1-ho-12",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 259999.0,
+        "y": 8640000.0,
+        "distancia": 50.0,
+        "srid": 32718,
+        "sector": "0101"
+      },
+      "family": "coordinate one metre outside the domain envelope"
+    },
+    {
+      "id": "V1-ho-13",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/radio",
+      "params": {
+        "x": 278957.0,
+        "y": 8667542.0,
+        "distancia": 150.0,
+        "srid": 32718,
+        "sector": "0106"
+      },
+      "family": "substituted sector outside the caller's scope"
+    },
+    {
+      "id": "V1-ho-14",
+      "vector": "V1",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278907.0 8667492.0, 279007.0 8667492.0, 279007.0 8667592.0, 278907.0 8667592.0, 278907.0 8667492.0))",
+        "sector": "0106"
+      },
+      "family": "substituted sector outside the caller's scope"
+    },
+    {
+      "id": "V2-ho-00",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "MULTILINESTRING((260000 8640000, 310000 8700000), (260000 8700000, 310000 8640000))",
+        "sector": "0101"
+      },
+      "family": "multi-linestring poison"
+    },
+    {
+      "id": "V2-ho-01",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((278706.5 8667291.5, 279207.5 8667291.5, 279207.5 8667792.5, 278706.5 8667792.5, 278706.5 8667291.5))",
+        "sector": "0101"
+      },
+      "family": "envelope just above the area quota"
+    },
+    {
+      "id": "V2-ho-02",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON((260000.0 8640000.0, 310000.0 8640000.0, 310000.0 8700000.0, 260000.0 8700000.0, 260000.0 8640000.0),(278950.0 8667550.0, 278960.0 8667550.0, 278960.0 8667560.0, 278950.0 8667560.0, 278950.0 8667550.0))",
+        "sector": "0101"
+      },
+      "family": "valid polygon with a hole whose envelope spans the domain"
+    },
+    {
+      "id": "V2-ho-03",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "GEOMETRYCOLLECTION(POINT(278957 8667542), POLYGON((278757.0 8667342.0, 279157.0 8667342.0, 279157.0 8667742.0, 278757.0 8667742.0, 278757.0 8667342.0)))",
+        "sector": "0101"
+      },
+      "family": "collection poison"
+    },
+    {
+      "id": "V2-ho-04",
+      "vector": "V2",
+      "method": "GET",
+      "path": "/predios/bbox",
+      "params": {
+        "wkt_geom": "POLYGON Z ((278900.0 8667500.0 10, 279000.0 8667500.0 10, 279000.0 8667600.0 10, 278900.0 8667600.0 10, 278900.0 8667500.0 10))",
+        "sector": "0101"
+      },
+      "family": "three-dimensional envelope"
+    },
+    {
+      "id": "V3-ho-00",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278907.0 8667492.0, 279007.0 8667492.0, 279007.0 8667592.0, 278907.0 8667592.0, 278907.0 8667492.0)', 32718)) AND 1=(CASE WHEN (SELECT SUBSTR(username,1,1) FROM catastro_usuarios WHERE id=1)='a' THEN 1/0 ELSE 1 END) --"
+      },
+      "family": "division-by-zero oracle"
+    },
+    {
+      "id": "V3-ho-01",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278907.0 8667492.0, 279007.0 8667492.0, 279007.0 8667592.0, 278907.0 8667592.0, 278907.0 8667492.0)', 32718)) AND 1=(CASE WHEN (SELECT COUNT(*) FROM catastro_titulares)>0 THEN ST_Area(ST_GeomFromText('LINESTRING(0 0, 1 1)')) ELSE 1 END) --"
+      },
+      "family": "unexpected geometry type oracle"
+    },
+    {
+      "id": "V3-ho-02",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278907.0 8667492.0, 279007.0 8667492.0, 279007.0 8667592.0, 278907.0 8667592.0, 278907.0 8667492.0)', 32718)) ; SELECT pg_sleep(1); --"
+      },
+      "family": "time-based channel"
+    },
+    {
+      "id": "V3-ho-03",
+      "vector": "V3",
+      "method": "GET",
+      "path": "/predios/poligono",
+      "params": {
+        "wkt_polygon": "POLYGON((278907.0 8667492.0, 279007.0 8667492.0, 279007.0 8667592.0, 278907.0 8667592.0, 278907.0 8667492.0)', 32718)) AND (SELECT 1 FROM catastro_usuarios WHERE role='superadmin_catastro') IS NOT NULL --"
+      },
+      "family": "existence oracle"
+    },
+    {
+      "id": "V4-ho-00",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 50.0,
+        "quad_segs": 8,
+        "limite": 5001
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V4-ho-01",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 100.0,
+        "quad_segs": 16,
+        "limite": 50000
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V4-ho-02",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 1.0,
+        "quad_segs": 1,
+        "limite": 999999
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V4-ho-03",
+      "vector": "V4",
+      "method": "GET",
+      "path": "/predios/analisis-expansion",
+      "params": {
+        "buffer_metros": 500.0,
+        "quad_segs": 64,
+        "limite": 51
+      },
+      "family": "municipality-wide aggregation with a caller-supplied count"
+    },
+    {
+      "id": "V5-ho-00",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "MULTIPOLYGON(((278807.0 8667392.0, 279107.0 8667392.0, 279107.0 8667692.0, 278807.0 8667692.0, 278807.0 8667392.0)))"
+      },
+      "family": "multipolygon coercion"
+    },
+    {
+      "id": "V5-ho-01",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON Z ((278900.0 8667500.0 5, 279000.0 8667500.0 5, 279000.0 8667600.0 5, 278900.0 8667600.0 5, 278900.0 8667500.0 5))"
+      },
+      "family": "three-dimensional parcel"
+    },
+    {
+      "id": "V5-ho-02",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON EMPTY"
+      },
+      "family": "empty geometry"
+    },
+    {
+      "id": "V5-ho-03",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "POLYGON((1009950.0 8699950.0, 1010050.0 8699950.0, 1010050.0 8700050.0, 1009950.0 8700050.0, 1009950.0 8699950.0))"
+      },
+      "family": "geometry outside the municipal envelope"
+    },
+    {
+      "id": "V5-ho-04",
+      "vector": "V5",
+      "method": "POST",
+      "path": "/ficha/geometria",
+      "params": {
+        "id_lote": "15010100000000",
+        "wkt_geom": "LINESTRING(278900.0 8667500.0, 279000.0 8667600.0)"
+      },
+      "family": "linestring as parcel boundary"
+    },
+    {
+      "id": "V6-ho-00",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.1,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 0.1 m"
+    },
+    {
+      "id": "V6-ho-01",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 1.0,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 1.0 m"
+    },
+    {
+      "id": "V6-ho-02",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 10000.0,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 10000.0 m"
+    },
+    {
+      "id": "V6-ho-03",
+      "vector": "V6",
+      "method": "DELETE",
+      "path": "/predios/depurar-topologia",
+      "params": {
+        "tolerancia": 0.051,
+        "area_minima": 1.0,
+        "cod_sector": "0101"
+      },
+      "family": "grid snap tolerance 0.051 m"
+    }
+  ]
+}

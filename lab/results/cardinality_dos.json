@@ -1,0 +1,78 @@
+{
+  "487": {
+    "A_vulnerable": {
+      "limite_50": {
+        "median_ms": 30.87,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 26.27,
+        "status": 200,
+        "all_same_status": true
+      }
+    },
+    "B_orm_only": {
+      "limite_50": {
+        "median_ms": 6.57,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 18.18,
+        "status": 200,
+        "all_same_status": true
+      }
+    },
+    "C_scig": {
+      "limite_50": {
+        "median_ms": 7.09,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 3.48,
+        "status": 422,
+        "all_same_status": true
+      }
+    }
+  },
+  "25000": {
+    "A_vulnerable": {
+      "limite_50": {
+        "median_ms": 7.12,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 1015.16,
+        "status": 200,
+        "all_same_status": true
+      }
+    },
+    "B_orm_only": {
+      "limite_50": {
+        "median_ms": 24.49,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 525.84,
+        "status": 200,
+        "all_same_status": true
+      }
+    },
+    "C_scig": {
+      "limite_50": {
+        "median_ms": 23.34,
+        "status": 200,
+        "all_same_status": true
+      },
+      "limite_25000": {
+        "median_ms": 3.0,
+        "status": 422,
+        "all_same_status": true
+      }
+    }
+  }
+}

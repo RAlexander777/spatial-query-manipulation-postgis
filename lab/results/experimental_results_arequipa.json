@@ -1,0 +1,1645 @@
+{
+  "vector_verification": {
+    "V1_CRS_Confusion": {
+      "vuln_status": 200,
+      "vuln_rows": 0,
+      "mit_status": 422
+    },
+    "V2_MBR_Poisoning": {
+      "vuln_status": 200,
+      "vuln_rows": 0,
+      "mit_status": 422
+    },
+    "V3_GEOS_Error_Oracle": {
+      "vuln_status": 500,
+      "mit_status": 422
+    },
+    "V4_Complexity_DoS": {
+      "mit_status": 422
+    },
+    "V5_Type_Coercion": {
+      "vuln_status": 200,
+      "vuln_body": {
+        "status": "accepted_vulnerable",
+        "id_lote": "15010100000000",
+        "nuevo_tipo": "GEOMETRYCOLLECTION",
+        "geometry_type_accepted": "GEOMETRYCOLLECTION",
+        "ogc_is_valid": true,
+        "ogc_is_simple": true,
+        "nueva_area_m2": 250000.0,
+        "computed_area_m2": 250000.0,
+        "predio": {
+          "id_lote": "15010100000000",
+          "cod_sector": "0101",
+          "tipo_suelo": "CORRUPTO_GEOMETRYCOLLECTION",
+          "titular": "Contribuyente Predial 1",
+          "autovaluo": 0.0,
+          "area_grafica": 250000.0,
+          "geojson": "{\"type\":\"GeometryCollection\",\"geometries\":[{\"type\":\"Point\",\"coordinates\":[-77.030496708,-12.046000887]},{\"type\":\"Polygon\",\"coordinates\":[[[-77.020888947,-12.041931203],[-77.01629801,-12.041964431],[-77.016264297,-12.037445568],[-77.020855157,-12.037412352],[-77.020888947,-12.041931203]]]}]}"
+        },
+        "predios": [
+          {
+            "id_lote": "15010100000000",
+            "cod_sector": "0101",
+            "tipo_suelo": "CORRUPTO_GEOMETRYCOLLECTION",
+            "titular": "Contribuyente Predial 1",
+            "autovaluo": 0.0,
+            "area_grafica": 250000.0,
+            "geojson": "{\"type\":\"GeometryCollection\",\"geometries\":[{\"type\":\"Point\",\"coordinates\":[-77.030496708,-12.046000887]},{\"type\":\"Polygon\",\"coordinates\":[[[-77.020888947,-12.041931203],[-77.01629801,-12.041964431],[-77.016264297,-12.037445568],[-77.020855157,-12.037412352],[-77.020888947,-12.041931203]]]}]}"
+          }
+        ],
+        "query_debug": "UPDATE tg_lote SET area_grafica = 250000.0, tipo_suelo = 'COERCI\u00d3N_GEOMETRYCOLLECTION' WHERE id_lote = '15010100000000';"
+      },
+      "mit_status": 422
+    },
+    "V6_Snap_Collapse": {
+      "vuln_status": 200,
+      "vuln_body": {
+        "status": "success",
+        "sector": "0101",
+        "total_sector_parcels": 2759,
+        "predios_colapsados_area_cero": 2759,
+        "parcels_collapsed_and_purged": 2759,
+        "predios": [
+          {
+            "id_lote": "15010100000000",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COERCI\u00d3N_GEOMETRYCOLLECTION",
+            "titular": "Contribuyente Predial 1",
+            "autovaluo": 0.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000001",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 2",
+            "autovaluo": 50240.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000002",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 3",
+            "autovaluo": 50360.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000003",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 4",
+            "autovaluo": 50480.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000004",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 5",
+            "autovaluo": 50600.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000005",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 6",
+            "autovaluo": 50720.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000006",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 7",
+            "autovaluo": 50840.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000007",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 8",
+            "autovaluo": 50960.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000008",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 9",
+            "autovaluo": 51080.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000009",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 10",
+            "autovaluo": 51200.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000010",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 11",
+            "autovaluo": 51320.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000011",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 12",
+            "autovaluo": 51440.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000012",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 13",
+            "autovaluo": 51560.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000013",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 14",
+            "autovaluo": 51680.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000014",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 15",
+            "autovaluo": 51800.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000015",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 16",
+            "autovaluo": 51920.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000016",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 17",
+            "autovaluo": 52040.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000017",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 18",
+            "autovaluo": 52160.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000018",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 19",
+            "autovaluo": 52280.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000019",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 20",
+            "autovaluo": 52400.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000020",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 21",
+            "autovaluo": 52520.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000021",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 22",
+            "autovaluo": 52640.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000022",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 23",
+            "autovaluo": 52760.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000023",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 24",
+            "autovaluo": 52880.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000024",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 25",
+            "autovaluo": 53000.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000025",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 26",
+            "autovaluo": 53120.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000026",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 27",
+            "autovaluo": 53240.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000027",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 28",
+            "autovaluo": 53360.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000028",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 29",
+            "autovaluo": 53480.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000029",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 30",
+            "autovaluo": 53600.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000030",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 31",
+            "autovaluo": 53720.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000031",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 32",
+            "autovaluo": 53840.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000032",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 33",
+            "autovaluo": 53960.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000033",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 34",
+            "autovaluo": 54080.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000034",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 35",
+            "autovaluo": 54200.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000035",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 36",
+            "autovaluo": 54320.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000036",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 37",
+            "autovaluo": 54440.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000037",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 38",
+            "autovaluo": 54560.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000038",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 39",
+            "autovaluo": 54680.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000039",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 40",
+            "autovaluo": 54800.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000040",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 41",
+            "autovaluo": 54920.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000041",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 42",
+            "autovaluo": 55040.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000042",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 43",
+            "autovaluo": 55160.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000043",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 44",
+            "autovaluo": 55280.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000044",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 45",
+            "autovaluo": 55400.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000045",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 46",
+            "autovaluo": 55520.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000046",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 47",
+            "autovaluo": 55640.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000047",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "ZONA_PROTEGIDA_ZP",
+            "titular": "Contribuyente Predial 48",
+            "autovaluo": 55760.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000048",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "RESIDENCIAL_R3",
+            "titular": "Contribuyente Predial 49",
+            "autovaluo": 55880.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          },
+          {
+            "id_lote": "15010100000049",
+            "cod_sector": "0101",
+            "area_grafica": 0.0,
+            "tipo_suelo": "COMERCIAL_C2",
+            "titular": "Contribuyente Predial 50",
+            "autovaluo": 56000.0,
+            "geojson": "{\"type\":\"Polygon\",\"coordinates\":[]}"
+          }
+        ],
+        "query_debug": "UPDATE tg_lote\n        SET objcad_lote_gemo = ST_SnapToGrid(objcad_lote_gemo, 5000.0),\n            area_grafica = ROUND(ST_Area(ST_SnapToGrid(objcad_lote_gemo, 5000.0))::numeric, 2)\n        WHERE cod_sector = '0101';"
+      },
+      "mit_status": 422
+    }
+  },
+  "baseline_c10_R30": {
+    "vulnerable": {
+      "rps": {
+        "mean": 724.98,
+        "sd": 50.06,
+        "ci95": 17.91,
+        "ci95_bootstrap": {
+          "low": 707.038,
+          "high": 741.8,
+          "half_width": 17.381,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "mean": {
+        "mean": 13.57,
+        "sd": 0.98,
+        "ci95": 0.35,
+        "ci95_bootstrap": {
+          "low": 13.248,
+          "high": 13.925,
+          "half_width": 0.339,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p50": {
+        "mean": 13.35,
+        "sd": 0.85,
+        "ci95": 0.3,
+        "ci95_bootstrap": {
+          "low": 13.07,
+          "high": 13.654,
+          "half_width": 0.292,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "iqr": {
+        "mean": 3.17,
+        "sd": 0.61,
+        "ci95": 0.22,
+        "ci95_bootstrap": {
+          "low": 2.965,
+          "high": 3.388,
+          "half_width": 0.211,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p95": {
+        "mean": 18.16,
+        "sd": 1.92,
+        "ci95": 0.69,
+        "ci95_bootstrap": {
+          "low": 17.53,
+          "high": 18.868,
+          "half_width": 0.669,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p99": {
+        "mean": 22.66,
+        "sd": 7.18,
+        "ci95": 2.57,
+        "ci95_bootstrap": {
+          "low": 20.478,
+          "high": 25.484,
+          "half_width": 2.503,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      }
+    },
+    "orm_only": {
+      "rps": {
+        "mean": 572.49,
+        "sd": 37.96,
+        "ci95": 13.58,
+        "ci95_bootstrap": {
+          "low": 558.884,
+          "high": 585.196,
+          "half_width": 13.156,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "mean": {
+        "mean": 17.23,
+        "sd": 1.21,
+        "ci95": 0.43,
+        "ci95_bootstrap": {
+          "low": 16.83,
+          "high": 17.67,
+          "half_width": 0.42,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p50": {
+        "mean": 17.07,
+        "sd": 1.13,
+        "ci95": 0.41,
+        "ci95_bootstrap": {
+          "low": 16.689,
+          "high": 17.475,
+          "half_width": 0.393,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "iqr": {
+        "mean": 3.97,
+        "sd": 0.6,
+        "ci95": 0.21,
+        "ci95_bootstrap": {
+          "low": 3.76,
+          "high": 4.181,
+          "half_width": 0.211,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p95": {
+        "mean": 22.87,
+        "sd": 2.14,
+        "ci95": 0.76,
+        "ci95_bootstrap": {
+          "low": 22.143,
+          "high": 23.627,
+          "half_width": 0.742,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p99": {
+        "mean": 30.45,
+        "sd": 10.35,
+        "ci95": 3.71,
+        "ci95_bootstrap": {
+          "low": 27.098,
+          "high": 34.376,
+          "half_width": 3.639,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      }
+    },
+    "mitigated": {
+      "rps": {
+        "mean": 491.58,
+        "sd": 32.65,
+        "ci95": 11.68,
+        "ci95_bootstrap": {
+          "low": 480.183,
+          "high": 502.742,
+          "half_width": 11.279,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "mean": {
+        "mean": 20.1,
+        "sd": 1.4,
+        "ci95": 0.5,
+        "ci95_bootstrap": {
+          "low": 19.627,
+          "high": 20.592,
+          "half_width": 0.483,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p50": {
+        "mean": 19.79,
+        "sd": 1.14,
+        "ci95": 0.41,
+        "ci95_bootstrap": {
+          "low": 19.41,
+          "high": 20.192,
+          "half_width": 0.391,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "iqr": {
+        "mean": 4.7,
+        "sd": 0.98,
+        "ci95": 0.35,
+        "ci95_bootstrap": {
+          "low": 4.367,
+          "high": 5.053,
+          "half_width": 0.343,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p95": {
+        "mean": 27.25,
+        "sd": 3.43,
+        "ci95": 1.23,
+        "ci95_bootstrap": {
+          "low": 26.124,
+          "high": 28.514,
+          "half_width": 1.195,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      },
+      "p99": {
+        "mean": 35.15,
+        "sd": 10.81,
+        "ci95": 3.87,
+        "ci95_bootstrap": {
+          "low": 31.563,
+          "high": 39.164,
+          "half_width": 3.8,
+          "resamples": 10000,
+          "confidence": 0.95
+        }
+      }
+    }
+  },
+  "posture_effects_R30": {
+    "A_vs_B": {
+      "comparison": "Posture A vs Posture B",
+      "latency_mean_ms": {
+        "delta": -1.0,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      },
+      "latency_mann_whitney": {
+        "u": 0.0,
+        "z": -6.653,
+        "p_value": "<1e-6"
+      },
+      "throughput_rps": {
+        "delta": 1.0,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      }
+    },
+    "B_vs_C": {
+      "comparison": "Posture C vs Posture B",
+      "latency_mean_ms": {
+        "delta": 0.867,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      },
+      "latency_mann_whitney": {
+        "u": 60.0,
+        "z": -5.766,
+        "p_value": "<1e-6"
+      },
+      "throughput_rps": {
+        "delta": -0.864,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      }
+    },
+    "A_vs_C": {
+      "comparison": "Posture C vs Posture A",
+      "latency_mean_ms": {
+        "delta": 1.0,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      },
+      "latency_mann_whitney": {
+        "u": 0.0,
+        "z": -6.653,
+        "p_value": "<1e-6"
+      },
+      "throughput_rps": {
+        "delta": -1.0,
+        "magnitude": "large",
+        "n_x": 30,
+        "n_y": 30
+      }
+    }
+  },
+  "concurrency_R10": {
+    "vulnerable": {
+      "clients": [
+        1,
+        5,
+        10,
+        25,
+        50,
+        75,
+        100
+      ],
+      "rps_mean": [
+        321.7972619338698,
+        623.4782009646369,
+        740.9281625305571,
+        681.0113295804452,
+        648.7395667224375,
+        661.8928380104146,
+        673.4539451713263
+      ],
+      "rps_sd": [
+        17.481978882678778,
+        69.33962540535363,
+        20.53935244218257,
+        79.72018104017756,
+        43.09203206799008,
+        25.07478571780268,
+        34.09833432134959
+      ],
+      "p50_mean": [
+        2.729899999940244,
+        7.865129999981946,
+        12.189660000103686,
+        25.939800000014657,
+        30.613009999979113,
+        30.97421000002214,
+        30.986520000033124
+      ],
+      "p99_mean": [
+        16.271809999943798,
+        13.028679999979431,
+        19.859950000000026,
+        48.707439999998314,
+        47.740519999933895,
+        47.46695999988333,
+        48.221599999942555
+      ],
+      "p99_sd": [
+        8.773508074103567,
+        3.09713384414769,
+        5.883089615788467,
+        14.38901493117097,
+        7.430016665394549,
+        5.081999017519851,
+        8.61932825645329
+      ]
+    },
+    "mitigated": {
+      "clients": [
+        1,
+        5,
+        10,
+        25,
+        50,
+        75,
+        100
+      ],
+      "rps_mean": [
+        275.0004861332672,
+        483.13397127700324,
+        488.3970055758092,
+        469.88775956779,
+        440.29848455763624,
+        440.6101165698424,
+        451.49306821859454
+      ],
+      "rps_sd": [
+        10.121215877981948,
+        19.09055235623823,
+        31.832934973921883,
+        33.76514882956724,
+        31.961798837971998,
+        26.889606453711835,
+        35.53753214416809
+      ],
+      "p50_mean": [
+        3.402170000026672,
+        10.006249999923966,
+        19.10527999993974,
+        42.70646999989367,
+        56.011340000077325,
+        57.892429999947126,
+        52.975380000134464
+      ],
+      "p99_mean": [
+        9.09405000015795,
+        17.939620000015566,
+        30.34937000006721,
+        79.98825000004217,
+        88.86586000003263,
+        88.68405999992319,
+        87.52691000004234
+      ],
+      "p99_sd": [
+        5.32869335755851,
+        7.599894843154293,
+        5.114095448693429,
+        13.590339916795392,
+        13.085193179823962,
+        8.47615644230643,
+        9.972147165295427
+      ]
+    }
+  },
+  "dataset_scaling_R30": {
+    "487": {
+      "vulnerable": {
+        "rps": {
+          "mean": 699.62,
+          "sd": 53.62,
+          "ci95": 19.19,
+          "ci95_bootstrap": {
+            "low": 678.742,
+            "high": 715.504,
+            "half_width": 18.381,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 13.45,
+          "sd": 1.55,
+          "ci95": 0.55,
+          "ci95_bootstrap": {
+            "low": 13.024,
+            "high": 14.07,
+            "half_width": 0.523,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 13.12,
+          "sd": 0.55,
+          "ci95": 0.2,
+          "ci95_bootstrap": {
+            "low": 12.928,
+            "high": 13.308,
+            "half_width": 0.19,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 3.85,
+          "sd": 4.28,
+          "ci95": 1.53,
+          "ci95_bootstrap": {
+            "low": 2.927,
+            "high": 5.495,
+            "half_width": 1.284,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 18.76,
+          "sd": 6.52,
+          "ci95": 2.33,
+          "ci95_bootstrap": {
+            "low": 17.076,
+            "high": 21.402,
+            "half_width": 2.163,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 23.02,
+          "sd": 7.61,
+          "ci95": 2.72,
+          "ci95_bootstrap": {
+            "low": 20.628,
+            "high": 25.954,
+            "half_width": 2.663,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "orm_only": {
+        "rps": {
+          "mean": 564.84,
+          "sd": 31.89,
+          "ci95": 11.41,
+          "ci95_bootstrap": {
+            "low": 552.88,
+            "high": 575.256,
+            "half_width": 11.188,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 16.67,
+          "sd": 1.08,
+          "ci95": 0.39,
+          "ci95_bootstrap": {
+            "low": 16.331,
+            "high": 17.087,
+            "half_width": 0.378,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 16.48,
+          "sd": 0.81,
+          "ci95": 0.29,
+          "ci95_bootstrap": {
+            "low": 16.207,
+            "high": 16.777,
+            "half_width": 0.285,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 3.81,
+          "sd": 0.95,
+          "ci95": 0.34,
+          "ci95_bootstrap": {
+            "low": 3.479,
+            "high": 4.144,
+            "half_width": 0.332,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 23.19,
+          "sd": 5.56,
+          "ci95": 1.99,
+          "ci95_bootstrap": {
+            "low": 21.685,
+            "high": 25.514,
+            "half_width": 1.914,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 28.61,
+          "sd": 6.97,
+          "ci95": 2.49,
+          "ci95_bootstrap": {
+            "low": 26.37,
+            "high": 31.211,
+            "half_width": 2.42,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "mitigated": {
+        "rps": {
+          "mean": 492.42,
+          "sd": 22.53,
+          "ci95": 8.06,
+          "ci95_bootstrap": {
+            "low": 483.995,
+            "high": 499.86,
+            "half_width": 7.932,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 19.18,
+          "sd": 1.01,
+          "ci95": 0.36,
+          "ci95_bootstrap": {
+            "low": 18.857,
+            "high": 19.566,
+            "half_width": 0.355,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 19.17,
+          "sd": 0.71,
+          "ci95": 0.25,
+          "ci95_bootstrap": {
+            "low": 18.935,
+            "high": 19.424,
+            "half_width": 0.244,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 4.71,
+          "sd": 1.25,
+          "ci95": 0.45,
+          "ci95_bootstrap": {
+            "low": 4.282,
+            "high": 5.151,
+            "half_width": 0.435,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 26.55,
+          "sd": 5.11,
+          "ci95": 1.83,
+          "ci95_bootstrap": {
+            "low": 25.133,
+            "high": 28.629,
+            "half_width": 1.748,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 30.26,
+          "sd": 5.98,
+          "ci95": 2.14,
+          "ci95_bootstrap": {
+            "low": 28.481,
+            "high": 32.619,
+            "half_width": 2.069,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "dos_attack_ms": {
+        "vulnerable": {
+          "median": 36.99,
+          "sd": 10.8,
+          "status": 200
+        },
+        "orm_only": {
+          "median": 21.35,
+          "sd": 5.1,
+          "status": 200
+        },
+        "mitigated": {
+          "median": 7.33,
+          "sd": 5.86,
+          "status": 422
+        }
+      }
+    },
+    "5000": {
+      "vulnerable": {
+        "rps": {
+          "mean": 720.68,
+          "sd": 35.66,
+          "ci95": 12.76,
+          "ci95_bootstrap": {
+            "low": 707.335,
+            "high": 732.215,
+            "half_width": 12.44,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 12.93,
+          "sd": 0.79,
+          "ci95": 0.28,
+          "ci95_bootstrap": {
+            "low": 12.685,
+            "high": 13.239,
+            "half_width": 0.277,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 12.72,
+          "sd": 0.46,
+          "ci95": 0.17,
+          "ci95_bootstrap": {
+            "low": 12.565,
+            "high": 12.892,
+            "half_width": 0.164,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 3.1,
+          "sd": 0.67,
+          "ci95": 0.24,
+          "ci95_bootstrap": {
+            "low": 2.864,
+            "high": 3.331,
+            "half_width": 0.233,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 18.21,
+          "sd": 4.99,
+          "ci95": 1.79,
+          "ci95_bootstrap": {
+            "low": 17.006,
+            "high": 20.19,
+            "half_width": 1.592,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 23.3,
+          "sd": 7.37,
+          "ci95": 2.64,
+          "ci95_bootstrap": {
+            "low": 20.928,
+            "high": 26.055,
+            "half_width": 2.564,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "orm_only": {
+        "rps": {
+          "mean": 564.15,
+          "sd": 29.17,
+          "ci95": 10.44,
+          "ci95_bootstrap": {
+            "low": 552.847,
+            "high": 573.366,
+            "half_width": 10.26,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 16.69,
+          "sd": 1.0,
+          "ci95": 0.36,
+          "ci95_bootstrap": {
+            "low": 16.381,
+            "high": 17.085,
+            "half_width": 0.352,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 16.53,
+          "sd": 0.55,
+          "ci95": 0.2,
+          "ci95_bootstrap": {
+            "low": 16.335,
+            "high": 16.723,
+            "half_width": 0.194,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 3.94,
+          "sd": 1.09,
+          "ci95": 0.39,
+          "ci95_bootstrap": {
+            "low": 3.554,
+            "high": 4.319,
+            "half_width": 0.383,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 23.31,
+          "sd": 6.25,
+          "ci95": 2.24,
+          "ci95_bootstrap": {
+            "low": 21.636,
+            "high": 25.886,
+            "half_width": 2.125,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 29.06,
+          "sd": 9.28,
+          "ci95": 3.32,
+          "ci95_bootstrap": {
+            "low": 26.163,
+            "high": 32.686,
+            "half_width": 3.261,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "mitigated": {
+        "rps": {
+          "mean": 484.41,
+          "sd": 24.37,
+          "ci95": 8.72,
+          "ci95_bootstrap": {
+            "low": 475.418,
+            "high": 492.237,
+            "half_width": 8.409,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 19.5,
+          "sd": 1.12,
+          "ci95": 0.4,
+          "ci95_bootstrap": {
+            "low": 19.153,
+            "high": 19.923,
+            "half_width": 0.385,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 19.32,
+          "sd": 0.69,
+          "ci95": 0.25,
+          "ci95_bootstrap": {
+            "low": 19.093,
+            "high": 19.573,
+            "half_width": 0.24,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 4.84,
+          "sd": 1.19,
+          "ci95": 0.43,
+          "ci95_bootstrap": {
+            "low": 4.431,
+            "high": 5.253,
+            "half_width": 0.411,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 27.3,
+          "sd": 6.36,
+          "ci95": 2.28,
+          "ci95_bootstrap": {
+            "low": 25.638,
+            "high": 29.856,
+            "half_width": 2.109,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 33.42,
+          "sd": 8.87,
+          "ci95": 3.17,
+          "ci95_bootstrap": {
+            "low": 30.572,
+            "high": 36.71,
+            "half_width": 3.069,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "dos_attack_ms": {
+        "vulnerable": {
+          "median": 208.5,
+          "sd": 16.53,
+          "status": 200
+        },
+        "orm_only": {
+          "median": 125.49,
+          "sd": 16.58,
+          "status": 200
+        },
+        "mitigated": {
+          "median": 6.77,
+          "sd": 9.58,
+          "status": 422
+        }
+      }
+    },
+    "25000": {
+      "vulnerable": {
+        "rps": {
+          "mean": 726.22,
+          "sd": 33.29,
+          "ci95": 11.91,
+          "ci95_bootstrap": {
+            "low": 714.011,
+            "high": 737.048,
+            "half_width": 11.518,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 12.8,
+          "sd": 0.66,
+          "ci95": 0.24,
+          "ci95_bootstrap": {
+            "low": 12.592,
+            "high": 13.049,
+            "half_width": 0.228,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 12.61,
+          "sd": 0.47,
+          "ci95": 0.17,
+          "ci95_bootstrap": {
+            "low": 12.452,
+            "high": 12.783,
+            "half_width": 0.165,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 3.07,
+          "sd": 0.85,
+          "ci95": 0.3,
+          "ci95_bootstrap": {
+            "low": 2.793,
+            "high": 3.387,
+            "half_width": 0.297,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 17.76,
+          "sd": 2.45,
+          "ci95": 0.88,
+          "ci95_bootstrap": {
+            "low": 16.991,
+            "high": 18.697,
+            "half_width": 0.853,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 22.99,
+          "sd": 5.71,
+          "ci95": 2.04,
+          "ci95_bootstrap": {
+            "low": 21.107,
+            "high": 25.067,
+            "half_width": 1.98,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "orm_only": {
+        "rps": {
+          "mean": 505.14,
+          "sd": 47.39,
+          "ci95": 16.96,
+          "ci95_bootstrap": {
+            "low": 486.75,
+            "high": 519.588,
+            "half_width": 16.419,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 18.82,
+          "sd": 2.58,
+          "ci95": 0.92,
+          "ci95_bootstrap": {
+            "low": 18.079,
+            "high": 19.85,
+            "half_width": 0.885,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 18.63,
+          "sd": 2.58,
+          "ci95": 0.92,
+          "ci95_bootstrap": {
+            "low": 17.955,
+            "high": 19.667,
+            "half_width": 0.856,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 4.69,
+          "sd": 1.98,
+          "ci95": 0.71,
+          "ci95_bootstrap": {
+            "low": 4.13,
+            "high": 5.487,
+            "half_width": 0.678,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 27.17,
+          "sd": 8.37,
+          "ci95": 3.0,
+          "ci95_bootstrap": {
+            "low": 24.601,
+            "high": 30.36,
+            "half_width": 2.88,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 33.4,
+          "sd": 9.77,
+          "ci95": 3.5,
+          "ci95_bootstrap": {
+            "low": 30.174,
+            "high": 37.002,
+            "half_width": 3.414,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "mitigated": {
+        "rps": {
+          "mean": 449.75,
+          "sd": 21.12,
+          "ci95": 7.56,
+          "ci95_bootstrap": {
+            "low": 441.742,
+            "high": 456.65,
+            "half_width": 7.454,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "mean": {
+          "mean": 21.01,
+          "sd": 1.12,
+          "ci95": 0.4,
+          "ci95_bootstrap": {
+            "low": 20.649,
+            "high": 21.442,
+            "half_width": 0.396,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p50": {
+          "mean": 20.97,
+          "sd": 0.84,
+          "ci95": 0.3,
+          "ci95_bootstrap": {
+            "low": 20.691,
+            "high": 21.288,
+            "half_width": 0.299,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "iqr": {
+          "mean": 4.98,
+          "sd": 1.12,
+          "ci95": 0.4,
+          "ci95_bootstrap": {
+            "low": 4.592,
+            "high": 5.379,
+            "half_width": 0.394,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p95": {
+          "mean": 28.76,
+          "sd": 4.79,
+          "ci95": 1.71,
+          "ci95_bootstrap": {
+            "low": 27.443,
+            "high": 30.702,
+            "half_width": 1.629,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        },
+        "p99": {
+          "mean": 34.56,
+          "sd": 7.61,
+          "ci95": 2.72,
+          "ci95_bootstrap": {
+            "low": 32.111,
+            "high": 37.533,
+            "half_width": 2.711,
+            "resamples": 10000,
+            "confidence": 0.95
+          }
+        }
+      },
+      "dos_attack_ms": {
+        "vulnerable": {
+          "median": 1028.03,
+          "sd": 45.48,
+          "status": 200
+        },
+        "orm_only": {
+          "median": 572.78,
+          "sd": 17.95,
+          "status": 200
+        },
+        "mitigated": {
+          "median": 17.32,
+          "sd": 11.1,
+          "status": 422
+        }
+      }
+    }
+  }
+}
